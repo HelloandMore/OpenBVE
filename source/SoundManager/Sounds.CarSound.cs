@@ -25,7 +25,7 @@ namespace SoundManager
 		{
 		}
 
-		
+
 		public CarSound(HostInterface currentHost, string trainFolder, string configurationFile, int currentLine, string soundFile, double radius, Vector3 position)
 		{
 			if (soundFile.Length == 0 || Path.ContainsInvalidChars(soundFile))
@@ -111,6 +111,7 @@ namespace SoundManager
 		/// <param name="looped">Whether the sound is to be played looped</param>
 		public void Play(double pitch, double volume, AbstractCar Car, bool looped)
 		{
+			if (SoundCallbackContext.SuppressPlayback) return;
 			if (looped && IsPaused)
 			{
 				Source.Resume();
@@ -134,7 +135,7 @@ namespace SoundManager
 				this.Source = SoundsBase.Sources[SoundsBase.SourceCount];
 				SoundsBase.SourceCount++;
 			}
-			
+
 		}
 
 		/// <summary>Unconditionally stops the playing sound</summary>

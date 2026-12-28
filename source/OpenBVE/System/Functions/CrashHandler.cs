@@ -12,17 +12,28 @@ namespace OpenBve
     /// <summary>Provides functions for handling crashes, and producing an appropriate error log</summary>
     class CrashHandler
     {
-        static readonly string CrashLog = OpenBveApi.Path.CombineFile(Program.FileSystem.SettingsFolder,"OpenBVE Crash- " + DateTime.Now.ToString("yyyy.M.dd[HH.mm]") + ".log");
+        static readonly string CrashLog = OpenBveApi.Path.CombineFile(Program.FileSystem.SettingsFolder, "OpenBVE Crash- " + DateTime.Now.ToString("yyyy.M.dd[HH.mm]") + ".log");
+        /// <summary>Flag to prevent recursive exception handling</summary>
+        private static bool isHandlingException = false;
         /// <summary>Catches all unhandled exceptions within the current appdomain</summary>
         internal static void CurrentDomain_UnhandledException(Object sender, UnhandledExceptionEventArgs e)
         {
-	        if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size !=4)
-	        {
-				Console.WriteLine("UNHANDLED EXCEPTION:");
-				Console.WriteLine("--------------------");
-				Console.WriteLine(e.ExceptionObject);
-				Environment.Exit(0);
-	        }
+            if (isHandlingException)
+            {
+                // Prevent recursive exception handling
+                Console.WriteLine("RECURSIVE EXCEPTION DETECTED - EXITING");
+                Environment.Exit(1);
+                return;
+            }
+            isHandlingException = true;
+
+            if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
+            {
+                Console.WriteLine("UNHANDLED EXCEPTION:");
+                Console.WriteLine("--------------------");
+                Console.WriteLine(e.ExceptionObject);
+                Environment.Exit(0);
+            }
             try
             {
                 Exception ex = (Exception)e.ExceptionObject;
@@ -35,10 +46,25 @@ namespace OpenBve
                 if (ex is ArgumentOutOfRangeException && ex.Message == "Specified argument was out of the range of valid values.\r\nParameter name: axis")
                 {
                     //If a joystick with an excessive number of axis or buttons is connected, at the least show a nice error message, rather than simply dissapearing
-                    MessageBox.Show("An unsupported joystick is connected: \n \n Too many axis. \n \n Please unplug all USB joysticks & gamepads and try again.");
+                    try
+                    {
+                        MessageBox.Show("An unsupported joystick is connected: \n \n Too many axis. \n \n Please unplug all USB joysticks & gamepads and try again.");
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        Console.WriteLine("An unsupported joystick is connected: Too many axis.");
+                    }
                     Environment.Exit(0);
                 }
-                Program.ShowMessageBox("Unhandled exception:\n\n" + ex.Message, Application.ProductName);
+                try
+                {
+                    Program.ShowMessageBox("Unhandled exception:\n\n" + ex.Message, Application.ProductName);
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Window is disposed, log to console instead
+                    Console.WriteLine("Unhandled exception: " + ex.Message);
+                }
                 LogCrash(ex + Environment.StackTrace);
 
             }
@@ -48,7 +74,7 @@ namespace OpenBve
                 {
                     Program.ShowMessageBox("A fatal exception occured inside the UnhandledExceptionHandler:" + Environment.NewLine + Environment.NewLine
                         + exc.Message, Application.ProductName);
-                        LogCrash(exc + Environment.StackTrace);
+                    LogCrash(exc + Environment.StackTrace);
                 }
                 finally
                 {
@@ -60,13 +86,13 @@ namespace OpenBve
         /// <summary>Catches all unhandled exceptions within the current UI thread</summary>
         internal static void UIThreadException(object sender, ThreadExceptionEventArgs t)
         {
-	        if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size !=4)
-	        {
-		        Console.WriteLine("UNHANDLED EXCEPTION:");
-		        Console.WriteLine("--------------------");
-		        Console.WriteLine(t.Exception);
-		        Environment.Exit(0);
-	        }
+            if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
+            {
+                Console.WriteLine("UNHANDLED EXCEPTION:");
+                Console.WriteLine("--------------------");
+                Console.WriteLine(t.Exception);
+                Environment.Exit(0);
+            }
             try
             {
                 MessageBox.Show("An unhandled Windows Forms Exception occured. \r\n\r\n OpenBVE will now exit. Please consider reporting this with the \"Report Problem\" button on the bottom left of the main menu.", "OpenBVE Crashed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
@@ -77,7 +103,7 @@ namespace OpenBve
                 try
                 {
                     MessageBox.Show("Fatal Error: A fatal exception occured inside the UIThreadException handler");
-                        LogCrash(exc + Environment.StackTrace);
+                    LogCrash(exc + Environment.StackTrace);
                 }
                 finally
                 {
@@ -90,8 +116,8 @@ namespace OpenBve
         /// <summary>This function logs an unhandled crash to disk</summary>
         internal static void LogCrash(string exceptionText)
         {
-			Program.FileSystem.AppendToLogFile("WARNING: Program crashing. Creating CrashLog file: " + CrashLog);
-			using (StreamWriter outputFile = new StreamWriter(CrashLog))
+            Program.FileSystem.AppendToLogFile("WARNING: Program crashing. Creating CrashLog file: " + CrashLog);
+            using (StreamWriter outputFile = new StreamWriter(CrashLog))
             {
                 //Basic information
                 outputFile.WriteLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
@@ -123,19 +149,19 @@ namespace OpenBve
                     outputFile.WriteLine("Current screen resolution is: Windowed " + Interface.CurrentOptions.WindowWidth + "px x " + Interface.CurrentOptions.WindowHeight + "px ");
                 }
                 //Route and train
-	            if (Program.CurrentRoute.Information.RouteFile != null)
-	            {
-		            outputFile.WriteLine("Current routefile is: " + Program.CurrentRoute.Information.RouteFile);
-	            }
-	            if (Program.CurrentRoute.Information.TrainFolder != null)
-	            {
-		            outputFile.WriteLine("Current train is: " + Program.CurrentRoute.Information.TrainFolder);
-	            }
-	            if (TrainManager.PlayerTrain != null && TrainManager.PlayerTrain.Plugin != null)
-	            {
-		            outputFile.WriteLine("Current train plugin is: " + TrainManager.PlayerTrain.Plugin.PluginTitle);
-	            }
-	            //Errors and Warnings
+                if (Program.CurrentRoute.Information.RouteFile != null)
+                {
+                    outputFile.WriteLine("Current routefile is: " + Program.CurrentRoute.Information.RouteFile);
+                }
+                if (Program.CurrentRoute.Information.TrainFolder != null)
+                {
+                    outputFile.WriteLine("Current train is: " + Program.CurrentRoute.Information.TrainFolder);
+                }
+                if (TrainManager.PlayerTrain != null && TrainManager.PlayerTrain.Plugin != null)
+                {
+                    outputFile.WriteLine("Current train plugin is: " + TrainManager.PlayerTrain.Plugin.PluginTitle);
+                }
+                //Errors and Warnings
                 if (Program.CurrentRoute.Information.FilesNotFound != null)
                 {
                     outputFile.WriteLine(Program.CurrentRoute.Information.FilesNotFound);
@@ -147,33 +173,33 @@ namespace OpenBve
                 //Track position and viewing distance
                 try
                 {
-	                outputFile.WriteLine("Current track position is: " + Program.Renderer.CameraTrackFollower.TrackPosition.ToString("0.00", CultureInfo.InvariantCulture) + " m");
-	                outputFile.WriteLine("Current viewing distance is: " + Interface.CurrentOptions.ViewingDistance);
+                    outputFile.WriteLine("Current track position is: " + Program.Renderer.CameraTrackFollower.TrackPosition.ToString("0.00", CultureInfo.InvariantCulture) + " m");
+                    outputFile.WriteLine("Current viewing distance is: " + Interface.CurrentOptions.ViewingDistance);
                 }
                 catch
                 {
-					//Most likely died before the render init
+                    //Most likely died before the render init
                 }
-                
+
                 outputFile.WriteLine("The exception caught was as follows: ");
                 outputFile.WriteLine(exceptionText);
                 try
                 {
-	                double MemoryUsed;
-	                using (Process proc = Process.GetCurrentProcess())
-	                {
-		                MemoryUsed = proc.PrivateMemorySize64;
-	                }
-	                outputFile.WriteLine("Current program memory usage: " + Math.Round((MemoryUsed / 1024 / 1024), 2) + "mb");
-	                var freeRamCounter = new PerformanceCounter("Memory", "Available MBytes");
-	                outputFile.WriteLine("System memory free: " + freeRamCounter.NextValue() + "mb");
+                    double MemoryUsed;
+                    using (Process proc = Process.GetCurrentProcess())
+                    {
+                        MemoryUsed = proc.PrivateMemorySize64;
+                    }
+                    outputFile.WriteLine("Current program memory usage: " + Math.Round((MemoryUsed / 1024 / 1024), 2) + "mb");
+                    var freeRamCounter = new PerformanceCounter("Memory", "Available MBytes");
+                    outputFile.WriteLine("System memory free: " + freeRamCounter.NextValue() + "mb");
                 }
                 catch
                 {
-	                outputFile.WriteLine("Unable to determine the current used / free memory figures.");
-	                outputFile.WriteLine("This may indicate a wider system issue.");
+                    outputFile.WriteLine("Unable to determine the current used / free memory figures.");
+                    outputFile.WriteLine("This may indicate a wider system issue.");
                 }
-               
+
             }
 
         }
@@ -181,10 +207,10 @@ namespace OpenBve
         /// <summary>This function logs an exception caught whilst loading a route/ train to disk</summary>
         internal static void LoadingCrash(string ExceptionText, bool Train)
         {
-			// Attempt to gracefully shutdown the renderer to terminate hanging threads etc.
-			Program.Renderer.DeInitialize();
-			Program.FileSystem.AppendToLogFile("WARNING: Program crashing. Creating CrashLog file: " + CrashLog);
-			using (StreamWriter outputFile = new StreamWriter(CrashLog))
+            // Attempt to gracefully shutdown the renderer to terminate hanging threads etc.
+            Program.Renderer.DeInitialize();
+            Program.FileSystem.AppendToLogFile("WARNING: Program crashing. Creating CrashLog file: " + CrashLog);
+            using (StreamWriter outputFile = new StreamWriter(CrashLog))
             {
                 //Basic information
                 outputFile.WriteLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
@@ -226,7 +252,7 @@ namespace OpenBve
                 }
                 catch
                 {
-					//Ignored
+                    //Ignored
                 }
                 //Errors and Warnings
                 if (Program.CurrentRoute.Information.FilesNotFound != null)
@@ -245,16 +271,16 @@ namespace OpenBve
                 {
                     MemoryUsed = proc.PrivateMemorySize64;
                 }
-                outputFile.WriteLine("Current program memory usage: " + Math.Round((MemoryUsed / 1024 / 1024),2) + "mb");
+                outputFile.WriteLine("Current program memory usage: " + Math.Round((MemoryUsed / 1024 / 1024), 2) + "mb");
                 try
                 {
-	                var freeRamCounter = new PerformanceCounter("Memory", "Available MBytes");
-	                outputFile.WriteLine("System memory free: " + freeRamCounter.NextValue() + "mb");
+                    var freeRamCounter = new PerformanceCounter("Memory", "Available MBytes");
+                    outputFile.WriteLine("System memory free: " + freeRamCounter.NextValue() + "mb");
                 }
                 catch
                 {
-	                outputFile.WriteLine("Unable to determine the current used / free memory figures.");
-	                outputFile.WriteLine("This may indicate a wider system issue.");
+                    outputFile.WriteLine("Unable to determine the current used / free memory figures.");
+                    outputFile.WriteLine("This may indicate a wider system issue.");
                 }
             }
 

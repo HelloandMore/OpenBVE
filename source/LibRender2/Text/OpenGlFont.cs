@@ -46,7 +46,31 @@ namespace LibRender2.Text
 			{
 				lock (BaseRenderer.GdiPlusLock)
 				{
-					Tables[hi] = new OpenGlFontTable(Font, hi << 8);
+					try
+					{
+						// On 32-bit, try to free memory before creating font tables
+						if (IntPtr.Size == 4)
+						{
+							long totalMemory = GC.GetTotalMemory(false);
+							if (totalMemory > 1400 * 1024 * 1024) // 1.4GB threshold
+							{
+								GC.Collect(2, GCCollectionMode.Forced, true, true);
+								GC.WaitForPendingFinalizers();
+								GC.Collect(2, GCCollectionMode.Forced, true, true);
+							}
+						}
+
+						Tables[hi] = new OpenGlFontTable(Font, hi << 8);
+					}
+					catch (OutOfMemoryException)
+					{
+						// If we can't create font table, return a fallback
+						// Create a minimal 1x1 texture as fallback
+						byte[] fallbackBytes = new byte[4] { 255, 255, 255, 255 };
+						texture = new Texture(1, 1, OpenBveApi.Textures.PixelFormat.RGBAlpha, fallbackBytes, null);
+						data = new OpenGlFontChar(new Vector4(0, 0, 1, 1), new Vector2(8, 12), new Vector2(8, 12));
+						return value >= 0x10000 ? 2 : 1;
+					}
 				}
 			}
 

@@ -350,7 +350,6 @@ namespace LibRender2.Backgrounds
 						data.Object.Mesh.Materials[face.Material].WrapMode = wrap;
 					}
 				}
-				GL.Enable(EnableCap.DepthClamp);
 				if (renderer.AvailableNewRenderer)
 				{
 					renderer.RenderFace(renderer.DefaultShader, data.ObjectState, face, Matrix4D.NoTransformation, Matrix4D.Scale(1.0) * renderer.CurrentViewMatrix);
@@ -359,7 +358,6 @@ namespace LibRender2.Backgrounds
 				{
 					renderer.RenderFaceImmediateMode(data.ObjectState, face, Matrix4D.NoTransformation, Matrix4D.Scale(1.0) * renderer.CurrentViewMatrix);
 				}
-				GL.Disable(EnableCap.DepthClamp);
 			}
 		}
 	}

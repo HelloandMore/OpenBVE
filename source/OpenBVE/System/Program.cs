@@ -15,9 +15,11 @@ using RouteManager2;
 using System.Diagnostics;
 using Control = OpenBveApi.Interface.Control;
 
-namespace OpenBve {
+namespace OpenBve
+{
 	/// <summary>Provides methods for starting the program, including the Main procedure.</summary>
-	internal static partial class Program {
+	internal static partial class Program
+	{
 #pragma warning disable IDE1006 // Suppress the VS2017 naming style rule, as this is an external syscall
 		/// <summary>Gets the UID of the current user if running on a Unix based system</summary>
 		/// <returns>The UID</returns>
@@ -43,7 +45,7 @@ namespace OpenBve {
 
 		/// <summary>Information about the file system organization.</summary>
 		internal static FileSystem FileSystem;
-		
+
 		/// <summary>If the program is to be restarted, this contains the command-line arguments that should be passed to the process, or a null reference otherwise.</summary>
 		internal static string RestartArguments;
 
@@ -61,11 +63,12 @@ namespace OpenBve {
 		internal static TrainManager TrainManager;
 
 		// --- functions ---
-		
+
 		/// <summary>Is executed when the program starts.</summary>
 		/// <param name="args">The command-line arguments.</param>
 		[STAThread]
-		private static void Main(string[] args) {
+		private static void Main(string[] args)
+		{
 			// --- load options and controls ---
 			CurrentHost = new Host();
 			try
@@ -80,7 +83,7 @@ namespace OpenBve {
 			}
 			//Switch between SDL2 and native backends; use native backend by default
 			var options = new ToolkitOptions();
-			
+
 			if (CurrentHost.Platform == HostPlatform.FreeBSD)
 			{
 				// The OpenTK X11 backend is broken on FreeBSD, so force SDL2
@@ -91,7 +94,7 @@ namespace OpenBve {
 				options.Backend = PlatformBackend.PreferNative;
 			}
 			Toolkit.Init(options);
-			
+
 			// Add handler for UI thread exceptions
 			Application.ThreadException += (CrashHandler.UIThreadException);
 
@@ -105,17 +108,17 @@ namespace OpenBve {
 			//Determine the current CPU architecture-
 			//ARM will generally only support OpenGL-ES
 			typeof(object).Module.GetPEKind(out PortableExecutableKinds _, out CurrentCPUArchitecture);
-			
+
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
-			
+
 			if (IntPtr.Size == 4)
 			{
 				Joysticks = new JoystickManager32();
 			}
 			else
 			{
-				Joysticks = new JoystickManager64();	
+				Joysticks = new JoystickManager64();
 			}
 
 			if (CurrentHost.Platform == HostPlatform.FreeBSD)
@@ -124,58 +127,64 @@ namespace OpenBve {
 				// https://github.com/leezer3/OpenBVE/issues/712
 				Joysticks.RefreshJoysticks();
 			}
-			
-			try {
+
+			try
+			{
 				FileSystem = FileSystem.FromCommandLineArgs(args, CurrentHost);
 				FileSystem.CreateFileSystem();
-			} catch (Exception ex) {
-				Program.ShowMessageBox(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","filesystem_invalid"}) + Environment.NewLine + Environment.NewLine + ex.Message, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"}));
+			}
+			catch (Exception ex)
+			{
+				Program.ShowMessageBox(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "errors", "filesystem_invalid" }) + Environment.NewLine + Environment.NewLine + ex.Message, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" }));
 				return;
 			}
 
 			Renderer = new NewRenderer(CurrentHost, Interface.CurrentOptions, FileSystem);
 			Sounds = new Sounds(CurrentHost);
 			CurrentRoute = new CurrentRoute(CurrentHost, Renderer);
-			
+
 			//Platform specific startup checks
 			// --- Check if we're running as root, and prompt not to ---
 			if ((CurrentHost.Platform == HostPlatform.GNULinux || CurrentHost.Platform == HostPlatform.FreeBSD) && (getuid() == 0 || geteuid() == 0))
 			{
 				Program.ShowMessageBox(
 					@"You are currently running as the root user, or via the sudo command." + Environment.NewLine +
-					@"This is a bad idea, please dont!", Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"}));
+					@"This is a bad idea, please dont!", Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" }));
 			}
 
 
-			
+
 			TrainManager = new TrainManager(CurrentHost, Renderer, Interface.CurrentOptions, FileSystem);
-			
+
 			// --- load language ---
 			string folder = Program.FileSystem.GetDataFolder("Languages");
 			Translations.LoadLanguageFiles(folder);
-			
+
 			folder = Program.FileSystem.GetDataFolder("Cursors");
 			LibRender2.AvailableCursors.LoadCursorImages(Program.Renderer, folder);
-			
+
 			Interface.LoadControls(null, out Interface.CurrentControls);
 			folder = Program.FileSystem.GetDataFolder("Controls");
 			string file = Path.CombineFile(folder, "Default keyboard assignment.controls");
 			Interface.LoadControls(file, out Control[] controls);
 			Interface.AddControls(ref Interface.CurrentControls, controls);
-			
+
 			InputDevicePlugin.LoadPlugins(Program.FileSystem);
-			
+
 			// --- check the command-line arguments for route and train ---
 			LaunchParameters result = CommandLine.ParseArguments(args);
 			// --- check whether route and train exist ---
-			if (result.RouteFile != null) {
+			if (result.RouteFile != null)
+			{
 				if (!System.IO.File.Exists(result.RouteFile))
 				{
 					result.RouteFile = null;
 				}
 			}
-			if (result.TrainFolder != null) {
-				if (!System.IO.Directory.Exists(result.TrainFolder)) {
+			if (result.TrainFolder != null)
+			{
+				if (!System.IO.Directory.Exists(result.TrainFolder))
+				{
 					result.TrainFolder = null;
 				}
 			}
@@ -195,7 +204,7 @@ namespace OpenBve {
 					{
 						object Route = Program.CurrentRoute; //must cast to allow us to use the ref keyword.
 						Program.CurrentHost.Plugins[i].Route.LoadRoute(result.RouteFile, result.RouteEncoding, null, null, null, true, ref Route);
-						Program.CurrentRoute = (CurrentRoute) Route;
+						Program.CurrentRoute = (CurrentRoute)Route;
 						Program.Renderer.Lighting.OptionAmbientColor = CurrentRoute.Atmosphere.AmbientLightColor;
 						Program.Renderer.Lighting.OptionDiffuseColor = CurrentRoute.Atmosphere.DiffuseLightColor;
 						Program.Renderer.Lighting.OptionLightPosition = CurrentRoute.Atmosphere.LightPosition;
@@ -212,11 +221,14 @@ namespace OpenBve {
 				{
 					throw new Exception("No plugins capable of loading routefile " + result.RouteFile + " were found.");
 				}
-				if (!string.IsNullOrEmpty(Interface.CurrentOptions.TrainName)) {
+				if (!string.IsNullOrEmpty(Interface.CurrentOptions.TrainName))
+				{
 					folder = Path.GetDirectoryName(result.RouteFile);
-					while (true) {
+					while (true)
+					{
 						string trainFolder = Path.CombineDirectory(folder, "Train");
-						if (System.IO.Directory.Exists(trainFolder)) {
+						if (System.IO.Directory.Exists(trainFolder))
+						{
 							try
 							{
 								folder = Path.CombineDirectory(trainFolder, Interface.CurrentOptions.TrainName);
@@ -228,38 +240,47 @@ namespace OpenBve {
 									break;
 								}
 							}
-							if (System.IO.Directory.Exists(folder)) {
+							if (System.IO.Directory.Exists(folder))
+							{
 								file = Path.CombineFile(folder, "train.dat");
 								if (!System.IO.File.Exists(file))
 								{
 									file = Path.CombineFile(folder, "train.xml");
 								}
-								if (System.IO.File.Exists(file)) {
+								if (System.IO.File.Exists(file))
+								{
 									result.TrainFolder = folder;
 									result.TrainEncoding = System.Text.Encoding.UTF8;
-									for (int j = 0; j < Interface.CurrentOptions.TrainEncodings.Length; j++) {
-										if (string.Compare(Interface.CurrentOptions.TrainEncodings[j].Value, result.TrainFolder, StringComparison.InvariantCultureIgnoreCase) == 0) {
+									for (int j = 0; j < Interface.CurrentOptions.TrainEncodings.Length; j++)
+									{
+										if (string.Compare(Interface.CurrentOptions.TrainEncodings[j].Value, result.TrainFolder, StringComparison.InvariantCultureIgnoreCase) == 0)
+										{
 											result.TrainEncoding = System.Text.Encoding.GetEncoding((int)Interface.CurrentOptions.TrainEncodings[j].Codepage);
 											break;
 										}
 									}
 								}
-							} break;
+							}
+							break;
 						}
 						if (folder == null) continue;
 						System.IO.DirectoryInfo info = System.IO.Directory.GetParent(folder);
-						if (info != null) {
+						if (info != null)
+						{
 							folder = info.FullName;
-						} else {
+						}
+						else
+						{
 							break;
 						}
 					}
 				}
 				Game.Reset(false);
 			}
-			
+
 			// --- show the main WinForms menu if necessary ---
-			if (result.RouteFile == null | result.TrainFolder == null) {
+			if (result.RouteFile == null | result.TrainFolder == null)
+			{
 				Joysticks.RefreshJoysticks();
 
 				if (CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
@@ -274,7 +295,9 @@ namespace OpenBve {
 						result = formMain.ShowMainDialog(result);
 					}
 				}
-			} else {
+			}
+			else
+			{
 				result.Start = true;
 				//Apply translations
 				Translations.SetInGameLanguage(Translations.CurrentLanguageCode);
@@ -293,17 +316,25 @@ namespace OpenBve {
 				result.TrainFolder = null;
 				Translations.SetInGameLanguage(Translations.CurrentLanguageCode);
 			}
-			
+
 			// --- start the actual program ---
-			if (result.Start) {
-				if (Initialize()) {
-					try {
+			if (result.Start)
+			{
+				if (Initialize())
+				{
+					try
+					{
 						MainLoop.StartLoopEx(result);
-					} catch (Exception ex) {
+					}
+					catch (Exception ex)
+					{
 						bool found = false;
-						for (int i = 0; i < TrainManager.Trains.Count; i++) {
-							if (TrainManager.Trains[i] != null && TrainManager.Trains[i].Plugin != null) {
-								if (TrainManager.Trains[i].Plugin.LastException != null) {
+						for (int i = 0; i < TrainManager.Trains.Count; i++)
+						{
+							if (TrainManager.Trains[i] != null && TrainManager.Trains[i].Plugin != null)
+							{
+								if (TrainManager.Trains[i].Plugin.LastException != null)
+								{
 									CrashHandler.LoadingCrash(ex.Message, true);
 									Program.ShowMessageBox(@"The train plugin " + TrainManager.Trains[i].Plugin.PluginTitle + @" caused a runtime exception: " + TrainManager.Trains[i].Plugin.LastException.Message, Application.ProductName);
 									found = true;
@@ -314,9 +345,22 @@ namespace OpenBve {
 						}
 						if (!found)
 						{
+							// Capture the exception text into a plain string first — do NOT
+							// concatenate with Environment.StackTrace here because string
+							// allocation can itself throw OutOfMemoryException when the heap
+							// is exhausted, which would overwrite the original exception.
+							string capturedExText;
+							try { capturedExText = ex.ToString(); }
+							catch { capturedExText = "(exception text unavailable)"; }
+							string capturedStackTrace;
+							try { capturedStackTrace = Environment.StackTrace; }
+							catch { capturedStackTrace = "(stack trace unavailable)"; }
 							if (ex is DllNotFoundException)
 							{
-								Interface.AddMessage(MessageType.Critical, false, "The required system library " + ex.Message + " was not found on the system.");
+								// Log to disk before any further allocations.
+								CrashHandler.LogCrash(capturedExText + Environment.NewLine + capturedStackTrace);
+								try { Interface.AddMessage(MessageType.Critical, false, "The required system library " + ex.Message + " was not found on the system."); }
+								catch { /* Heap exhausted — crash log already written above */ }
 								switch (ex.Message)
 								{
 									case "libopenal.so.1":
@@ -329,8 +373,10 @@ namespace OpenBve {
 							}
 							else
 							{
-								Interface.AddMessage(MessageType.Critical, false, "The route and train loader encountered the following critical error: " + ex.Message);
-								CrashHandler.LoadingCrash(ex + Environment.StackTrace, false);
+								// Write to disk first — this is allocation-free (file I/O only).
+								CrashHandler.LoadingCrash(capturedExText + Environment.NewLine + capturedStackTrace, false);
+								try { Interface.AddMessage(MessageType.Critical, false, "The route and train loader encountered the following critical error: " + ex.Message); }
+								catch { /* Heap exhausted — crash log already written above */ }
 							}
 							RestartArguments = "";
 						}
@@ -339,21 +385,28 @@ namespace OpenBve {
 				Deinitialize();
 			}
 			// --- restart the program if necessary ---
-			if (RestartArguments != null) {
+			if (RestartArguments != null)
+			{
 				string arguments;
-				if (FileSystem.RestartArguments.Length != 0 & RestartArguments.Length != 0) {
+				if (FileSystem.RestartArguments.Length != 0 & RestartArguments.Length != 0)
+				{
 					arguments = FileSystem.RestartArguments + " " + RestartArguments;
-				} else {
+				}
+				else
+				{
 					arguments = FileSystem.RestartArguments + RestartArguments;
 				}
-				try {
+				try
+				{
 					System.Diagnostics.Process.Start(System.IO.File.Exists(FileSystem.RestartProcess) ? FileSystem.RestartProcess : Application.ExecutablePath, arguments);
 					if (CurrentHost.MonoRuntime)
 					{
 						// Forcefully terminate the original process once the new one has triggered, otherwise we hang around...
 						Environment.Exit(0);
 					}
-				} catch (Exception ex) {
+				}
+				catch (Exception ex)
+				{
 					Program.ShowMessageBox(ex.Message + @"\n\nProcess = " + FileSystem.RestartProcess + @"\nArguments = " + arguments, Application.ProductName);
 				}
 			}
@@ -363,16 +416,17 @@ namespace OpenBve {
 			}
 		}
 
-		
+
 		/// <summary>Initializes the program. A matching call to deinitialize must be made when the program is terminated.</summary>
 		/// <returns>Whether the initialization was successful.</returns>
 		private static bool Initialize()
 		{
-			if (!CurrentHost.LoadPlugins(FileSystem, Interface.CurrentOptions, out string error, TrainManager, Renderer)) {
+			if (!CurrentHost.LoadPlugins(FileSystem, Interface.CurrentOptions, out string error, TrainManager, Renderer))
+			{
 				Program.ShowMessageBox(error, @"OpenBVE");
 				return false;
 			}
-			
+
 			Joysticks.RefreshJoysticks();
 			// begin HACK //
 			Renderer.Camera.VerticalViewingAngle = 45.0.ToRadians();
@@ -387,7 +441,7 @@ namespace OpenBve {
 			FileSystem.ClearLogFile(programVersion);
 			return true;
 		}
-		
+
 		/// <summary>Deinitializes the program.</summary>
 		private static void Deinitialize()
 		{
@@ -398,27 +452,35 @@ namespace OpenBve {
 
 		internal static void ShowMessageBox(string messageText, string captionText)
 		{
-			if (CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
+			try
 			{
-				// MessageBox.Show does not work on OS-X 64-bit, so let's bodge the System Events dialog
-				var proc = new Process
+				if (CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
 				{
-					StartInfo = new ProcessStartInfo
+					// MessageBox.Show does not work on OS-X 64-bit, so let's bodge the System Events dialog
+					var proc = new Process
 					{
-						FileName = "/usr/bin/osascript",
-						Arguments = $"-e 'tell app \"System Events\" to display dialog \"{messageText}\"'",
-						UseShellExecute = false,
-						RedirectStandardOutput = true,
-						CreateNoWindow = true
-					}
-				};
+						StartInfo = new ProcessStartInfo
+						{
+							FileName = "/usr/bin/osascript",
+							Arguments = $"-e 'tell app \"System Events\" to display dialog \"{messageText}\"'",
+							UseShellExecute = false,
+							RedirectStandardOutput = true,
+							CreateNoWindow = true
+						}
+					};
 
-				proc.Start();
-				proc.WaitForExit();
+					proc.Start();
+					proc.WaitForExit();
+				}
+				else
+				{
+					MessageBox.Show(messageText, captionText, MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				}
 			}
-			else
+			catch (ObjectDisposedException)
 			{
-				MessageBox.Show(messageText, captionText, MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				// Window has been disposed, output to console instead
+				Console.WriteLine($"[{captionText}] {messageText}");
 			}
 		}
 

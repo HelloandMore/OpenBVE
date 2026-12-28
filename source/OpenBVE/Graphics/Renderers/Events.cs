@@ -34,7 +34,7 @@ namespace OpenBve.Graphics.Renderers
 		private Texture SwitchEventTexture;
 		private readonly List<Guid> renderedSwitches = new List<Guid>();
 
-		private bool Initialized;
+		// private bool Initialized;
 
 		internal double LastTrackPosition;
 
@@ -61,7 +61,7 @@ namespace OpenBve.Graphics.Renderers
 			renderer.TextureManager.RegisterTexture(Path.CombineFile(Folder, "lighting.png"), out LightingEventTexture);
 			renderer.TextureManager.RegisterTexture(Path.CombineFile(Folder, "weather.png"), out WeatherEventTexture);
 			renderer.TextureManager.RegisterTexture(Path.CombineFile(Folder, "switchevent.png"), out SwitchEventTexture);
-			Initialized = true;
+			// Initialized = true;
 		}
 
 		/// <summary>Finds visible events on a rail index</summary>

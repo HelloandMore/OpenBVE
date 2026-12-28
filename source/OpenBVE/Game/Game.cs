@@ -12,21 +12,22 @@ using RouteManager2.Tracks;
 using TrainManager.Handles;
 using TrainManager.Trains;
 
-namespace OpenBve 
+namespace OpenBve
 {
-	internal static partial class Game 
+	internal static partial class Game
 	{
-        /// <summary>The time at which the current game started, expressed as the number of seconds since midnight on the first day</summary>
+		/// <summary>The time at which the current game started, expressed as the number of seconds since midnight on the first day</summary>
 		internal static double StartupTime = 0.0;
 		/// <summary>Whether the game is in minimal simulation mode: 
 		/// This is used when the game is fast-forwarding on start or station jump.
 		/// Train and time movements are processed, but no graphical processing is done
 		/// </summary>
 		internal static bool MinimalisticSimulation = false;
-		
+
 		/// <summary>Call this function to reset the game</summary>
 		/// <param name="resetLogs">Whether the logs should be reset</param>
-		internal static void Reset(bool resetLogs) {
+		internal static void Reset(bool resetLogs)
+		{
 			// track manager
 			for (int i = 0; i < Program.CurrentRoute.Tracks.Count; i++)
 			{
@@ -42,7 +43,7 @@ namespace OpenBve
 			{
 				Program.Renderer.CurrentInterface = InterfaceType.Normal;
 			}
-			
+
 			Program.CurrentRoute.Comment = string.Empty;
 			Program.CurrentRoute.Image = string.Empty;
 			Program.CurrentRoute.Atmosphere = new Atmosphere();
@@ -59,7 +60,8 @@ namespace OpenBve
 			Program.CurrentRoute.PreviousFog = new Fog(Program.CurrentRoute.NoFogStart, Program.CurrentRoute.NoFogEnd, Color24.Grey, 0.0);
 			Program.CurrentRoute.CurrentFog = new Fog(Program.CurrentRoute.NoFogStart, Program.CurrentRoute.NoFogEnd, Color24.Grey, 0.5);
 			Program.CurrentRoute.NextFog = new Fog(Program.CurrentRoute.NoFogStart, Program.CurrentRoute.NoFogEnd, Color24.Grey, 1.0);
-			if (resetLogs) {
+			if (resetLogs)
+			{
 				LogRouteName = string.Empty;
 				LogTrainName = string.Empty;
 				LogDateTime = DateTime.Now;
@@ -76,13 +78,16 @@ namespace OpenBve
 		// ================================
 
 		// black box
-		internal enum BlackBoxEventToken : short {
+		internal enum BlackBoxEventToken : short
+		{
 			None = 0
 		}
-		internal enum BlackBoxPower : short {
+		internal enum BlackBoxPower : short
+		{
 			PowerNull = 0
 		}
-		internal enum BlackBoxBrake : short {
+		internal enum BlackBoxBrake : short
+		{
 			BrakeNull = 0,
 			Emergency = -1,
 			HoldBrake = -2,
@@ -90,7 +95,8 @@ namespace OpenBve
 			Lap = -4,
 			Service = -5
 		}
-		internal struct BlackBoxEntry {
+		internal struct BlackBoxEntry
+		{
 			internal double Time;
 			internal double Position;
 			internal float Speed;
@@ -107,16 +113,39 @@ namespace OpenBve
 		internal static int BlackBoxEntryCount = 0;
 		private static double BlackBoxNextUpdate = 0.0;
 
-		internal static void UpdateBlackBox() {
-			if (Program.CurrentRoute.SecondsSinceMidnight >= BlackBoxNextUpdate) {
+		internal static void UpdateBlackBox()
+		{
+			if (Program.CurrentRoute.SecondsSinceMidnight >= BlackBoxNextUpdate)
+			{
 				AddBlackBoxEntry();
 				BlackBoxNextUpdate = Program.CurrentRoute.SecondsSinceMidnight + 1.0;
 			}
 		}
-		internal static void AddBlackBoxEntry() {
-			if (Interface.CurrentOptions.BlackBox) {
-				if (BlackBoxEntryCount >= BlackBoxEntries.Length) {
-					Array.Resize(ref BlackBoxEntries, BlackBoxEntries.Length << 1);
+		internal static void AddBlackBoxEntry()
+		{
+			if (Interface.CurrentOptions.BlackBox)
+			{
+				if (BlackBoxEntryCount >= BlackBoxEntries.Length)
+				{
+					// On 32-bit, limit black box array growth to prevent OOM
+					if (IntPtr.Size == 4 && BlackBoxEntries.Length >= 32768)
+					{
+						// Already at max size for 32-bit, start overwriting old entries
+						BlackBoxEntryCount = 0;
+					}
+					else
+					{
+						try
+						{
+							Array.Resize(ref BlackBoxEntries, BlackBoxEntries.Length << 1);
+						}
+						catch (OutOfMemoryException)
+						{
+							// Out of memory - start overwriting old entries instead
+							BlackBoxEntryCount = 0;
+							return;
+						}
+					}
 				}
 				BlackBoxEntries[BlackBoxEntryCount].Time = Program.CurrentRoute.SecondsSinceMidnight;
 				BlackBoxEntries[BlackBoxEntryCount].Position = TrainManager.PlayerTrain.Cars[0].TrackPosition;
@@ -126,32 +155,48 @@ namespace OpenBve
 				BlackBoxEntries[BlackBoxEntryCount].ReverserSafety = (short)TrainManager.PlayerTrain.Handles.Reverser.Actual;
 				BlackBoxEntries[BlackBoxEntryCount].PowerDriver = (BlackBoxPower)TrainManager.PlayerTrain.Handles.Power.Driver;
 				BlackBoxEntries[BlackBoxEntryCount].PowerSafety = (BlackBoxPower)TrainManager.PlayerTrain.Handles.Power.Safety;
-				if (TrainManager.PlayerTrain.Handles.EmergencyBrake.Driver) {
+				if (TrainManager.PlayerTrain.Handles.EmergencyBrake.Driver)
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Emergency;
-				} else if (TrainManager.PlayerTrain.Handles.HoldBrake.Driver) {
+				}
+				else if (TrainManager.PlayerTrain.Handles.HoldBrake.Driver)
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.HoldBrake;
-				} else if (TrainManager.PlayerTrain.Handles.Brake is AirBrakeHandle) {
-					switch ((AirBrakeHandleState)TrainManager.PlayerTrain.Handles.Brake.Driver) {
-							case AirBrakeHandleState.Release: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Release; break;
-							case AirBrakeHandleState.Lap: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Lap; break;
-							case AirBrakeHandleState.Service: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Service; break;
-							default: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Emergency; break;
+				}
+				else if (TrainManager.PlayerTrain.Handles.Brake is AirBrakeHandle)
+				{
+					switch ((AirBrakeHandleState)TrainManager.PlayerTrain.Handles.Brake.Driver)
+					{
+						case AirBrakeHandleState.Release: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Release; break;
+						case AirBrakeHandleState.Lap: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Lap; break;
+						case AirBrakeHandleState.Service: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Service; break;
+						default: BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = BlackBoxBrake.Emergency; break;
 					}
-				} else {
+				}
+				else
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeDriver = (BlackBoxBrake)TrainManager.PlayerTrain.Handles.Brake.Driver;
 				}
-				if (TrainManager.PlayerTrain.Handles.EmergencyBrake.Safety) {
+				if (TrainManager.PlayerTrain.Handles.EmergencyBrake.Safety)
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Emergency;
-				} else if (TrainManager.PlayerTrain.Handles.HoldBrake.Actual) {
+				}
+				else if (TrainManager.PlayerTrain.Handles.HoldBrake.Actual)
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.HoldBrake;
-				} else if (TrainManager.PlayerTrain.Handles.Brake is AirBrakeHandle) {
-					switch ((AirBrakeHandleState)TrainManager.PlayerTrain.Handles.Brake.Safety) {
-							case AirBrakeHandleState.Release: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Release; break;
-							case AirBrakeHandleState.Lap: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Lap; break;
-							case AirBrakeHandleState.Service: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Service; break;
-							default: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Emergency; break;
+				}
+				else if (TrainManager.PlayerTrain.Handles.Brake is AirBrakeHandle)
+				{
+					switch ((AirBrakeHandleState)TrainManager.PlayerTrain.Handles.Brake.Safety)
+					{
+						case AirBrakeHandleState.Release: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Release; break;
+						case AirBrakeHandleState.Lap: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Lap; break;
+						case AirBrakeHandleState.Service: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Service; break;
+						default: BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = BlackBoxBrake.Emergency; break;
 					}
-				} else {
+				}
+				else
+				{
 					BlackBoxEntries[BlackBoxEntryCount].BrakeSafety = (BlackBoxBrake)TrainManager.PlayerTrain.Handles.Brake.Safety;
 				}
 				BlackBoxEntries[BlackBoxEntryCount].EventToken = BlackBoxEventToken.None;

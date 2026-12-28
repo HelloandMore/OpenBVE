@@ -23,7 +23,8 @@ using ContentAlignment = System.Drawing.ContentAlignment;
 using Control = System.Windows.Forms.Control;
 using Path = OpenBveApi.Path;
 
-namespace OpenBve {
+namespace OpenBve
+{
 	internal partial class formMain : Form
 	{
 		private formMain()
@@ -36,7 +37,7 @@ namespace OpenBve {
 			get => base.Text;
 			set => base.Text = value;
 		}
-		
+
 		internal static LaunchParameters ShowMainDialog(LaunchParameters initial)
 		{
 			using (formMain Dialog = new formMain())
@@ -164,7 +165,7 @@ namespace OpenBve {
 			ZukiImage = LoadImage(MenuFolder, "zuki.png");
 			Image Logo = LoadImage(MenuFolder, "logo.png");
 			if (Logo != null) pictureboxLogo.Image = Logo;
-			pictureboxRouteImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"),"error_route.png");
+			pictureboxRouteImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"), "error_route.png");
 			pictureboxTrainImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"), "error_train.png");
 			// route selection
 			listviewRouteFiles.SmallImageList = new ImageList { TransparentColor = Color.White };
@@ -268,14 +269,16 @@ namespace OpenBve {
 			{
 				textboxRouteFolder.Text = Interface.CurrentOptions.RouteFolder;
 			}
-			else {
+			else
+			{
 				textboxRouteFolder.Text = Program.FileSystem.InitialRouteFolder;
 			}
 			if (Interface.CurrentOptions.TrainFolder.Length != 0 && Directory.Exists(Interface.CurrentOptions.TrainFolder))
 			{
 				textboxTrainFolder.Text = Interface.CurrentOptions.TrainFolder;
 			}
-			else {
+			else
+			{
 				textboxTrainFolder.Text = Program.FileSystem.InitialTrainFolder;
 			}
 			// encodings
@@ -316,7 +319,8 @@ namespace OpenBve {
 				{
 					radiobuttonReview.Enabled = false;
 				}
-				else {
+				else
+				{
 					double ratio = Game.CurrentScore.Maximum == 0 ? 0.0 : Game.CurrentScore.CurrentValue / (double)Game.CurrentScore.Maximum;
 					if (ratio < 0.0) ratio = 0.0;
 					if (ratio > 1.0) ratio = 1.0;
@@ -328,26 +332,28 @@ namespace OpenBve {
 					labelReviewTimeValue.Text = Game.LogDateTime.ToString("HH:mm:ss", Culture);
 					switch (Interface.CurrentOptions.PreviousGameMode)
 					{
-						case GameMode.Arcade: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","arcade"}); break;
-						case GameMode.Normal: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","normal"}); break;
-						case GameMode.Expert: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","expert"}); break;
-						default: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","unknown"}); break;
+						case GameMode.Arcade: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "arcade" }); break;
+						case GameMode.Normal: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "normal" }); break;
+						case GameMode.Expert: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "expert" }); break;
+						default: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "unknown" }); break;
 					}
 					if (Game.CurrentScore.Maximum == 0)
 					{
 						labelRatingColor.BackColor = Color.Gray;
-						labelRatingDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"rating","unknown"});
+						labelRatingDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "rating", "unknown" });
 					}
-					else {
+					else
+					{
 						Color[] Colors = { Color.PaleVioletRed, Color.IndianRed, Color.Peru, Color.Goldenrod, Color.DarkKhaki, Color.YellowGreen, Color.MediumSeaGreen, Color.MediumAquamarine, Color.SkyBlue, Color.CornflowerBlue };
 						if (index >= 0 & index < Colors.Length)
 						{
 							labelRatingColor.BackColor = Colors[index];
 						}
-						else {
+						else
+						{
 							labelRatingColor.BackColor = Color.Gray;
 						}
-						labelRatingDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"rating", index.ToString(Culture)});
+						labelRatingDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "rating", index.ToString(Culture) });
 					}
 					labelRatingAchievedValue.Text = Game.CurrentScore.CurrentValue.ToString(Culture);
 					labelRatingMaximumValue.Text = Game.CurrentScore.Maximum.ToString(Culture);
@@ -375,7 +381,8 @@ namespace OpenBve {
 			{
 				radiobuttonFullscreen.Checked = true;
 			}
-			else {
+			else
+			{
 				radiobuttonWindow.Checked = true;
 			}
 			comboboxVSync.Items.Clear();
@@ -411,7 +418,8 @@ namespace OpenBve {
 			{
 				comboboxInterpolation.SelectedIndex = (int)Interface.CurrentOptions.Interpolation;
 			}
-			else {
+			else
+			{
 				comboboxInterpolation.SelectedIndex = 3;
 			}
 			comboBoxTimeTableDisplayMode.Items.Clear();
@@ -431,14 +439,16 @@ namespace OpenBve {
 				updownAnisotropic.Minimum = 0;
 				updownAnisotropic.Maximum = 0;
 			}
-			else {
+			else
+			{
 				updownAnisotropic.Minimum = 1;
 				updownAnisotropic.Maximum = Interface.CurrentOptions.AnisotropicFilteringMaximum;
 				if (Interface.CurrentOptions.AnisotropicFilteringLevel >= updownAnisotropic.Minimum & Interface.CurrentOptions.AnisotropicFilteringLevel <= updownAnisotropic.Maximum)
 				{
 					updownAnisotropic.Value = Interface.CurrentOptions.AnisotropicFilteringLevel;
 				}
-				else {
+				else
+				{
 					updownAnisotropic.Value = updownAnisotropic.Minimum;
 				}
 			}
@@ -508,15 +518,15 @@ namespace OpenBve {
 			{
 				// ignore
 			}
-			
+
 			radiobuttonStart_CheckedChanged(this, EventArgs.Empty); // Mono mucks up the button colors and selections if non-default color and we don't reset them
 			string defaultFont = comboBoxFont.Font.Name;
-			
+
 			List<FontFamily> fonts = FontFamily.Families.ToList();
 			List<string> addedFonts = new List<string>();
 			for (int i = fonts.Count - 1; i > 0; i--)
 			{
-				
+
 				if ((Program.CurrentHost.Platform == HostPlatform.WINE && Fonts.BlockedFonts.Any(f => fonts[i].Name.StartsWith(f))) || (Program.CurrentHost.Platform != HostPlatform.WINE && Fonts.BlockedFonts.Contains(fonts[i].Name)))
 				{
 					fonts.RemoveAt(i);
@@ -568,6 +578,11 @@ namespace OpenBve {
 
 			panelOptionsPage2.Visible = false; // Deliberately hide, as changing font can glitch this into visibility
 			comboBoxFont.DrawItem += comboBoxFont_DrawItem;
+
+			// Initialize theme system
+			ThemeManager.SetTheme(Interface.CurrentOptions.Theme);
+			ApplyTheme();
+			UpdateThemeButtonText();
 		}
 
 		private void comboBoxFont_SelectedIndexChanged(object sender, EventArgs e)
@@ -584,14 +599,14 @@ namespace OpenBve {
 				catch
 				{
 					// setting the font failed, so roll back
-					MessageBox.Show(@"Failed to set font " + font.Name, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					MessageBox.Show(@"Failed to set font " + font.Name, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" }), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 					SetFont(Controls, oldFont);
 					Interface.CurrentOptions.Font = oldFont;
 					Program.Renderer.Fonts = new Fonts(Program.CurrentHost, Program.Renderer, oldFont);
 				}
-				
+
 			}
-			
+
 		}
 
 		private void comboBoxFont_DrawItem(object sender, DrawItemEventArgs e)
@@ -600,9 +615,12 @@ namespace OpenBve {
 			var fontFamily = (FontFamily)comboBox.Items[e.Index];
 			var fallback = false;
 			Font font;
-			try {
+			try
+			{
 				font = new Font(fontFamily, comboBox.Font.SizeInPoints);
-			} catch {
+			}
+			catch
+			{
 				// Fallback to render the font name with current font
 				font = new Font(Interface.CurrentOptions.Font, comboBox.Font.SizeInPoints);
 				fallback = true;
@@ -627,145 +645,145 @@ namespace OpenBve {
 		{
 			Translations.SetInGameLanguage(Translations.CurrentLanguageCode);
 			// Main form title bar
-			Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"});
+			Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" });
 			/*
 			 * Localisation for strings in main panel
 			 */
-			radiobuttonStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","start"});
-			radiobuttonReview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","review"});
-			radiobuttonControls.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","controls"});
-			radiobuttonOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","options"});
-			linkHomepage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","homepage"});
-			buttonClose.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","close"});
-			radioButtonPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","packages"});
-			linkLabelCheckUpdates.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates"});
-			linkLabelReportBug.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","reportbug"});
-			aboutLabel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","about"});
+			radiobuttonStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "start" });
+			radiobuttonReview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "review" });
+			radiobuttonControls.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "controls" });
+			radiobuttonOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "options" });
+			linkHomepage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "homepage" });
+			buttonClose.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "close" });
+			radioButtonPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "packages" });
+			linkLabelCheckUpdates.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates" });
+			linkLabelReportBug.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "reportbug" });
+			aboutLabel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "about" });
 			/*
 			 * Localisation for strings in the options pane
 			 */
-			labelOptionsTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","title"});
+			labelOptionsTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "title" });
 			//Basic display mode settings
-			groupboxDisplayMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_mode"});
-			radiobuttonWindow.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_mode_window"});
-			radiobuttonFullscreen.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_mode_fullscreen"});
-			labelVSync.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_vsync"});
-			comboboxVSync.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_vsync_off"});
-			comboboxVSync.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_vsync_on"});
-			labelHUDScale.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","hud_size"});
-			labelHUDSmall.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","hud_size_small"});
-			labelHUDNormal.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","hud_size_normal"});
-			labelHUDLarge.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","hud_size_large"});
-			labelFontName.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","font"});
+			groupboxDisplayMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_mode" });
+			radiobuttonWindow.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_mode_window" });
+			radiobuttonFullscreen.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_mode_fullscreen" });
+			labelVSync.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_vsync" });
+			comboboxVSync.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_vsync_off" });
+			comboboxVSync.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_vsync_on" });
+			labelHUDScale.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "hud_size" });
+			labelHUDSmall.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "hud_size_small" });
+			labelHUDNormal.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "hud_size_normal" });
+			labelHUDLarge.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "hud_size_large" });
+			labelFontName.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "font" });
 			//Windowed Mode
-			groupboxWindow.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_window"});
-			labelWindowWidth.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_window_width"});
-			labelWindowHeight.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_window_height"});
+			groupboxWindow.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_window" });
+			labelWindowWidth.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_window_width" });
+			labelWindowHeight.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_window_height" });
 			//Fullscreen
-			groupboxFullscreen.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_fullscreen"});
-			labelFullscreenWidth.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_fullscreen_width"});
-			labelFullscreenHeight.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_fullscreen_height"});
-			labelFullscreenBits.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","display_fullscreen_bits"});
+			groupboxFullscreen.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_fullscreen" });
+			labelFullscreenWidth.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_fullscreen_width" });
+			labelFullscreenHeight.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_fullscreen_height" });
+			labelFullscreenBits.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "display_fullscreen_bits" });
 			//Interpolation, AA and AF
-			groupboxInterpolation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation"});
-			labelInterpolation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode"});
-			comboboxInterpolation.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_nearest"});
-			comboboxInterpolation.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_bilinear"});
-			comboboxInterpolation.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_nearestmipmap"});
-			comboboxInterpolation.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_bilinearmipmap"});
-			comboboxInterpolation.Items[4] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_trilinearmipmap"});
-			comboboxInterpolation.Items[5] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_anisotropic"});
-			labelAnisotropic.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_anisotropic_level"});
-			labelAntiAliasing.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_antialiasing_level"});
-			labelTransparency.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency"});
-			labelTransparencyPerformance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency_sharp"});
-			labelTransparencyQuality.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency_smooth"});
-			groupboxDistance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance"});
+			groupboxInterpolation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation" });
+			labelInterpolation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode" });
+			comboboxInterpolation.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_nearest" });
+			comboboxInterpolation.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_bilinear" });
+			comboboxInterpolation.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_nearestmipmap" });
+			comboboxInterpolation.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_bilinearmipmap" });
+			comboboxInterpolation.Items[4] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_trilinearmipmap" });
+			comboboxInterpolation.Items[5] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_mode_anisotropic" });
+			labelAnisotropic.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_anisotropic_level" });
+			labelAntiAliasing.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_antialiasing_level" });
+			labelTransparency.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_transparency" });
+			labelTransparencyPerformance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_transparency_sharp" });
+			labelTransparencyQuality.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_interpolation_transparency_smooth" });
+			groupboxDistance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance" });
 			//Viewing distance and motion blur
-			labelDistance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_viewingdistance"});
-			labelDistanceUnit.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_viewingdistance_meters"});
-			labelMotionBlur.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur"});
-			comboboxMotionBlur.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur_none"});
-			comboboxMotionBlur.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur_low"});
-			comboboxMotionBlur.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur_medium"});
-			comboboxMotionBlur.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur_high"});
-			labelMotionBlur.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_distance_motionblur"});
+			labelDistance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_viewingdistance" });
+			labelDistanceUnit.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_viewingdistance_meters" });
+			labelMotionBlur.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur" });
+			comboboxMotionBlur.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur_none" });
+			comboboxMotionBlur.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur_low" });
+			comboboxMotionBlur.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur_medium" });
+			comboboxMotionBlur.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur_high" });
+			labelMotionBlur.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "quality_distance_motionblur" });
 			//Simulation
-			groupboxSimulation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation"});
-			checkboxToppling.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation_toppling"});
-			checkboxCollisions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation_collisions"});
-			checkboxDerailments.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation_derailments"});
-			checkboxBlackBox.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation_blackbox"});
-			checkBoxLoadingSway.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_simulation_loadingsway"});
+			groupboxSimulation.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation" });
+			checkboxToppling.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation_toppling" });
+			checkboxCollisions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation_collisions" });
+			checkboxDerailments.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation_derailments" });
+			checkboxBlackBox.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation_blackbox" });
+			checkBoxLoadingSway.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_simulation_loadingsway" });
 			//Controls
-			groupboxControls.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_controls"});
-			checkboxJoysticksUsed.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_controls_joysticks"});
-			checkBoxEBAxis.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_controls_ebaxis"});
-			labelJoystickAxisThreshold.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_controls_threshold"});
+			groupboxControls.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_controls" });
+			checkboxJoysticksUsed.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_controls_joysticks" });
+			checkBoxEBAxis.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_controls_ebaxis" });
+			labelJoystickAxisThreshold.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_controls_threshold" });
 			//Sound
-			groupboxSound.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_sound"});
-			labelSoundNumber.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","misc_sound_number"});
+			groupboxSound.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_sound" });
+			labelSoundNumber.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "misc_sound_number" });
 			//Verbosity
-			groupboxVerbosity.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity"});
-			checkboxWarningMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_warningmessages"});
-			checkboxErrorMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_errormessages"});
-			checkBoxAccessibility.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_accessibilityaids"});
+			groupboxVerbosity.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "verbosity" });
+			checkboxWarningMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "verbosity_warningmessages" });
+			checkboxErrorMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "verbosity_errormessages" });
+			checkBoxAccessibility.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "verbosity_accessibilityaids" });
 			//Advanced Options
-			groupBoxAdvancedOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced"});
-			checkBoxLoadInAdvance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_load_advance"});
-			checkBoxUnloadTextures.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_unload_textures"});
-			checkBoxIsUseNewRenderer.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_is_use_new_renderer"});
-			labelTimeAcceleration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_timefactor"});
-			labelCursor.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_cursor"});
+			groupBoxAdvancedOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced" });
+			checkBoxLoadInAdvance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced_load_advance" });
+			checkBoxUnloadTextures.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced_unload_textures" });
+			checkBoxIsUseNewRenderer.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced_is_use_new_renderer" });
+			labelTimeAcceleration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced_timefactor" });
+			labelCursor.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "advanced_cursor" });
 			//Other Options
-			groupBoxOther.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other"});
-			labelTimeTableDisplayMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other_timetable_mode"});
-			comboBoxTimeTableDisplayMode.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other_timetable_mode_none"});
-			comboBoxTimeTableDisplayMode.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other_timetable_mode_default"});
-			comboBoxTimeTableDisplayMode.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other_timetable_mode_autogenerated"});
-			comboBoxTimeTableDisplayMode.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","other_timetable_mode_prefercustom"});
+			groupBoxOther.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other" });
+			labelTimeTableDisplayMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other_timetable_mode" });
+			comboBoxTimeTableDisplayMode.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other_timetable_mode_none" });
+			comboBoxTimeTableDisplayMode.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other_timetable_mode_default" });
+			comboBoxTimeTableDisplayMode.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other_timetable_mode_autogenerated" });
+			comboBoxTimeTableDisplayMode.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "other_timetable_mode_prefercustom" });
 			//Options Page
-			buttonOptionsPrevious.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","page_previous"});
-			buttonOptionsNext.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","page_next"});
-			checkBoxPanel2Extended.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","panel2_extended"});
+			buttonOptionsPrevious.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "page_previous" });
+			buttonOptionsNext.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "page_next" });
+			checkBoxPanel2Extended.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "panel2_extended" });
 			/*
 			 * Options Page 2
 			 */
 			//Package directories
-			groupBoxPackageOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","packages"});
-			buttonSetRouteDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_choose"});
-			buttonTrainInstallationDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_choose"});
-			buttonOtherDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_choose"});
+			groupBoxPackageOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "packages" });
+			buttonSetRouteDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_choose" });
+			buttonTrainInstallationDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_choose" });
+			buttonOtherDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_choose" });
 			textBoxRouteDirectory.Text = Program.FileSystem.RouteInstallationDirectory;
 			textBoxTrainDirectory.Text = Program.FileSystem.TrainInstallationDirectory;
 			textBoxOtherDirectory.Text = Program.FileSystem.OtherInstallationDirectory;
-			labelRouteInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_route_directory"});
-			labelTrainInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_train_directory"});
-			labelOtherInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_other_directory"});
-			labelPackageCompression.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","package_compression"});
+			labelRouteInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_route_directory" });
+			labelTrainInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_train_directory" });
+			labelOtherInstallDirectory.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_other_directory" });
+			labelPackageCompression.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "package_compression" });
 			//Kiosk Mode
-			groupBoxKioskMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","kiosk_mode"});
-			checkBoxEnableKiosk.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","kiosk_mode_enable"});
-			labelKioskTimeout.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","kiosk_mode_timer"});
-			labelRailDriverSpeedUnits.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"raildriver","speedunits"});
-			comboBoxRailDriverUnits.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"raildriver","milesperhour"});
-			comboBoxRailDriverUnits.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"raildriver","kilometersperhour"});
-			labelRailDriverCalibration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"raildriver","setcalibration"});
-			buttonRailDriverCalibration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"raildriver","launch"});
-			checkBoxTransparencyFix.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","transparencyfix"});
-			checkBoxHacks.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","hacks_enable"});
+			groupBoxKioskMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "kiosk_mode" });
+			checkBoxEnableKiosk.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "kiosk_mode_enable" });
+			labelKioskTimeout.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "kiosk_mode_timer" });
+			labelRailDriverSpeedUnits.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "raildriver", "speedunits" });
+			comboBoxRailDriverUnits.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "raildriver", "milesperhour" });
+			comboBoxRailDriverUnits.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "raildriver", "kilometersperhour" });
+			labelRailDriverCalibration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "raildriver", "setcalibration" });
+			buttonRailDriverCalibration.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "raildriver", "launch" });
+			checkBoxTransparencyFix.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "transparencyfix" });
+			checkBoxHacks.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "hacks_enable" });
 			//Object Parser Options
-			groupBoxObjectParser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","object_parser"});
-			labelXparser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","xobject_parser"});
-			labelObjparser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","objobject_parser"});
+			groupBoxObjectParser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "object_parser" });
+			labelXparser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "xobject_parser" });
+			labelObjparser.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "objobject_parser" });
 			//Input Device
-			groupBoxInputDevice.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin"});
-			labelInputDevice.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_warning"});
-			listviewInputDevice.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_name"});
-			listviewInputDevice.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_status"});
-			listviewInputDevice.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_version"});
-			listviewInputDevice.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_provider"});
-			listviewInputDevice.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_file_name"});
+			groupBoxInputDevice.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin" });
+			labelInputDevice.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_warning" });
+			listviewInputDevice.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_name" });
+			listviewInputDevice.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_status" });
+			listviewInputDevice.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_version" });
+			listviewInputDevice.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_provider" });
+			listviewInputDevice.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_file_name" });
 			{
 				listviewInputDevice.Items.Clear();
 				ListViewItem[] Items = new ListViewItem[InputDevicePlugin.AvailablePluginInfos.Count];
@@ -777,67 +795,67 @@ namespace OpenBve {
 				listviewInputDevice.Items.AddRange(Items);
 				listviewInputDevice.AutoResizeColumns(ColumnHeaderAutoResizeStyle.None);
 			}
-			checkBoxInputDeviceEnable.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_switch"});
-			buttonInputDeviceConfig.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","input_device_plugin_config"});
+			checkBoxInputDeviceEnable.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_switch" });
+			buttonInputDeviceConfig.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "input_device_plugin_config" });
 			/*
 			 * Localisation for strings in the game start pane
 			 */
-			labelStartTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","title"});
-			labelRoute.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route"});
-			groupboxRouteSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_selection"});
-			tabpageRouteBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_browse"});
-			tabpageRouteRecently.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_recently"});
-			tabPageRoutePackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list"});
-			groupboxRouteDetails.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_details"});
-			tabpageRouteDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_description"});
-			tabpageRouteMap.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_map"});
-			tabpageRouteGradient.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_gradient"});
-			tabpageRouteSettings.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings"});
-			labelRouteEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding"});
+			labelStartTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "title" });
+			labelRoute.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route" });
+			groupboxRouteSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_selection" });
+			tabpageRouteBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_browse" });
+			tabpageRouteRecently.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_recently" });
+			tabPageRoutePackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list" });
+			groupboxRouteDetails.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_details" });
+			tabpageRouteDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_description" });
+			tabpageRouteMap.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_map" });
+			tabpageRouteGradient.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_gradient" });
+			tabpageRouteSettings.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_settings" });
+			labelRouteEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_settings_encoding" });
 			comboboxRouteEncoding.Items[0] = @"(UTF-8)";
-			labelRouteEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding_preview"});
-			labelTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train"});
-			groupboxTrainSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_selection"});
-			tabpageTrainBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_browse"});
-			tabpageTrainRecently.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_recently"});
-			tabpageTrainDefault.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_default"});
-			tabPageTrainPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list"});
-			checkboxTrainDefault.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_usedefault"});
-			groupboxTrainDetails.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_details"});
-			tabpageTrainDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_description"});
-			tabpageTrainSettings.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_settings"});
-			labelTrainEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_settings_encoding"});
-			labelReverseConsist.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_settings_reverseconsist"});
+			labelRouteEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "route_settings_encoding_preview" });
+			labelTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train" });
+			groupboxTrainSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_selection" });
+			tabpageTrainBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_browse" });
+			tabpageTrainRecently.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_recently" });
+			tabpageTrainDefault.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_default" });
+			tabPageTrainPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list" });
+			checkboxTrainDefault.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_usedefault" });
+			groupboxTrainDetails.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_details" });
+			tabpageTrainDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_description" });
+			tabpageTrainSettings.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_settings" });
+			labelTrainEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_settings_encoding" });
+			labelReverseConsist.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_settings_reverseconsist" });
 			comboboxTrainEncoding.Items[0] = @"(UTF-8)";
-			labelTrainEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_settings_encoding_preview"});
-			labelStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","start"});
-			labelMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","start_mode"});
-			buttonStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","start_start"});
-			comboboxMode.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","arcade"});
-			comboboxMode.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","normal"});
-			comboboxMode.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","expert"});
-			labelCompatibilitySignalSet.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","compatibility_signals"});
+			labelTrainEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_settings_encoding_preview" });
+			labelStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "start" });
+			labelMode.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "start_mode" });
+			buttonStart.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "start_start" });
+			comboboxMode.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "arcade" });
+			comboboxMode.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "normal" });
+			comboboxMode.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "expert" });
+			labelCompatibilitySignalSet.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "compatibility_signals" });
 			/*
 			 * Localisation for strings in the game review pane
 			 */
-			labelReviewTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","title"});
-			labelConditions.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions"});
-			groupboxReviewRoute.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_route"});
-			labelReviewRouteCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_route_file"});
-			groupboxReviewTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_train"});
-			labelReviewTrainCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_train_folder"});
-			groupboxReviewDateTime.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_datetime"});
-			labelReviewDateCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_datetime_date"});
-			labelReviewTimeCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","conditions_datetime_time"});
-			labelScore.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score"});
-			groupboxRating.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_rating"});
-			labelRatingModeCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_rating_mode"});
+			labelReviewTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "title" });
+			labelConditions.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions" });
+			groupboxReviewRoute.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_route" });
+			labelReviewRouteCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_route_file" });
+			groupboxReviewTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_train" });
+			labelReviewTrainCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_train_folder" });
+			groupboxReviewDateTime.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_datetime" });
+			labelReviewDateCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_datetime_date" });
+			labelReviewTimeCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "conditions_datetime_time" });
+			labelScore.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score" });
+			groupboxRating.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_rating" });
+			labelRatingModeCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_rating_mode" });
 			switch (Interface.CurrentOptions.PreviousGameMode)
 			{
-				case GameMode.Arcade: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","arcade"}); break;
-				case GameMode.Normal: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","normal"}); break;
-				case GameMode.Expert: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","expert"}); break;
-				default: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"mode","unkown"}); break;
+				case GameMode.Arcade: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "arcade" }); break;
+				case GameMode.Normal: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "normal" }); break;
+				case GameMode.Expert: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "expert" }); break;
+				default: labelRatingModeValue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "mode", "unkown" }); break;
 			}
 			{
 				double ratio = Game.CurrentScore.Maximum == 0 ? 0.0 : (double)Game.CurrentScore.CurrentValue / Game.CurrentScore.Maximum;
@@ -845,25 +863,25 @@ namespace OpenBve {
 				if (ratio > 1.0) ratio = 1.0;
 				int index = (int)Math.Floor(ratio * Translations.RatingsCount);
 				if (index >= Translations.RatingsCount) index = Translations.RatingsCount - 1;
-				labelRatingDescription.Text = Game.CurrentScore.Maximum == 0 ? Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"rating","unknown"}) : Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"rating",index.ToString(System.Globalization.CultureInfo.InvariantCulture)});
+				labelRatingDescription.Text = Game.CurrentScore.Maximum == 0 ? Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "rating", "unknown" }) : Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "rating", index.ToString(System.Globalization.CultureInfo.InvariantCulture) });
 			}
-			labelRatingAchievedCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_rating_achieved"});
-			labelRatingMaximumCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_rating_maximum"});
-			labelRatingRatioCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_rating_ratio"});
-			groupboxScore.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log"});
-			listviewScore.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_list_time"});
-			listviewScore.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_list_position"});
-			listviewScore.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_list_value"});
-			listviewScore.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_list_cumulative"});
-			listviewScore.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_list_reason"});
+			labelRatingAchievedCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_rating_achieved" });
+			labelRatingMaximumCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_rating_maximum" });
+			labelRatingRatioCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_rating_ratio" });
+			groupboxScore.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log" });
+			listviewScore.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_list_time" });
+			listviewScore.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_list_position" });
+			listviewScore.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_list_value" });
+			listviewScore.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_list_cumulative" });
+			listviewScore.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_list_reason" });
 			ShowScoreLog(checkboxScorePenalties.Checked);
-			checkboxScorePenalties.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_penalties"});
-			buttonScoreExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","score_log_export"});
-			labelBlackBox.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","blackbox"});
-			labelBlackBoxFormat.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","blackbox_format"});
-			comboboxBlackBoxFormat.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","blackbox_format_csv"});
-			comboboxBlackBoxFormat.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","blackbox_format_text"});
-			buttonBlackBoxExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"review","blackbox_export"});
+			checkboxScorePenalties.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_penalties" });
+			buttonScoreExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "score_log_export" });
+			labelBlackBox.Text = @" " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "blackbox" });
+			labelBlackBoxFormat.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "blackbox_format" });
+			comboboxBlackBoxFormat.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "blackbox_format_csv" });
+			comboboxBlackBoxFormat.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "blackbox_format_text" });
+			buttonBlackBoxExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "review", "blackbox_export" });
 			/*
 			 * Localisation for strings related to controls (Keyboard etc.)
 			 */
@@ -871,39 +889,39 @@ namespace OpenBve {
 			{
 				listviewControls.SelectedItems[i].Selected = false;
 			}
-			labelControlsTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","title"});
-			listviewControls.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","list_command"});
-			listviewControls.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","list_type"});
-			listviewControls.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","list_description"});
-			listviewControls.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","list_assignment"});
-			listviewControls.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","list_option"});
-			buttonControlAdd.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","add"});
-			buttonControlRemove.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","remove"});
-			buttonControlsImport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","import"});
-			buttonControlsExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","export"});
-			buttonControlReset.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","reset"});
-			buttonControlUp.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","up"});
-			buttonControlDown.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","down"});
-			groupboxControl.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection"});
-			labelCommand.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_command"});
-			labelCommandOption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_command_option"});
-			radiobuttonKeyboard.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard"});
-			labelKeyboardKey.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_key"});
-			labelKeyboardModifier.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_modifiers"});
+			labelControlsTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "title" });
+			listviewControls.Columns[0].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "list_command" });
+			listviewControls.Columns[1].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "list_type" });
+			listviewControls.Columns[2].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "list_description" });
+			listviewControls.Columns[3].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "list_assignment" });
+			listviewControls.Columns[4].Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "list_option" });
+			buttonControlAdd.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "add" });
+			buttonControlRemove.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "remove" });
+			buttonControlsImport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "import" });
+			buttonControlsExport.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "export" });
+			buttonControlReset.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "reset" });
+			buttonControlUp.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "up" });
+			buttonControlDown.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "down" });
+			groupboxControl.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection" });
+			labelCommand.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_command" });
+			labelCommandOption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_command_option" });
+			radiobuttonKeyboard.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard" });
+			labelKeyboardKey.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_key" });
+			labelKeyboardModifier.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_modifiers" });
 			//Load text for SHIFT modifier
-			checkboxKeyboardShift.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_modifiers_shift"});
+			checkboxKeyboardShift.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_modifiers_shift" });
 			//Shift CTRL
 			checkboxKeyboardCtrl.Location = new Point(checkboxKeyboardShift.Location.X + (checkboxKeyboardShift.Text.Length + 5) * 5, checkboxKeyboardCtrl.Location.Y);
 			//Load text for CTRL modifier
-			checkboxKeyboardCtrl.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_modifiers_ctrl"});
+			checkboxKeyboardCtrl.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_modifiers_ctrl" });
 			//Shift ALT to suit
 			checkboxKeyboardAlt.Location = new Point(checkboxKeyboardCtrl.Location.X + (checkboxKeyboardCtrl.Text.Length + 5) * 5, checkboxKeyboardAlt.Location.Y);
-			
-			checkboxKeyboardAlt.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_modifiers_alt"});
-			radiobuttonJoystick.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_joystick"});
-			labelJoystickAssignmentCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_joystick_assignment"});
-			textboxJoystickGrab.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","selection_keyboard_assignment_grab"});
-			groupboxJoysticks.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"controls","attached"});
+
+			checkboxKeyboardAlt.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_modifiers_alt" });
+			radiobuttonJoystick.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_joystick" });
+			labelJoystickAssignmentCaption.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_joystick_assignment" });
+			textboxJoystickGrab.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "selection_keyboard_assignment_grab" });
+			groupboxJoysticks.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "controls", "attached" });
 			{
 				listviewControls.Items.Clear();
 				comboboxCommand.DataSource = new BindingSource(Translations.CommandInfos, null);
@@ -913,7 +931,7 @@ namespace OpenBve {
 				comboboxKeyboardKey.DataSource = new BindingSource(Translations.TranslatedKeys, null);
 				comboboxKeyboardKey.DisplayMember = "Value";
 				comboboxKeyboardKey.ValueMember = "Key";
-				
+
 				ListViewItem[] listItems = new ListViewItem[Interface.CurrentControls.Length];
 				for (int i = 0; i < Interface.CurrentControls.Length; i++)
 				{
@@ -928,119 +946,119 @@ namespace OpenBve {
 			 * 
 			 */
 			//Navigation buttons
-			buttonBack.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_back"});
-			buttonCreatePackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_create"});
-			buttonBack2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_back"});
-			buttonNext.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_next"});
-			buttonCancel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_cancel"});
-			buttonProceedAnyway1.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_install"});
-			buttonCancel2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_cancel"});
-			buttonCreateProceed.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_next"});
-			buttonAbort.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_abort"});
-			buttonProceedAnyway.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","button_ignore"});
+			buttonBack.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_back" });
+			buttonCreatePackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_create" });
+			buttonBack2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_back" });
+			buttonNext.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_next" });
+			buttonCancel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_cancel" });
+			buttonProceedAnyway1.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_install" });
+			buttonCancel2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_cancel" });
+			buttonCreateProceed.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_next" });
+			buttonAbort.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_abort" });
+			buttonProceedAnyway.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "button_ignore" });
 			//Main display tab
-			labelPackagesTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","title"});
-			labelInstalledPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list"});
-			labelPackageListType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_type"});
-			buttonInstallPackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_button"});
-			buttonUninstallPackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","uninstall_button"});
-			createPackageButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_button"});
-			comboBoxPackageType.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_route"});
-			comboBoxPackageType.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_train"});
-			comboBoxPackageType.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_other"});
-			routeName.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			routeVersion.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_version"});
-			routeAuthor.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_author"});
-			routeWebsite.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
+			labelPackagesTitle.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "title" });
+			labelInstalledPackages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list" });
+			labelPackageListType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_type" });
+			buttonInstallPackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_button" });
+			buttonUninstallPackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "uninstall_button" });
+			createPackageButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_button" });
+			comboBoxPackageType.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_route" });
+			comboBoxPackageType.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_train" });
+			comboBoxPackageType.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_other" });
+			routeName.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			routeVersion.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_version" });
+			routeAuthor.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_author" });
+			routeWebsite.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
 			//Creation tab 1
-			labelPackageCreationHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_header"});
-			SaveFileNameButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_saveas_button"});
-			labelSaveAs.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_saveas_label"});
-			labelDependanciesNextStep.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_nextstep"});
-			newPackageClearSelectionButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_clearselection"});
-			addPackageItemsButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_additems"});
-			labelSelectFiles.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_selecteditems"});
-			labelNewGUID.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_new_guid"});
-			dataGridViewTextBoxColumn21.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			dataGridViewTextBoxColumn22.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_version"});
-			dataGridViewTextBoxColumn23.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_author"});
-			dataGridViewTextBoxColumn24.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
+			labelPackageCreationHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_header" });
+			SaveFileNameButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_saveas_button" });
+			labelSaveAs.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_saveas_label" });
+			labelDependanciesNextStep.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies_nextstep" });
+			newPackageClearSelectionButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_clearselection" });
+			addPackageItemsButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_additems" });
+			labelSelectFiles.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_selecteditems" });
+			labelNewGUID.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_new_guid" });
+			dataGridViewTextBoxColumn21.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			dataGridViewTextBoxColumn22.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_version" });
+			dataGridViewTextBoxColumn23.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_author" });
+			dataGridViewTextBoxColumn24.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
 			//Replace package panel of creation tab
-			replacePackageButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","replace_select"});
-			packageToReplaceLabel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","replace_choose"});
+			replacePackageButton.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "replace_select" });
+			packageToReplaceLabel.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "replace_choose" });
 			//New package panel
-			radioButtonQ2Other.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_other"});
-			radioButtonQ2Route.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_route"});
-			radioButtonQ2Train.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_train"});
-			labelPackageType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_select"});
-			labelReplacePackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_replace"});
-			radioButtonQ1Yes.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_yes"});
-			radioButtonQ1No.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_no"});
+			radioButtonQ2Other.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_other" });
+			radioButtonQ2Route.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_route" });
+			radioButtonQ2Train.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_train" });
+			labelPackageType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_select" });
+			labelReplacePackage.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_replace" });
+			radioButtonQ1Yes.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_yes" });
+			radioButtonQ1No.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_no" });
 			//Please wait tab
-			labelPleaseWait.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","processing"});
-			labelProgressFile.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","unknown_file"});
+			labelPleaseWait.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "processing" });
+			labelProgressFile.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "unknown_file" });
 			//Missing dependancies tab
 			/*
 			 * NOTE: THIS TAB IS MULTI-FUNCTIONAL, AND MAY BE UPDATED AT RUNTIME
 			 * REMEMBER TO RESET AFTERWARDS
 			 * 
 			 */
-			labelMissingDependanciesText1.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_dependancies_unmet"});
-			labelMissingDependanciesText2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","shownlist"});
-			labelDependancyErrorHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_dependancies_unmet_header"});
+			labelMissingDependanciesText1.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_dependancies_unmet" });
+			labelMissingDependanciesText2.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "shownlist" });
+			labelDependancyErrorHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_dependancies_unmet_header" });
 			//Install tab
 			/*
 			 * NOTE: THIS TAB IS MULTI-FUNCTIONAL, AND THE HEADER MAY BE UPDATED AT RUNTIME
 			 * REMEMBER TO RESET AFTERWARDS
 			 * 
 			 */
-			labelPackageName.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_name"});
-			labelPackageAuthor.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_author"});
-			labelPackageVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_version"});
-			labelPackageWebsite.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_website"});
-			labelPackageDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_description"});
+			labelPackageName.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_name" });
+			labelPackageAuthor.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_author" });
+			labelPackageVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_version" });
+			labelPackageWebsite.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_website" });
+			labelPackageDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_description" });
 
 			//Add dependancies panel
-			labelDependanciesHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies"});
-			labelInstalledDependancies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list"});
-			labelSelectedDependencies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","selected"});
-			labelDependancyType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_type"});
-			comboBoxDependancyType.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_route"});
-			comboBoxDependancyType.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_train"});
-			comboBoxDependancyType.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","type_other"});
-			buttonDepends.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_add"});
-			buttonReccomends.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_reccommends_add"});
-			dataGridViewTextBoxColumn13.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			dataGridViewTextBoxColumn14.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_version"});
-			dataGridViewTextBoxColumn15.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_author"});
-			dataGridViewTextBoxColumn16.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
-			dataGridViewTextBoxColumn1.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			dataGridViewTextBoxColumn2.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_minimum"});
-			dataGridViewTextBoxColumn3.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_maximum"});
-			dataGridViewTextBoxColumn4.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_packagetype"});
-			buttonRemove.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_remove"});
-			labelNoDependencyReminder.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_skip_if_none"});
-			website.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
+			labelDependanciesHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies" });
+			labelInstalledDependancies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list" });
+			labelSelectedDependencies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "selected" });
+			labelDependancyType.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_type" });
+			comboBoxDependancyType.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_route" });
+			comboBoxDependancyType.Items[1] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_train" });
+			comboBoxDependancyType.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "type_other" });
+			buttonDepends.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies_add" });
+			buttonReccomends.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_reccommends_add" });
+			dataGridViewTextBoxColumn13.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			dataGridViewTextBoxColumn14.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_version" });
+			dataGridViewTextBoxColumn15.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_author" });
+			dataGridViewTextBoxColumn16.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
+			dataGridViewTextBoxColumn1.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			dataGridViewTextBoxColumn2.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_minimum" });
+			dataGridViewTextBoxColumn3.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_maximum" });
+			dataGridViewTextBoxColumn4.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_packagetype" });
+			buttonRemove.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies_remove" });
+			labelNoDependencyReminder.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies_skip_if_none" });
+			website.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
 			//Version Error panel
-			labelBrokenDependancies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_dependancies_broken"});
-			labelNewVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","version_new"});
-			labelCurrentVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","version_current"});
-			dataGridViewTextBoxColumn5.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			dataGridViewTextBoxColumn6.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_maximum"});
-			dataGridViewTextBoxColumn7.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_minimum"});
-			dataGridViewTextBoxColumn8.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_author"});
-			website.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
-			groupBoxVersionErrorAction.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","error_action"});
-			radioButtonOverwrite.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","error_overwrite"});
-			radioButtonReplace.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","error_replace"});
+			labelBrokenDependancies.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_dependancies_broken" });
+			labelNewVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "version_new" });
+			labelCurrentVersion.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "version_current" });
+			dataGridViewTextBoxColumn5.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			dataGridViewTextBoxColumn6.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_maximum" });
+			dataGridViewTextBoxColumn7.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_minimum" });
+			dataGridViewTextBoxColumn8.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_author" });
+			website.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
+			groupBoxVersionErrorAction.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "error_action" });
+			radioButtonOverwrite.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "error_overwrite" });
+			radioButtonReplace.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "error_replace" });
 			// *** labelVersionError.Text is set dynamically at runtime ***
-			labelVersionErrorHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","install_version_error"});
-			dataGridViewTextBoxColumn9.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_name"});
-			dataGridViewTextBoxColumn10.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_version"});
-			dataGridViewTextBoxColumn11.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_author"});
-			dataGridViewTextBoxColumn12.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","list_website"});
+			labelVersionErrorHeader.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "install_version_error" });
+			dataGridViewTextBoxColumn9.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_name" });
+			dataGridViewTextBoxColumn10.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_version" });
+			dataGridViewTextBoxColumn11.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_author" });
+			dataGridViewTextBoxColumn12.HeaderText = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "list_website" });
 			//Please Wait panel
-			labelPleaseWait.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","processing"});
+			labelPleaseWait.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "processing" });
 			//Success panel
 			// *** Multi-functional, all labels set at runtime ***
 			//Uninstall result panel
@@ -1060,9 +1078,150 @@ namespace OpenBve {
 
 		}
 
+		// theme toggle
+		private void buttonThemeToggle_Click(object sender, EventArgs e)
+		{
+			// Toggle between light and dark theme
+			ThemeManager.ToggleTheme();
+			Interface.CurrentOptions.Theme = ThemeManager.CurrentTheme;
+
+			// Apply the new theme to all controls
+			ApplyTheme();
+
+			// Update the button text to reflect the current theme
+			UpdateThemeButtonText();
+		}
+
+		/// <summary>Updates the theme toggle button text based on current theme</summary>
+		private void UpdateThemeButtonText()
+		{
+			if (buttonThemeToggle != null)
+			{
+				// Show moon icon for light theme (suggesting switch to dark)
+				// Show sun icon for dark theme (suggesting switch to light)
+				buttonThemeToggle.Text = ThemeManager.CurrentTheme == ThemeType.Light ? "🌙" : "☀";
+			}
+		}
+
+		/// <summary>Applies the current theme to all form controls</summary>
+		private void ApplyTheme()
+		{
+			// Apply theme to the main form
+			this.BackColor = ThemeManager.GetFormBackground();
+			this.ForeColor = ThemeManager.GetTextColor();
+
+			// Apply theme to panels
+			ApplyThemeToControl(this);
+		}
+
+		/// <summary>Recursively applies theme to all child controls</summary>
+		/// <param name="control">The parent control to apply theme to</param>
+		private void ApplyThemeToControl(Control control)
+		{
+			foreach (Control child in control.Controls)
+			{
+				// Apply theme based on control type
+				switch (child)
+				{
+					case TabControl tabControl:
+						tabControl.BackColor = ThemeManager.GetTabBackground();
+						tabControl.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case TabPage tabPage:
+						tabPage.BackColor = ThemeManager.GetTabSelected();
+						tabPage.ForeColor = ThemeManager.GetTextColor();
+						tabPage.UseVisualStyleBackColor = false;
+						break;
+					case GroupBox groupBox:
+						groupBox.BackColor = ThemeManager.GetPanelBackground();
+						groupBox.ForeColor = ThemeManager.GetTextColor();
+						groupBox.FlatStyle = FlatStyle.Flat;
+						break;
+					case Panel panel:
+						panel.BackColor = ThemeManager.GetPanelBackground();
+						panel.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case ListView listView:
+						listView.BackColor = ThemeManager.GetListBackground();
+						listView.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case RichTextBox richTextBox:
+						richTextBox.BackColor = ThemeManager.GetControlBackground();
+						richTextBox.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case TextBox textBox:
+						textBox.BackColor = ThemeManager.GetControlBackground();
+						textBox.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case ComboBox comboBox:
+						comboBox.BackColor = ThemeManager.GetControlBackground();
+						comboBox.ForeColor = ThemeManager.GetTextColor();
+						comboBox.FlatStyle = FlatStyle.Flat;
+						break;
+					case Button button when button != buttonThemeToggle:
+						button.BackColor = ThemeManager.GetButtonBackground();
+						button.ForeColor = ThemeManager.GetTextColor();
+						button.FlatStyle = FlatStyle.Flat;
+						button.FlatAppearance.BorderColor = ThemeManager.GetButtonBorder();
+						button.FlatAppearance.BorderSize = 1;
+						button.FlatAppearance.MouseOverBackColor = ThemeManager.GetButtonHover();
+						button.FlatAppearance.MouseDownBackColor = ThemeManager.GetButtonPress();
+						break;
+					case Button button when button == buttonThemeToggle:
+						button.BackColor = ThemeManager.GetFormBackground();
+						button.ForeColor = ThemeManager.GetTextColor();
+						button.FlatStyle = FlatStyle.Flat;
+						button.FlatAppearance.BorderSize = 0;
+						button.FlatAppearance.MouseOverBackColor = ThemeManager.GetButtonHover();
+						break;
+					case LinkLabel linkLabel:
+						linkLabel.BackColor = ThemeManager.GetPanelBackground();
+						linkLabel.LinkColor = ThemeManager.GetAccentColor();
+						linkLabel.VisitedLinkColor = ThemeManager.GetAccentColor();
+						linkLabel.ActiveLinkColor = ThemeManager.GetButtonPress();
+						linkLabel.DisabledLinkColor = ThemeManager.GetSubTextColor();
+						break;
+					case Label label:
+						if (label.BackColor != Color.Transparent)
+						{
+							label.BackColor = ThemeManager.GetPanelBackground();
+						}
+						label.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case CheckBox checkBox:
+						checkBox.BackColor = ThemeManager.GetPanelBackground();
+						checkBox.ForeColor = ThemeManager.GetTextColor();
+						checkBox.FlatStyle = FlatStyle.Flat;
+						break;
+					case RadioButton radioButton:
+						radioButton.BackColor = ThemeManager.GetPanelBackground();
+						radioButton.ForeColor = ThemeManager.GetTextColor();
+						radioButton.FlatStyle = FlatStyle.Flat;
+						break;
+					case NumericUpDown numericUpDown:
+						numericUpDown.BackColor = ThemeManager.GetControlBackground();
+						numericUpDown.ForeColor = ThemeManager.GetTextColor();
+						break;
+					case TrackBar trackBar:
+						trackBar.BackColor = ThemeManager.GetPanelBackground();
+						break;
+					case ProgressBar progressBar:
+						progressBar.BackColor = ThemeManager.GetPanelBackground();
+						progressBar.ForeColor = ThemeManager.GetAccentColor();
+						break;
+				}
+
+				// Recursively apply to child controls
+				ApplyThemeToControl(child);
+			}
+		}
+
 		// form closing
 		private void formMain_FormClosing()
 		{
+			// Save current theme preference
+			Interface.CurrentOptions.Theme = ThemeManager.CurrentTheme;
+
 			Interface.CurrentOptions.FullscreenMode = radiobuttonFullscreen.Checked;
 			Interface.CurrentOptions.VerticalSynchronization = comboboxVSync.SelectedIndex == 1;
 			Interface.CurrentOptions.WindowWidth = (int)Math.Round(updownWindowWidth.Value);
@@ -1080,8 +1239,8 @@ namespace OpenBve {
 				Interface.CurrentOptions.ViewingDistance = newViewingDistance;
 				Interface.CurrentOptions.QuadTreeLeafSize = Math.Max(50, (int)Math.Ceiling(Interface.CurrentOptions.ViewingDistance / 10.0d) * 10); // quad tree size set to 10% of viewing distance to the nearest 10
 			}
-			
-			
+
+
 			Interface.CurrentOptions.MotionBlur = (MotionBlurMode)comboboxMotionBlur.SelectedIndex;
 			Interface.CurrentOptions.Toppling = checkboxToppling.Checked;
 			Interface.CurrentOptions.Collisions = checkboxCollisions.Checked;
@@ -1140,7 +1299,8 @@ namespace OpenBve {
 						{
 							Array.Resize(ref Interface.CurrentOptions.RecentlyUsedRoutes, i + 1);
 						}
-						else {
+						else
+						{
 							i--;
 						}
 					}
@@ -1166,7 +1326,8 @@ namespace OpenBve {
 						{
 							Array.Resize(ref Interface.CurrentOptions.RecentlyUsedTrains, i + 1);
 						}
-						else {
+						else
+						{
 							i--;
 						}
 					}
@@ -1242,7 +1403,8 @@ namespace OpenBve {
 				List<string> a = new List<string>();
 				for (int i = 0; i < InputDevicePlugin.AvailablePluginInfos.Count; i++)
 				{
-					if (InputDevicePlugin.AvailablePluginInfos[i].Status != InputDevicePlugin.PluginInfo.PluginStatus.Enable) {
+					if (InputDevicePlugin.AvailablePluginInfos[i].Status != InputDevicePlugin.PluginInfo.PluginStatus.Enable)
+					{
 						continue;
 					}
 					string pluginPath = Path.CombineFile(Program.FileSystem.GetDataFolder("InputDevicePlugins"), InputDevicePlugin.AvailablePluginInfos[i].FileName);
@@ -1282,8 +1444,8 @@ namespace OpenBve {
 			try
 			{
 #endif
-				Interface.CurrentOptions.Save(Path.CombineFile(Program.FileSystem.SettingsFolder, "1.5.0/options.cfg"));
-				Program.FileSystem.SaveCurrentFileSystemConfiguration();
+			Interface.CurrentOptions.Save(Path.CombineFile(Program.FileSystem.SettingsFolder, "1.5.0/options.cfg"));
+			Program.FileSystem.SaveCurrentFileSystemConfiguration();
 #if !DEBUG
 			}
 			catch (Exception ex)
@@ -1295,7 +1457,7 @@ namespace OpenBve {
 			try
 			{
 #endif
-				Interface.SaveControls(null, Interface.CurrentControls);
+			Interface.SaveControls(null, Interface.CurrentControls);
 #if !DEBUG
 			}
 			catch (Exception ex)
@@ -1437,7 +1599,7 @@ namespace OpenBve {
 			//Update the route/ train displays in case a package has been installed
 			textboxRouteFolder_TextChanged(this, EventArgs.Empty);
 			textboxTrainFolder_TextChanged(this, EventArgs.Empty);
-			
+
 		}
 		private void radiobuttonReview_CheckedChanged(object sender, EventArgs e)
 		{
@@ -1521,41 +1683,68 @@ namespace OpenBve {
 			}
 		}
 
-		private void UpdatePanelColor() {
-			if(panelStart.Visible) {
+		private void UpdatePanelColor()
+		{
+			// Update panel colors based on theme
+			Color selectedColor = ThemeManager.GetButtonPress();
+			Color unselectedColor = ThemeManager.GetButtonBackground();
+
+			if (panelStart.Visible)
+			{
 				panelPanels.BackColor = labelStartTitle.BackColor;
-				radiobuttonStart.BackColor = Color.White;
-			} else {
-				radiobuttonStart.BackColor = Color.LightGray;
+				radiobuttonStart.BackColor = selectedColor;
+			}
+			else
+			{
+				radiobuttonStart.BackColor = unselectedColor;
 			}
 
-			if (panelReview.Visible) {
+			if (panelReview.Visible)
+			{
 				panelPanels.BackColor = labelReviewTitle.BackColor;
-				radiobuttonReview.BackColor = Color.White;
-			} else {
-				radiobuttonReview.BackColor = Color.LightGray;
+				radiobuttonReview.BackColor = selectedColor;
+			}
+			else
+			{
+				radiobuttonReview.BackColor = unselectedColor;
 			}
 
-			if (panelControls.Visible) {
+			if (panelControls.Visible)
+			{
 				panelPanels.BackColor = labelControlsTitle.BackColor;
-				radiobuttonControls.BackColor = Color.White;
-			} else {
-				radiobuttonControls.BackColor = Color.LightGray;
+				radiobuttonControls.BackColor = selectedColor;
+			}
+			else
+			{
+				radiobuttonControls.BackColor = unselectedColor;
 			}
 
-			if (panelOptions.Visible) {
+			if (panelOptions.Visible)
+			{
 				panelPanels.BackColor = labelOptionsTitle.BackColor;
-				radiobuttonOptions.BackColor = Color.White;
-			} else {
-				radiobuttonOptions.BackColor = Color.LightGray;
+				radiobuttonOptions.BackColor = selectedColor;
+			}
+			else
+			{
+				radiobuttonOptions.BackColor = unselectedColor;
 			}
 
-			if (panelPackages.Visible) {
+			if (panelPackages.Visible)
+			{
 				panelPanels.BackColor = labelPackagesTitle.BackColor;
-				radioButtonPackages.BackColor = Color.White;
-			} else {
-				radioButtonPackages.BackColor = Color.LightGray;
+				radioButtonPackages.BackColor = selectedColor;
 			}
+			else
+			{
+				radioButtonPackages.BackColor = unselectedColor;
+			}
+
+			// Ensure all navigation buttons have proper theming
+			radiobuttonStart.ForeColor = ThemeManager.GetTextColor();
+			radiobuttonReview.ForeColor = ThemeManager.GetTextColor();
+			radiobuttonControls.ForeColor = ThemeManager.GetTextColor();
+			radiobuttonOptions.ForeColor = ThemeManager.GetTextColor();
+			radioButtonPackages.ForeColor = ThemeManager.GetTextColor();
 		}
 
 		/// <summary>Launches a web-browser linked to the project homepage</summary>
@@ -1619,7 +1808,7 @@ namespace OpenBve {
 			if (currentJoystickStates == null || currentJoystickStates.Length < Program.Joysticks.AttachedJoysticks.Values.Count)
 			{
 				currentJoystickStates = new JoystickState[Program.Joysticks.AttachedJoysticks.Values.Count];
-			}	
+			}
 			if (radiobuttonJoystick.Checked && textboxJoystickGrab.Focused && Tag == null && listviewControls.SelectedIndices.Count == 1)
 			{
 				int j = listviewControls.SelectedIndices[0];
@@ -1630,82 +1819,82 @@ namespace OpenBve {
 					Program.Joysticks.AttachedJoysticks[guid].Poll();
 					bool railDriver = Program.Joysticks.AttachedJoysticks[guid] is AbstractRailDriver;
 					int axes = Program.Joysticks.AttachedJoysticks[guid].AxisCount();
-						for (int i = 0; i < axes; i++)
+					for (int i = 0; i < axes; i++)
+					{
+						double a = Program.Joysticks.AttachedJoysticks[guid].GetAxis(i);
+						if (a < -0.75)
 						{
-							double a = Program.Joysticks.AttachedJoysticks[guid].GetAxis(i);
-							if (a < -0.75)
+							if (railDriver)
 							{
-								if (railDriver)
+								if (i == 4)
 								{
-									if (i == 4)
-									{
-										//Bail-off lever, starts at negative
-										continue;
-									}
+									//Bail-off lever, starts at negative
+									continue;
+								}
 								Interface.CurrentControls[j].Method = ControlMethod.RailDriver;
-								}
-								Interface.CurrentControls[j].Device = guid;
-								Interface.CurrentControls[j].Component = JoystickComponent.Axis;
-								Interface.CurrentControls[j].Element = i;
-								Interface.CurrentControls[j].Direction = -1;
-								radiobuttonJoystick.Focus();
-								UpdateJoystickDetails();
-								UpdateControlListElement(listviewControls.Items[j], j, true);
-								return;
 							}
-							if (a > 0.75)
-							{
-								if (railDriver)
-								{
-									Interface.CurrentControls[j].Method = ControlMethod.RailDriver;
-								}
-								Interface.CurrentControls[j].Device = guid;
-								Interface.CurrentControls[j].Component = JoystickComponent.Axis;
-								Interface.CurrentControls[j].Element = i;
-								Interface.CurrentControls[j].Direction = 1;
-								radiobuttonJoystick.Focus();
-								UpdateJoystickDetails();
-								UpdateControlListElement(listviewControls.Items[j], j, true);
-								return;
-							}
+							Interface.CurrentControls[j].Device = guid;
+							Interface.CurrentControls[j].Component = JoystickComponent.Axis;
+							Interface.CurrentControls[j].Element = i;
+							Interface.CurrentControls[j].Direction = -1;
+							radiobuttonJoystick.Focus();
+							UpdateJoystickDetails();
+							UpdateControlListElement(listviewControls.Items[j], j, true);
+							return;
 						}
-						int buttons = Program.Joysticks.AttachedJoysticks[guid].ButtonCount();
-						for (int i = 0; i < buttons; i++)
+						if (a > 0.75)
 						{
-							if (Program.Joysticks.AttachedJoysticks[guid].GetButton(i) == ButtonState.Pressed)
+							if (railDriver)
 							{
-								if (railDriver)
-								{
-									Interface.CurrentControls[j].Method = ControlMethod.RailDriver;
-								}
-								Interface.CurrentControls[j].Device = guid;
-								Interface.CurrentControls[j].Component = JoystickComponent.Button;
-								Interface.CurrentControls[j].Element = i;
-								Interface.CurrentControls[j].Direction = 1;
-								radiobuttonJoystick.Focus();
-								UpdateJoystickDetails();
-								UpdateControlListElement(listviewControls.Items[j], j, true);
-								return;
+								Interface.CurrentControls[j].Method = ControlMethod.RailDriver;
 							}
+							Interface.CurrentControls[j].Device = guid;
+							Interface.CurrentControls[j].Component = JoystickComponent.Axis;
+							Interface.CurrentControls[j].Element = i;
+							Interface.CurrentControls[j].Direction = 1;
+							radiobuttonJoystick.Focus();
+							UpdateJoystickDetails();
+							UpdateControlListElement(listviewControls.Items[j], j, true);
+							return;
 						}
-						int hats = Program.Joysticks.AttachedJoysticks[guid].HatCount();
-						for (int i = 0; i < hats; i++)
+					}
+					int buttons = Program.Joysticks.AttachedJoysticks[guid].ButtonCount();
+					for (int i = 0; i < buttons; i++)
+					{
+						if (Program.Joysticks.AttachedJoysticks[guid].GetButton(i) == ButtonState.Pressed)
 						{
-							JoystickHatState hat = Program.Joysticks.AttachedJoysticks[guid].GetHat(i);
-							if (hat.Position != HatPosition.Centered)
+							if (railDriver)
 							{
-								Interface.CurrentControls[j].Device = guid;
-								Interface.CurrentControls[j].Component = JoystickComponent.Hat;
-								Interface.CurrentControls[j].Element = i;
-								Interface.CurrentControls[j].Direction = (int)hat.Position;
-								radiobuttonJoystick.Focus();
-								UpdateJoystickDetails();
-								UpdateControlListElement(listviewControls.Items[j], j, true);
-								return;
+								Interface.CurrentControls[j].Method = ControlMethod.RailDriver;
 							}
+							Interface.CurrentControls[j].Device = guid;
+							Interface.CurrentControls[j].Component = JoystickComponent.Button;
+							Interface.CurrentControls[j].Element = i;
+							Interface.CurrentControls[j].Direction = 1;
+							radiobuttonJoystick.Focus();
+							UpdateJoystickDetails();
+							UpdateControlListElement(listviewControls.Items[j], j, true);
+							return;
 						}
-					
-					
+					}
+					int hats = Program.Joysticks.AttachedJoysticks[guid].HatCount();
+					for (int i = 0; i < hats; i++)
+					{
+						JoystickHatState hat = Program.Joysticks.AttachedJoysticks[guid].GetHat(i);
+						if (hat.Position != HatPosition.Centered)
+						{
+							Interface.CurrentControls[j].Device = guid;
+							Interface.CurrentControls[j].Component = JoystickComponent.Hat;
+							Interface.CurrentControls[j].Element = i;
+							Interface.CurrentControls[j].Direction = (int)hat.Position;
+							radiobuttonJoystick.Focus();
+							UpdateJoystickDetails();
+							UpdateControlListElement(listviewControls.Items[j], j, true);
+							return;
+						}
+					}
+
+
 				}
 			}
 
@@ -1743,7 +1932,7 @@ namespace OpenBve {
 				return null;
 			}
 		}
-	
+
 		/// <summary>Attempts to load an image into a picture box using the OpenBVE path resolution API</summary>
 		private void TryLoadImage(PictureBox pictureBox, string imageFile)
 		{
@@ -1861,7 +2050,7 @@ namespace OpenBve {
 			catch (WebException)
 			{
 				//The internet connection is broken.....
-				MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates_invalid"}), Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates"}), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates_invalid" }), Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates" }), MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
 			finally
@@ -1876,9 +2065,9 @@ namespace OpenBve {
 			}
 			if (Interface.CurrentOptions.DailyBuildUpdates)
 			{
-				string question = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates_daily"});
+				string question = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates_daily" });
 				question = question.Replace("[date]", date);
-				if (DialogResult.OK == MessageBox.Show(this, question, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates"}), MessageBoxButtons.OKCancel, MessageBoxIcon.Question))
+				if (DialogResult.OK == MessageBox.Show(this, question, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates" }), MessageBoxButtons.OKCancel, MessageBoxIcon.Question))
 				{
 					Process.Start(url);
 				}
@@ -1888,25 +2077,26 @@ namespace OpenBve {
 				bool newerVersion = curVersion.CompareTo(newVersion) < 0;
 				if (newerVersion)
 				{
-					string question = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates_new"});
+					string question = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates_new" });
 					question = question.Replace("[version]", newVersion.ToString());
 					question = question.Replace("[date]", date);
-					if (DialogResult.OK == MessageBox.Show(this, question, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates"}), MessageBoxButtons.OKCancel, MessageBoxIcon.Question))
+					if (DialogResult.OK == MessageBox.Show(this, question, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates" }), MessageBoxButtons.OKCancel, MessageBoxIcon.Question))
 					{
 						Process.Start(url);
 					}
 				}
 				else
 				{
-					MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"panel","updates_old"}));
+					MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "panel", "updates_old" }));
 				}
 			}
-			
+
 		}
 
 		private void aboutLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 		{
-			using (FormAbout f = new FormAbout()) {
+			using (FormAbout f = new FormAbout())
+			{
 				f.ShowDialog();
 			}
 		}
@@ -2025,30 +2215,35 @@ namespace OpenBve {
 
 		private void tabcontrolRouteDetails_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			if (Program.CurrentHost.MonoRuntime) {
+			if (Program.CurrentHost.MonoRuntime)
+			{
 				// MONO issue on some systems means that the map may not draw initially, so force redraw
 				pictureboxRouteMap.Invalidate();
 				// HACK: On some mono systems, the preview would not appear if it's in the base resolution.
 				// If so, resize the image height by 1px
-				if(pictureboxRouteMap.Image != null) {
-					if (pictureboxRouteMap.Image.Size == pictureboxRouteMap.Size) {
+				if (pictureboxRouteMap.Image != null)
+				{
+					if (pictureboxRouteMap.Image.Size == pictureboxRouteMap.Size)
+					{
 						pictureboxRouteMap.Height += 1;
 					}
 				}
 
-				if (pictureboxRouteGradient.Image != null) {
-					if (pictureboxRouteGradient.Image.Size == pictureboxRouteGradient.Size) {
+				if (pictureboxRouteGradient.Image != null)
+				{
+					if (pictureboxRouteGradient.Image.Size == pictureboxRouteGradient.Size)
+					{
 						pictureboxRouteGradient.Height += 1;
 					}
 				}
 			}
 		}
-		
+
 		private void toolStripExport_Click(object sender, EventArgs e)
 		{
 			Control sourceControl = ((ContextMenuStrip)((ToolStripItem)sender).Owner).SourceControl;
 			FormImageExport exporter = sourceControl == pictureboxRouteMap ? new FormImageExport(true, Result.RouteFile) : new FormImageExport(false, Result.RouteFile);
-			
+
 			exporter.ShowDialog();
 		}
 

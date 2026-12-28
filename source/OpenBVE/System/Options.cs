@@ -16,6 +16,13 @@ using Path = OpenBveApi.Path;
 
 namespace OpenBve
 {
+	/// <summary>Defines the available theme types</summary>
+	public enum ThemeType
+	{
+		Light = 0,
+		Dark = 1
+	}
+
 	internal partial class Interface
 	{
 		internal class Options : BaseOptions
@@ -87,7 +94,10 @@ namespace OpenBve
 			/// <summary>Whether a screen reader is available</summary>
 			/// <remarks>Not saved, detected on game init</remarks>
 			internal bool ScreenReaderAvailable;
-			
+
+			/// <summary>The current UI theme (Light or Dark)</summary>
+			internal ThemeType Theme;
+
 			internal TimeTableMode TimeTableStyle;
 
 			internal CompressionType packageCompressionType;
@@ -105,7 +115,7 @@ namespace OpenBve
 			internal int FPSLimit;
 
 			internal bool DailyBuildUpdates;
-			
+
 			/// <summary>Creates a new instance of the options class with default values set</summary>
 			internal Options()
 			{
@@ -179,6 +189,7 @@ namespace OpenBve
 				UseGDIDecoders = false;
 				EnableBve5ScriptedTrain = true;
 				UserInterfaceScaleFactor = 1;
+				Theme = ThemeType.Light;
 				CultureInfo currentCultureInfo = CultureInfo.CurrentCulture;
 				switch (Program.CurrentHost.Platform)
 				{
@@ -274,6 +285,7 @@ namespace OpenBve
 				Builder.AppendLine("kioskModeTimer = " + KioskModeTimer);
 				Builder.AppendLine("accessibility = " + (Accessibility ? "true" : "false"));
 				Builder.AppendLine("font = " + Font);
+				Builder.AppendLine("theme = " + ((int)Theme).ToString(Culture));
 				Builder.AppendLine("dailybuildupdates = " + (DailyBuildUpdates ? "true" : "false"));
 				Builder.AppendLine();
 				Builder.AppendLine("[display]");
@@ -412,7 +424,7 @@ namespace OpenBve
 			{
 				Directory.CreateDirectory(OptionsDir);
 			}
-			
+
 			string configFile = Path.CombineFile(OptionsDir, "options.cfg");
 			if (!File.Exists(configFile))
 			{
@@ -444,6 +456,7 @@ namespace OpenBve
 
 							block.GetValue(OptionsKey.Accessibility, out Interface.CurrentOptions.Accessibility);
 							block.TryGetValue(OptionsKey.Font, ref CurrentOptions.Font);
+							block.GetEnumValue(OptionsKey.Theme, out Interface.CurrentOptions.Theme);
 							block.GetValue(OptionsKey.DailyBuildUpdates, out Interface.CurrentOptions.DailyBuildUpdates);
 							break;
 						case OptionsSection.Display:
@@ -599,6 +612,6 @@ namespace OpenBve
 				}
 			}
 		}
-		
+
 	}
 }

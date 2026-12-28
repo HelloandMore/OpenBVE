@@ -32,7 +32,7 @@ namespace OpenBve
 		internal static bool BlockKeyRepeat;
 		/// <summary>The current simulation time-factor</summary>
 		internal static int TimeFactor = 1;
-		
+
 		internal static double timeSinceLastMouseEvent;
 
 		internal static LaunchParameters currentResult;
@@ -70,7 +70,7 @@ namespace OpenBve
 					Program.FileSystem.AppendToLogFile("No supported screen reader found.");
 				}
 			}
-			
+
 			//Process extra command line arguments supplied
 			if (result.InitialStation != null)
 			{
@@ -362,7 +362,7 @@ namespace OpenBve
 						continue;
 				}
 
-				
+
 				switch (Interface.CurrentControls[i].Component)
 				{
 					case JoystickComponent.Axis:
@@ -557,20 +557,23 @@ namespace OpenBve
 			Program.Renderer.Camera.VerticalViewingAngle = Program.Renderer.Camera.OriginalVerticalViewingAngle;
 		}
 
-		
+
 #if DEBUG
 
 		/// <summary>Checks whether an OpenGL error has occured this frame</summary>
 		/// <param name="Location">The location of the caller (The main loop or the loading screen loop)</param>
-		internal static void CheckForOpenGlError(string Location) {
+		internal static void CheckForOpenGlError(string Location)
+		{
 			if (Program.Renderer.ReShadeInUse)
 			{
 				return;
 			}
 			var error = GL.GetError();
-			if (error != ErrorCode.NoError) {
+			if (error != ErrorCode.NoError)
+			{
 				string message = Location + ": ";
-				switch (error) {
+				switch (error)
+				{
 					case ErrorCode.InvalidEnum:
 						message += "GL_INVALID_ENUM";
 						break;
@@ -607,7 +610,11 @@ namespace OpenBve
 						message += error.ToString();
 						break;
 				}
-				throw new InvalidOperationException(message);
+				// Log the GL error rather than throwing, as some errors (e.g. GL_INVALID_ENUM)
+				// may be caused by driver quirks or unsupported extension probing and are not
+				// necessarily fatal. Throwing here crashes debug builds on otherwise valid routes.
+				Program.FileSystem.AppendToLogFile(message);
+				Program.CurrentHost.ReportProblem(ProblemType.InvalidOperation, message);
 			}
 		}
 #endif

@@ -1,5 +1,7 @@
-namespace OpenBve {
-    partial class formMain {
+namespace OpenBve
+{
+    partial class formMain
+    {
         /// <summary>
         /// Required designer variable.
         /// </summary>
@@ -9,8 +11,10 @@ namespace OpenBve {
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if (disposing && (components != null)) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
                 components.Dispose();
             }
             base.Dispose(disposing);
@@ -22,12 +26,14 @@ namespace OpenBve {
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             this.components = new System.ComponentModel.Container();
             this.labelFillerOne = new System.Windows.Forms.Label();
             this.pictureboxLogo = new System.Windows.Forms.PictureBox();
             this.labelVerticalSeparator = new System.Windows.Forms.Label();
             this.buttonClose = new System.Windows.Forms.Button();
+            this.buttonThemeToggle = new System.Windows.Forms.Button();
             this.panelStart = new System.Windows.Forms.Panel();
             this.comboboxMode = new System.Windows.Forms.ComboBox();
             this.labelMode = new System.Windows.Forms.Label();
@@ -588,7 +594,7 @@ namespace OpenBve {
             // 
             // labelVerticalSeparator
             // 
-            this.labelVerticalSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.labelVerticalSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.labelVerticalSeparator.BackColor = System.Drawing.Color.White;
             this.labelVerticalSeparator.Location = new System.Drawing.Point(158, 0);
@@ -609,10 +615,27 @@ namespace OpenBve {
             this.buttonClose.UseVisualStyleBackColor = false;
             this.buttonClose.Click += new System.EventHandler(this.buttonClose_Click);
             // 
+            // buttonThemeToggle
+            // 
+            this.buttonThemeToggle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonThemeToggle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonThemeToggle.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.buttonThemeToggle.FlatAppearance.BorderSize = 1;
+            this.buttonThemeToggle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonThemeToggle.Font = new System.Drawing.Font("Segoe UI Symbol", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonThemeToggle.Location = new System.Drawing.Point(825, 8);
+            this.buttonThemeToggle.Name = "buttonThemeToggle";
+            this.buttonThemeToggle.Size = new System.Drawing.Size(28, 23);
+            this.buttonThemeToggle.TabIndex = 6;
+            this.buttonThemeToggle.Text = "🌙";
+            this.buttonThemeToggle.UseVisualStyleBackColor = false;
+            this.buttonThemeToggle.Visible = true;
+            this.buttonThemeToggle.Click += new System.EventHandler(this.buttonThemeToggle_Click);
+            // 
             // panelStart
             // 
-            this.panelStart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelStart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.panelStart.Controls.Add(this.comboboxMode);
@@ -670,8 +693,8 @@ namespace OpenBve {
             // 
             // tabcontrolTrainSelection
             // 
-            this.tabcontrolTrainSelection.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.tabcontrolTrainSelection.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabcontrolTrainSelection.Controls.Add(this.tabpageTrainBrowse);
             this.tabcontrolTrainSelection.Controls.Add(this.tabpageTrainRecently);
@@ -698,8 +721,8 @@ namespace OpenBve {
             // 
             // listviewTrainFolders
             // 
-            this.listviewTrainFolders.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewTrainFolders.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewTrainFolders.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listviewTrainFolders.HideSelection = false;
@@ -718,7 +741,7 @@ namespace OpenBve {
             // 
             // textboxTrainFolder
             // 
-            this.textboxTrainFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxTrainFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxTrainFolder.Location = new System.Drawing.Point(8, 8);
             this.textboxTrainFolder.Name = "textboxTrainFolder";
@@ -739,8 +762,8 @@ namespace OpenBve {
             // 
             // listviewTrainRecently
             // 
-            this.listviewTrainRecently.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewTrainRecently.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewTrainRecently.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listviewTrainRecently.HideSelection = false;
@@ -768,7 +791,7 @@ namespace OpenBve {
             // 
             // checkboxTrainDefault
             // 
-            this.checkboxTrainDefault.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.checkboxTrainDefault.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.checkboxTrainDefault.AutoSize = true;
             this.checkboxTrainDefault.Checked = true;
@@ -794,8 +817,8 @@ namespace OpenBve {
             // 
             // listViewTrainPackages
             // 
-            this.listViewTrainPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listViewTrainPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listViewTrainPackages.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listViewTrainPackages.HideSelection = false;
@@ -826,8 +849,8 @@ namespace OpenBve {
             // 
             // tabcontrolTrainDetails
             // 
-            this.tabcontrolTrainDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.tabcontrolTrainDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabcontrolTrainDetails.Controls.Add(this.tabpageTrainDescription);
             this.tabcontrolTrainDetails.Controls.Add(this.tabpageTrainSettings);
@@ -851,8 +874,8 @@ namespace OpenBve {
             // 
             // textboxTrainDescription
             // 
-            this.textboxTrainDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxTrainDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxTrainDescription.BackColor = System.Drawing.SystemColors.Window;
             this.textboxTrainDescription.Location = new System.Drawing.Point(168, 8);
@@ -865,7 +888,7 @@ namespace OpenBve {
             // 
             // pictureboxTrainImage
             // 
-            this.pictureboxTrainImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.pictureboxTrainImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pictureboxTrainImage.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureboxTrainImage.Location = new System.Drawing.Point(8, 8);
@@ -914,7 +937,7 @@ namespace OpenBve {
             // 
             // panelTrainEncoding
             // 
-            this.panelTrainEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelTrainEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelTrainEncoding.Controls.Add(this.labelTrainEncoding);
             this.panelTrainEncoding.Controls.Add(this.buttonTrainEncodingBig5);
@@ -951,7 +974,7 @@ namespace OpenBve {
             // 
             // comboboxTrainEncoding
             // 
-            this.comboboxTrainEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.comboboxTrainEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxTrainEncoding.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxTrainEncoding.FormattingEnabled = true;
@@ -998,8 +1021,8 @@ namespace OpenBve {
             // 
             // textboxTrainEncodingPreview
             // 
-            this.textboxTrainEncodingPreview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxTrainEncodingPreview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxTrainEncodingPreview.BackColor = System.Drawing.SystemColors.Window;
             this.textboxTrainEncodingPreview.Location = new System.Drawing.Point(104, 81);
@@ -1026,7 +1049,7 @@ namespace OpenBve {
             // 
             // labelStart
             // 
-            this.labelStart.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelStart.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelStart.AutoEllipsis = true;
             this.labelStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(130)))), ((int)(((byte)(153)))));
@@ -1041,7 +1064,7 @@ namespace OpenBve {
             // 
             // labelTrain
             // 
-            this.labelTrain.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelTrain.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTrain.AutoEllipsis = true;
             this.labelTrain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(130)))), ((int)(((byte)(153)))));
@@ -1056,7 +1079,7 @@ namespace OpenBve {
             // 
             // groupboxRouteSelection
             // 
-            this.groupboxRouteSelection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.groupboxRouteSelection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.groupboxRouteSelection.Controls.Add(this.tabcontrolRouteSelection);
             this.groupboxRouteSelection.ForeColor = System.Drawing.Color.Black;
@@ -1069,8 +1092,8 @@ namespace OpenBve {
             // 
             // tabcontrolRouteSelection
             // 
-            this.tabcontrolRouteSelection.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.tabcontrolRouteSelection.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabcontrolRouteSelection.Controls.Add(this.tabpageRouteBrowse);
             this.tabcontrolRouteSelection.Controls.Add(this.tabpageRouteRecently);
@@ -1096,8 +1119,8 @@ namespace OpenBve {
             // 
             // listviewRouteFiles
             // 
-            this.listviewRouteFiles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewRouteFiles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewRouteFiles.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listviewRouteFiles.HideSelection = false;
@@ -1116,7 +1139,7 @@ namespace OpenBve {
             // 
             // textboxRouteFolder
             // 
-            this.textboxRouteFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxRouteFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxRouteFolder.Location = new System.Drawing.Point(8, 8);
             this.textboxRouteFolder.Name = "textboxRouteFolder";
@@ -1137,8 +1160,8 @@ namespace OpenBve {
             // 
             // listviewRouteRecently
             // 
-            this.listviewRouteRecently.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewRouteRecently.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewRouteRecently.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listviewRouteRecently.HideSelection = false;
@@ -1165,8 +1188,8 @@ namespace OpenBve {
             // 
             // listViewRoutePackages
             // 
-            this.listViewRoutePackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listViewRoutePackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listViewRoutePackages.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.listViewRoutePackages.HideSelection = false;
@@ -1184,7 +1207,7 @@ namespace OpenBve {
             // 
             // groupboxRouteDetails
             // 
-            this.groupboxRouteDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.groupboxRouteDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.groupboxRouteDetails.Controls.Add(this.tabcontrolRouteDetails);
             this.groupboxRouteDetails.ForeColor = System.Drawing.Color.Black;
@@ -1198,8 +1221,8 @@ namespace OpenBve {
             // 
             // tabcontrolRouteDetails
             // 
-            this.tabcontrolRouteDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.tabcontrolRouteDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabcontrolRouteDetails.Controls.Add(this.tabpageRouteDescription);
             this.tabcontrolRouteDetails.Controls.Add(this.tabpageRouteMap);
@@ -1226,8 +1249,8 @@ namespace OpenBve {
             // 
             // textboxRouteDescription
             // 
-            this.textboxRouteDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxRouteDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxRouteDescription.BackColor = System.Drawing.SystemColors.Window;
             this.textboxRouteDescription.Location = new System.Drawing.Point(168, 8);
@@ -1239,7 +1262,7 @@ namespace OpenBve {
             // 
             // pictureboxRouteImage
             // 
-            this.pictureboxRouteImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.pictureboxRouteImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pictureboxRouteImage.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureboxRouteImage.Location = new System.Drawing.Point(8, 8);
@@ -1263,8 +1286,8 @@ namespace OpenBve {
             // 
             // pictureboxRouteMap
             // 
-            this.pictureboxRouteMap.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pictureboxRouteMap.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureboxRouteMap.ContextMenuStrip = this.pictureBoxContextMenu;
             this.pictureboxRouteMap.Location = new System.Drawing.Point(8, 8);
@@ -1301,8 +1324,8 @@ namespace OpenBve {
             // 
             // pictureboxRouteGradient
             // 
-            this.pictureboxRouteGradient.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pictureboxRouteGradient.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureboxRouteGradient.ContextMenuStrip = this.pictureBoxContextMenu;
             this.pictureboxRouteGradient.Location = new System.Drawing.Point(8, 7);
@@ -1340,7 +1363,7 @@ namespace OpenBve {
             // 
             // comboBoxCompatibilitySignals
             // 
-            this.comboBoxCompatibilitySignals.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.comboBoxCompatibilitySignals.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboBoxCompatibilitySignals.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxCompatibilitySignals.ForeColor = System.Drawing.SystemColors.WindowText;
@@ -1353,7 +1376,7 @@ namespace OpenBve {
             // 
             // panelRouteEncoding
             // 
-            this.panelRouteEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelRouteEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelRouteEncoding.Controls.Add(this.buttonRouteEncodingLatin1);
             this.panelRouteEncoding.Controls.Add(this.buttonRouteEncodingBig5);
@@ -1415,7 +1438,7 @@ namespace OpenBve {
             // 
             // comboboxRouteEncoding
             // 
-            this.comboboxRouteEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.comboboxRouteEncoding.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxRouteEncoding.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxRouteEncoding.ForeColor = System.Drawing.SystemColors.WindowText;
@@ -1439,8 +1462,8 @@ namespace OpenBve {
             // 
             // textboxRouteEncodingPreview
             // 
-            this.textboxRouteEncodingPreview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxRouteEncodingPreview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxRouteEncodingPreview.BackColor = System.Drawing.SystemColors.Window;
             this.textboxRouteEncodingPreview.ForeColor = System.Drawing.SystemColors.WindowText;
@@ -1454,7 +1477,7 @@ namespace OpenBve {
             // 
             // labelRoute
             // 
-            this.labelRoute.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelRoute.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelRoute.AutoEllipsis = true;
             this.labelRoute.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(130)))), ((int)(((byte)(153)))));
@@ -1469,7 +1492,7 @@ namespace OpenBve {
             // 
             // labelStartTitleSeparator
             // 
-            this.labelStartTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelStartTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelStartTitleSeparator.BackColor = System.Drawing.Color.White;
             this.labelStartTitleSeparator.Location = new System.Drawing.Point(0, 32);
@@ -1479,7 +1502,7 @@ namespace OpenBve {
             // 
             // labelStartTitle
             // 
-            this.labelStartTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelStartTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelStartTitle.AutoEllipsis = true;
             this.labelStartTitle.AutoSize = true;
@@ -1494,7 +1517,7 @@ namespace OpenBve {
             // 
             // label13
             // 
-            this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.label13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(137)))), ((int)(((byte)(179)))));
             this.label13.Location = new System.Drawing.Point(0, 0);
@@ -1504,7 +1527,7 @@ namespace OpenBve {
             // 
             // labelStartTitleBackground
             // 
-            this.labelStartTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelStartTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelStartTitleBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(137)))), ((int)(((byte)(179)))));
             this.labelStartTitleBackground.Location = new System.Drawing.Point(0, 0);
@@ -1514,7 +1537,7 @@ namespace OpenBve {
             // 
             // labelFillerTwo
             // 
-            this.labelFillerTwo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.labelFillerTwo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.labelFillerTwo.BackColor = System.Drawing.Color.Silver;
             this.labelFillerTwo.Location = new System.Drawing.Point(0, 330);
@@ -1524,8 +1547,8 @@ namespace OpenBve {
             // 
             // panelOptions
             // 
-            this.panelOptions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelOptions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelOptions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(255)))), ((int)(((byte)(243)))));
             this.panelOptions.Controls.Add(this.buttonOptionsPrevious);
@@ -1580,7 +1603,7 @@ namespace OpenBve {
             // 
             // groupboxDisplayMode
             // 
-            this.groupboxDisplayMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxDisplayMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxDisplayMode.Controls.Add(this.comboBoxFont);
             this.groupboxDisplayMode.Controls.Add(this.labelFontName);
@@ -1679,7 +1702,7 @@ namespace OpenBve {
             // 
             // labelVSync
             // 
-            this.labelVSync.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelVSync.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelVSync.AutoEllipsis = true;
             this.labelVSync.Location = new System.Drawing.Point(8, 72);
@@ -1714,7 +1737,7 @@ namespace OpenBve {
             // 
             // groupboxWindow
             // 
-            this.groupboxWindow.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxWindow.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxWindow.Controls.Add(this.updownWindowHeight);
             this.groupboxWindow.Controls.Add(this.labelWindowHeight);
@@ -1753,7 +1776,7 @@ namespace OpenBve {
             // 
             // labelWindowHeight
             // 
-            this.labelWindowHeight.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelWindowHeight.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelWindowHeight.AutoEllipsis = true;
             this.labelWindowHeight.Location = new System.Drawing.Point(8, 50);
@@ -1788,7 +1811,7 @@ namespace OpenBve {
             // 
             // labelWindowWidth
             // 
-            this.labelWindowWidth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelWindowWidth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelWindowWidth.AutoEllipsis = true;
             this.labelWindowWidth.Location = new System.Drawing.Point(8, 26);
@@ -1800,7 +1823,7 @@ namespace OpenBve {
             // 
             // groupboxFullscreen
             // 
-            this.groupboxFullscreen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxFullscreen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxFullscreen.Controls.Add(this.comboboxFullscreenBits);
             this.groupboxFullscreen.Controls.Add(this.labelFullscreenBits);
@@ -1828,7 +1851,7 @@ namespace OpenBve {
             // 
             // labelFullscreenBits
             // 
-            this.labelFullscreenBits.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelFullscreenBits.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelFullscreenBits.AutoEllipsis = true;
             this.labelFullscreenBits.Location = new System.Drawing.Point(8, 74);
@@ -1863,7 +1886,7 @@ namespace OpenBve {
             // 
             // labelFullscreenHeight
             // 
-            this.labelFullscreenHeight.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelFullscreenHeight.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelFullscreenHeight.AutoEllipsis = true;
             this.labelFullscreenHeight.Location = new System.Drawing.Point(8, 50);
@@ -1898,7 +1921,7 @@ namespace OpenBve {
             // 
             // labelFullscreenWidth
             // 
-            this.labelFullscreenWidth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelFullscreenWidth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelFullscreenWidth.AutoEllipsis = true;
             this.labelFullscreenWidth.Location = new System.Drawing.Point(8, 26);
@@ -1910,7 +1933,7 @@ namespace OpenBve {
             // 
             // groupboxInterpolation
             // 
-            this.groupboxInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxInterpolation.Controls.Add(this.updownAntiAliasing);
             this.groupboxInterpolation.Controls.Add(this.labelAntiAliasing);
@@ -1945,7 +1968,7 @@ namespace OpenBve {
             // 
             // labelAntiAliasing
             // 
-            this.labelAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelAntiAliasing.AutoEllipsis = true;
             this.labelAntiAliasing.Location = new System.Drawing.Point(8, 66);
@@ -1979,7 +2002,7 @@ namespace OpenBve {
             // 
             // labelTransparency
             // 
-            this.labelTransparency.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelTransparency.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTransparency.AutoEllipsis = true;
             this.labelTransparency.Location = new System.Drawing.Point(8, 100);
@@ -2005,7 +2028,7 @@ namespace OpenBve {
             // 
             // labelAnisotropic
             // 
-            this.labelAnisotropic.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelAnisotropic.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelAnisotropic.AutoEllipsis = true;
             this.labelAnisotropic.Enabled = false;
@@ -2029,7 +2052,7 @@ namespace OpenBve {
             // 
             // labelInterpolation
             // 
-            this.labelInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInterpolation.AutoEllipsis = true;
             this.labelInterpolation.Location = new System.Drawing.Point(8, 18);
@@ -2065,7 +2088,7 @@ namespace OpenBve {
             // 
             // groupBoxOther
             // 
-            this.groupBoxOther.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxOther.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxOther.Controls.Add(this.comboBoxTimeTableDisplayMode);
             this.groupBoxOther.Controls.Add(this.labelTimeTableDisplayMode);
@@ -2090,7 +2113,7 @@ namespace OpenBve {
             // 
             // labelTimeTableDisplayMode
             // 
-            this.labelTimeTableDisplayMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelTimeTableDisplayMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTimeTableDisplayMode.AutoEllipsis = true;
             this.labelTimeTableDisplayMode.Location = new System.Drawing.Point(3, 17);
@@ -2102,7 +2125,7 @@ namespace OpenBve {
             // 
             // groupBoxRailDriver
             // 
-            this.groupBoxRailDriver.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxRailDriver.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxRailDriver.Controls.Add(this.labelRailDriverCalibration);
             this.groupBoxRailDriver.Controls.Add(this.buttonRailDriverCalibration);
@@ -2161,7 +2184,7 @@ namespace OpenBve {
             // 
             // groupboxDistance
             // 
-            this.groupboxDistance.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxDistance.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxDistance.Controls.Add(this.comboboxMotionBlur);
             this.groupboxDistance.Controls.Add(this.labelMotionBlur);
@@ -2188,7 +2211,7 @@ namespace OpenBve {
             // 
             // labelMotionBlur
             // 
-            this.labelMotionBlur.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelMotionBlur.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelMotionBlur.AutoEllipsis = true;
             this.labelMotionBlur.Location = new System.Drawing.Point(5, 51);
@@ -2233,7 +2256,7 @@ namespace OpenBve {
             // 
             // labelDistance
             // 
-            this.labelDistance.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelDistance.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelDistance.AutoEllipsis = true;
             this.labelDistance.Location = new System.Drawing.Point(9, 26);
@@ -2245,7 +2268,7 @@ namespace OpenBve {
             // 
             // groupboxControls
             // 
-            this.groupboxControls.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxControls.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxControls.Controls.Add(this.checkBoxEBAxis);
             this.groupboxControls.Controls.Add(this.trackbarJoystickAxisThreshold);
@@ -2272,7 +2295,7 @@ namespace OpenBve {
             // 
             // trackbarJoystickAxisThreshold
             // 
-            this.trackbarJoystickAxisThreshold.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.trackbarJoystickAxisThreshold.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.trackbarJoystickAxisThreshold.LargeChange = 10;
             this.trackbarJoystickAxisThreshold.Location = new System.Drawing.Point(200, 32);
@@ -2307,7 +2330,7 @@ namespace OpenBve {
             // 
             // groupboxVerbosity
             // 
-            this.groupboxVerbosity.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxVerbosity.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxVerbosity.Controls.Add(this.checkBoxAccessibility);
             this.groupboxVerbosity.Controls.Add(this.checkboxErrorMessages);
@@ -2352,7 +2375,7 @@ namespace OpenBve {
             // 
             // groupboxSimulation
             // 
-            this.groupboxSimulation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxSimulation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxSimulation.Controls.Add(this.checkBoxLoadingSway);
             this.groupboxSimulation.Controls.Add(this.checkboxBlackBox);
@@ -2369,8 +2392,8 @@ namespace OpenBve {
             // 
             // checkBoxLoadingSway
             // 
-            this.checkBoxLoadingSway.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.checkBoxLoadingSway.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.checkBoxLoadingSway.AutoSize = true;
             this.checkBoxLoadingSway.Location = new System.Drawing.Point(176, 21);
@@ -2382,8 +2405,8 @@ namespace OpenBve {
             // 
             // checkboxBlackBox
             // 
-            this.checkboxBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.checkboxBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.checkboxBlackBox.AutoSize = true;
             this.checkboxBlackBox.Location = new System.Drawing.Point(176, 38);
@@ -2425,7 +2448,7 @@ namespace OpenBve {
             // 
             // groupboxSound
             // 
-            this.groupboxSound.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxSound.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxSound.Controls.Add(this.updownSoundNumber);
             this.groupboxSound.Controls.Add(this.labelSoundNumber);
@@ -2462,7 +2485,7 @@ namespace OpenBve {
             // 
             // labelSoundNumber
             // 
-            this.labelSoundNumber.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelSoundNumber.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelSoundNumber.Location = new System.Drawing.Point(5, 18);
             this.labelSoundNumber.Name = "labelSoundNumber";
@@ -2473,8 +2496,8 @@ namespace OpenBve {
             // 
             // panelOptionsPage2
             // 
-            this.panelOptionsPage2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelOptionsPage2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelOptionsPage2.Controls.Add(this.groupBoxInputDevice);
             this.panelOptionsPage2.Controls.Add(this.groupBoxObjectParser);
@@ -2488,8 +2511,8 @@ namespace OpenBve {
             // 
             // groupBoxInputDevice
             // 
-            this.groupBoxInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxInputDevice.Controls.Add(this.labelInputDevice);
             this.groupBoxInputDevice.Controls.Add(this.listviewInputDevice);
@@ -2505,7 +2528,7 @@ namespace OpenBve {
             // 
             // labelInputDevice
             // 
-            this.labelInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInputDevice.Location = new System.Drawing.Point(8, 17);
             this.labelInputDevice.Name = "labelInputDevice";
@@ -2516,8 +2539,8 @@ namespace OpenBve {
             // 
             // listviewInputDevice
             // 
-            this.listviewInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewInputDevice.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnheaderInputDeviceName,
@@ -2694,7 +2717,7 @@ namespace OpenBve {
             // 
             // groupBoxAdvancedOptions
             // 
-            this.groupBoxAdvancedOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxAdvancedOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxAdvancedOptions.Controls.Add(this.checkBoxPanel2Extended);
             this.groupBoxAdvancedOptions.Controls.Add(this.pictureboxCursor);
@@ -2829,7 +2852,7 @@ namespace OpenBve {
             // 
             // groupBoxPackageOptions
             // 
-            this.groupBoxPackageOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxPackageOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxPackageOptions.Controls.Add(this.comboBoxCompressionFormat);
             this.groupBoxPackageOptions.Controls.Add(this.labelPackageCompression);
@@ -2896,7 +2919,7 @@ namespace OpenBve {
             // 
             // textBoxOtherDirectory
             // 
-            this.textBoxOtherDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxOtherDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxOtherDirectory.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxOtherDirectory.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -2930,7 +2953,7 @@ namespace OpenBve {
             // 
             // textBoxTrainDirectory
             // 
-            this.textBoxTrainDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxTrainDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxTrainDirectory.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxTrainDirectory.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -2964,7 +2987,7 @@ namespace OpenBve {
             // 
             // textBoxRouteDirectory
             // 
-            this.textBoxRouteDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxRouteDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxRouteDirectory.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxRouteDirectory.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -2995,7 +3018,7 @@ namespace OpenBve {
             // 
             // labelOptionsTitleSeparator
             // 
-            this.labelOptionsTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelOptionsTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelOptionsTitleSeparator.BackColor = System.Drawing.Color.White;
             this.labelOptionsTitleSeparator.Location = new System.Drawing.Point(0, 32);
@@ -3005,7 +3028,7 @@ namespace OpenBve {
             // 
             // labelOptionsTitle
             // 
-            this.labelOptionsTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelOptionsTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelOptionsTitle.AutoEllipsis = true;
             this.labelOptionsTitle.AutoSize = true;
@@ -3020,7 +3043,7 @@ namespace OpenBve {
             // 
             // labelOptionsTitleBackground
             // 
-            this.labelOptionsTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelOptionsTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelOptionsTitleBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(122)))), ((int)(((byte)(153)))), ((int)(((byte)(61)))));
             this.labelOptionsTitleBackground.Location = new System.Drawing.Point(0, 0);
@@ -3133,8 +3156,8 @@ namespace OpenBve {
             // 
             // panelReview
             // 
-            this.panelReview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelReview.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelReview.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(243)))), ((int)(((byte)(243)))));
             this.panelReview.Controls.Add(this.comboboxBlackBoxFormat);
@@ -3194,7 +3217,7 @@ namespace OpenBve {
             // 
             // labelReviewTimeValue
             // 
-            this.labelReviewTimeValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewTimeValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTimeValue.AutoEllipsis = true;
             this.labelReviewTimeValue.Location = new System.Drawing.Point(104, 32);
@@ -3215,7 +3238,7 @@ namespace OpenBve {
             // 
             // labelReviewDateValue
             // 
-            this.labelReviewDateValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewDateValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewDateValue.AutoEllipsis = true;
             this.labelReviewDateValue.Location = new System.Drawing.Point(104, 16);
@@ -3248,7 +3271,7 @@ namespace OpenBve {
             // 
             // labelBlackBox
             // 
-            this.labelBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelBlackBox.AutoEllipsis = true;
             this.labelBlackBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(107)))), ((int)(((byte)(107)))));
@@ -3263,8 +3286,8 @@ namespace OpenBve {
             // 
             // groupboxScore
             // 
-            this.groupboxScore.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxScore.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxScore.Controls.Add(this.checkboxScorePenalties);
             this.groupboxScore.Controls.Add(this.buttonScoreExport);
@@ -3304,8 +3327,8 @@ namespace OpenBve {
             // 
             // listviewScore
             // 
-            this.listviewScore.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewScore.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewScore.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnheaderScoreTime,
@@ -3365,7 +3388,7 @@ namespace OpenBve {
             // 
             // labelReviewTrainValue
             // 
-            this.labelReviewTrainValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewTrainValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTrainValue.AutoEllipsis = true;
             this.labelReviewTrainValue.Location = new System.Drawing.Point(8, 32);
@@ -3397,7 +3420,7 @@ namespace OpenBve {
             // 
             // labelReviewRouteValue
             // 
-            this.labelReviewRouteValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewRouteValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewRouteValue.AutoEllipsis = true;
             this.labelReviewRouteValue.Location = new System.Drawing.Point(8, 32);
@@ -3417,7 +3440,7 @@ namespace OpenBve {
             // 
             // labelConditions
             // 
-            this.labelConditions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelConditions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelConditions.AutoEllipsis = true;
             this.labelConditions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(107)))), ((int)(((byte)(107)))));
@@ -3530,7 +3553,7 @@ namespace OpenBve {
             // 
             // labelRatingDescription
             // 
-            this.labelRatingDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelRatingDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelRatingDescription.AutoEllipsis = true;
             this.labelRatingDescription.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
@@ -3544,7 +3567,7 @@ namespace OpenBve {
             // 
             // labelRatingColor
             // 
-            this.labelRatingColor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelRatingColor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelRatingColor.BackColor = System.Drawing.Color.Gray;
             this.labelRatingColor.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
@@ -3558,7 +3581,7 @@ namespace OpenBve {
             // 
             // labelScore
             // 
-            this.labelScore.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelScore.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelScore.AutoEllipsis = true;
             this.labelScore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(107)))), ((int)(((byte)(107)))));
@@ -3573,7 +3596,7 @@ namespace OpenBve {
             // 
             // labelReviewTitleSeparator
             // 
-            this.labelReviewTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTitleSeparator.BackColor = System.Drawing.Color.White;
             this.labelReviewTitleSeparator.Location = new System.Drawing.Point(0, 32);
@@ -3583,7 +3606,7 @@ namespace OpenBve {
             // 
             // labelReviewTitle
             // 
-            this.labelReviewTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTitle.AutoEllipsis = true;
             this.labelReviewTitle.AutoSize = true;
@@ -3598,7 +3621,7 @@ namespace OpenBve {
             // 
             // labelReviewTitleBackground
             // 
-            this.labelReviewTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelReviewTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTitleBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
             this.labelReviewTitleBackground.Location = new System.Drawing.Point(0, 0);
@@ -3613,8 +3636,8 @@ namespace OpenBve {
             // 
             // panelControls
             // 
-            this.panelControls.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelControls.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelControls.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(247)))), ((int)(((byte)(230)))));
             this.panelControls.Controls.Add(this.buttonControlReset);
@@ -3721,7 +3744,7 @@ namespace OpenBve {
             // 
             // groupboxJoysticks
             // 
-            this.groupboxJoysticks.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxJoysticks.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxJoysticks.Controls.Add(this.pictureboxJoysticks);
             this.groupboxJoysticks.ForeColor = System.Drawing.Color.Black;
@@ -3734,8 +3757,8 @@ namespace OpenBve {
             // 
             // pictureboxJoysticks
             // 
-            this.pictureboxJoysticks.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pictureboxJoysticks.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureboxJoysticks.Location = new System.Drawing.Point(8, 16);
             this.pictureboxJoysticks.Name = "pictureboxJoysticks";
@@ -3747,8 +3770,8 @@ namespace OpenBve {
             // 
             // listviewControls
             // 
-            this.listviewControls.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.listviewControls.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.listviewControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnheaderControlsCommands,
@@ -3791,7 +3814,7 @@ namespace OpenBve {
             // 
             // labelControlsTitleSeparator
             // 
-            this.labelControlsTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelControlsTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelControlsTitleSeparator.BackColor = System.Drawing.Color.White;
             this.labelControlsTitleSeparator.Location = new System.Drawing.Point(0, 32);
@@ -3801,7 +3824,7 @@ namespace OpenBve {
             // 
             // labelControlsTitle
             // 
-            this.labelControlsTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelControlsTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelControlsTitle.AutoEllipsis = true;
             this.labelControlsTitle.AutoSize = true;
@@ -3816,7 +3839,7 @@ namespace OpenBve {
             // 
             // labelControlsTitleBackground
             // 
-            this.labelControlsTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelControlsTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelControlsTitleBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(137)))), ((int)(((byte)(54)))));
             this.labelControlsTitleBackground.Location = new System.Drawing.Point(0, 0);
@@ -3826,7 +3849,7 @@ namespace OpenBve {
             // 
             // groupboxControl
             // 
-            this.groupboxControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupboxControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxControl.Controls.Add(this.panelKeyboard);
             this.groupboxControl.Controls.Add(this.comboboxCommand);
@@ -3862,7 +3885,7 @@ namespace OpenBve {
             // 
             // comboboxKeyboardKey
             // 
-            this.comboboxKeyboardKey.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.comboboxKeyboardKey.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxKeyboardKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxKeyboardKey.FormattingEnabled = true;
@@ -3927,7 +3950,7 @@ namespace OpenBve {
             // 
             // comboboxCommand
             // 
-            this.comboboxCommand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.comboboxCommand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxCommand.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxCommand.FormattingEnabled = true;
@@ -3967,8 +3990,8 @@ namespace OpenBve {
             // 
             // textboxJoystickGrab
             // 
-            this.textboxJoystickGrab.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textboxJoystickGrab.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxJoystickGrab.BackColor = System.Drawing.Color.White;
             this.textboxJoystickGrab.ForeColor = System.Drawing.Color.Black;
@@ -3985,7 +4008,7 @@ namespace OpenBve {
             // 
             // panelJoystick
             // 
-            this.panelJoystick.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelJoystick.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelJoystick.Controls.Add(this.labelJoystickAssignmentCaption);
             this.panelJoystick.Controls.Add(this.labelJoystickAssignmentValue);
@@ -4006,7 +4029,7 @@ namespace OpenBve {
             // 
             // labelJoystickAssignmentValue
             // 
-            this.labelJoystickAssignmentValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.labelJoystickAssignmentValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.labelJoystickAssignmentValue.Location = new System.Drawing.Point(0, 16);
             this.labelJoystickAssignmentValue.Name = "labelJoystickAssignmentValue";
@@ -4123,7 +4146,7 @@ namespace OpenBve {
             // 
             // labelVersion
             // 
-            this.labelVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelVersion.AutoEllipsis = true;
             this.labelVersion.BackColor = System.Drawing.Color.Gray;
@@ -4154,8 +4177,8 @@ namespace OpenBve {
             // 
             // panelPackages
             // 
-            this.panelPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelPackages.BackColor = System.Drawing.Color.Gainsboro;
             this.panelPackages.Controls.Add(this.labelPackagesTitleSeparator);
@@ -4177,7 +4200,7 @@ namespace OpenBve {
             // 
             // labelPackagesTitleSeparator
             // 
-            this.labelPackagesTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelPackagesTitleSeparator.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPackagesTitleSeparator.BackColor = System.Drawing.Color.White;
             this.labelPackagesTitleSeparator.Location = new System.Drawing.Point(0, 32);
@@ -4187,7 +4210,7 @@ namespace OpenBve {
             // 
             // labelPackagesTitle
             // 
-            this.labelPackagesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelPackagesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPackagesTitle.AutoEllipsis = true;
             this.labelPackagesTitle.AutoSize = true;
@@ -4202,7 +4225,7 @@ namespace OpenBve {
             // 
             // labelPackagesTitleBackground
             // 
-            this.labelPackagesTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelPackagesTitleBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPackagesTitleBackground.BackColor = System.Drawing.Color.DarkGray;
             this.labelPackagesTitleBackground.Location = new System.Drawing.Point(0, 0);
@@ -4213,8 +4236,8 @@ namespace OpenBve {
             // panelPackageInstall
             // 
             this.panelPackageInstall.AllowDrop = true;
-            this.panelPackageInstall.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelPackageInstall.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelPackageInstall.Controls.Add(this.buttonBack2);
             this.panelPackageInstall.Controls.Add(this.buttonNext);
@@ -4283,7 +4306,7 @@ namespace OpenBve {
             // 
             // labelInstallHeader
             // 
-            this.labelInstallHeader.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInstallHeader.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInstallHeader.BackColor = System.Drawing.Color.Silver;
             this.labelInstallHeader.Location = new System.Drawing.Point(8, 8);
@@ -4307,7 +4330,7 @@ namespace OpenBve {
             // 
             // textBoxPackageDescription
             // 
-            this.textBoxPackageDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxPackageDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageDescription.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageDescription.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -4356,7 +4379,7 @@ namespace OpenBve {
             // 
             // textBoxPackageVersion
             // 
-            this.textBoxPackageVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxPackageVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageVersion.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageVersion.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -4379,7 +4402,7 @@ namespace OpenBve {
             // 
             // textBoxPackageAuthor
             // 
-            this.textBoxPackageAuthor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxPackageAuthor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageAuthor.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageAuthor.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -4402,7 +4425,7 @@ namespace OpenBve {
             // 
             // textBoxPackageName
             // 
-            this.textBoxPackageName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxPackageName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageName.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageName.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -4425,8 +4448,8 @@ namespace OpenBve {
             // 
             // pictureBoxPackageImage
             // 
-            this.pictureBoxPackageImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pictureBoxPackageImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureBoxPackageImage.Location = new System.Drawing.Point(8, 54);
             this.pictureBoxPackageImage.Name = "pictureBoxPackageImage";
@@ -4438,8 +4461,8 @@ namespace OpenBve {
             // 
             // panelUninstallResult
             // 
-            this.panelUninstallResult.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelUninstallResult.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelUninstallResult.Controls.Add(this.textBoxUninstallResult);
             this.panelUninstallResult.Controls.Add(this.labelUninstallLog);
@@ -4454,8 +4477,8 @@ namespace OpenBve {
             // 
             // textBoxUninstallResult
             // 
-            this.textBoxUninstallResult.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxUninstallResult.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxUninstallResult.BackColor = System.Drawing.Color.White;
             this.textBoxUninstallResult.ForeColor = System.Drawing.Color.Black;
@@ -4502,7 +4525,7 @@ namespace OpenBve {
             // 
             // labelUninstallSuccessHeaderBacking
             // 
-            this.labelUninstallSuccessHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelUninstallSuccessHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelUninstallSuccessHeaderBacking.BackColor = System.Drawing.Color.Silver;
             this.labelUninstallSuccessHeaderBacking.Location = new System.Drawing.Point(8, 8);
@@ -4526,8 +4549,8 @@ namespace OpenBve {
             // 
             // panelSuccess
             // 
-            this.panelSuccess.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelSuccess.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelSuccess.Controls.Add(this.textBoxFilesInstalled);
             this.panelSuccess.Controls.Add(this.labelListFilesInstalled);
@@ -4542,8 +4565,8 @@ namespace OpenBve {
             // 
             // textBoxFilesInstalled
             // 
-            this.textBoxFilesInstalled.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxFilesInstalled.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxFilesInstalled.BackColor = System.Drawing.Color.White;
             this.textBoxFilesInstalled.ForeColor = System.Drawing.Color.Black;
@@ -4590,7 +4613,7 @@ namespace OpenBve {
             // 
             // labelInstallSuccessBacking
             // 
-            this.labelInstallSuccessBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInstallSuccessBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInstallSuccessBacking.BackColor = System.Drawing.Color.Silver;
             this.labelInstallSuccessBacking.Location = new System.Drawing.Point(8, 8);
@@ -4614,8 +4637,8 @@ namespace OpenBve {
             // 
             // panelDependancyError
             // 
-            this.panelDependancyError.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelDependancyError.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelDependancyError.Controls.Add(this.buttonAbort);
             this.panelDependancyError.Controls.Add(this.dataGridViewDependancies);
@@ -4647,8 +4670,8 @@ namespace OpenBve {
             this.dataGridViewDependancies.AllowUserToDeleteRows = false;
             this.dataGridViewDependancies.AllowUserToResizeColumns = false;
             this.dataGridViewDependancies.AllowUserToResizeRows = false;
-            this.dataGridViewDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewDependancies.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewDependancies.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -4738,7 +4761,7 @@ namespace OpenBve {
             // 
             // labelDependancyErrorHeaderBacking
             // 
-            this.labelDependancyErrorHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelDependancyErrorHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelDependancyErrorHeaderBacking.BackColor = System.Drawing.Color.Silver;
             this.labelDependancyErrorHeaderBacking.Location = new System.Drawing.Point(8, 8);
@@ -4760,8 +4783,8 @@ namespace OpenBve {
             // 
             // panelPleaseWait
             // 
-            this.panelPleaseWait.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelPleaseWait.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelPleaseWait.Controls.Add(this.labelProgressFile);
             this.panelPleaseWait.Controls.Add(this.labelProgressPercent);
@@ -4820,8 +4843,8 @@ namespace OpenBve {
             // 
             // panelPackageDependsAdd
             // 
-            this.panelPackageDependsAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelPackageDependsAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelPackageDependsAdd.Controls.Add(this.buttonBack);
             this.panelPackageDependsAdd.Controls.Add(this.buttonRemove);
@@ -4889,7 +4912,7 @@ namespace OpenBve {
             // 
             // labelDependanciesHeaderBacking
             // 
-            this.labelDependanciesHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelDependanciesHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelDependanciesHeaderBacking.BackColor = System.Drawing.Color.Silver;
             this.labelDependanciesHeaderBacking.Location = new System.Drawing.Point(8, 8);
@@ -4913,8 +4936,8 @@ namespace OpenBve {
             // 
             // splitContainerDependancies
             // 
-            this.splitContainerDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.splitContainerDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitContainerDependancies.Location = new System.Drawing.Point(8, 50);
             this.splitContainerDependancies.Name = "splitContainerDependancies";
@@ -4967,8 +4990,8 @@ namespace OpenBve {
             this.dataGridViewPackages2.AllowUserToDeleteRows = false;
             this.dataGridViewPackages2.AllowUserToResizeColumns = false;
             this.dataGridViewPackages2.AllowUserToResizeRows = false;
-            this.dataGridViewPackages2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewPackages2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewPackages2.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewPackages2.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -5015,7 +5038,7 @@ namespace OpenBve {
             // 
             // labelInstalledDependancies
             // 
-            this.labelInstalledDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInstalledDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInstalledDependancies.AutoEllipsis = true;
             this.labelInstalledDependancies.BackColor = System.Drawing.Color.Silver;
@@ -5034,8 +5057,8 @@ namespace OpenBve {
             this.dataGridViewPackages3.AllowUserToDeleteRows = false;
             this.dataGridViewPackages3.AllowUserToResizeColumns = false;
             this.dataGridViewPackages3.AllowUserToResizeRows = false;
-            this.dataGridViewPackages3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewPackages3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewPackages3.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewPackages3.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -5108,7 +5131,7 @@ namespace OpenBve {
             // 
             // labelSelectedDependencies
             // 
-            this.labelSelectedDependencies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelSelectedDependencies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelSelectedDependencies.AutoEllipsis = true;
             this.labelSelectedDependencies.BackColor = System.Drawing.Color.Silver;
@@ -5136,8 +5159,8 @@ namespace OpenBve {
             // 
             // panelPackageList
             // 
-            this.panelPackageList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelPackageList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelPackageList.Controls.Add(this.comboBoxPackageType);
             this.panelPackageList.Controls.Add(this.labelPackageListType);
@@ -5220,8 +5243,8 @@ namespace OpenBve {
             this.dataGridViewPackages.AllowUserToDeleteRows = false;
             this.dataGridViewPackages.AllowUserToResizeColumns = false;
             this.dataGridViewPackages.AllowUserToResizeRows = false;
-            this.dataGridViewPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewPackages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewPackages.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewPackages.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -5268,7 +5291,7 @@ namespace OpenBve {
             // 
             // labelInstalledPackages
             // 
-            this.labelInstalledPackages.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelInstalledPackages.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInstalledPackages.AutoEllipsis = true;
             this.labelInstalledPackages.BackColor = System.Drawing.Color.Silver;
@@ -5283,8 +5306,8 @@ namespace OpenBve {
             // 
             // panelVersionError
             // 
-            this.panelVersionError.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelVersionError.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelVersionError.Controls.Add(this.buttonCancel);
             this.panelVersionError.Controls.Add(this.labelNewVersionNumber);
@@ -5388,7 +5411,7 @@ namespace OpenBve {
             this.dataGridViewBrokenDependancies.AllowUserToDeleteRows = false;
             this.dataGridViewBrokenDependancies.AllowUserToResizeColumns = false;
             this.dataGridViewBrokenDependancies.AllowUserToResizeRows = false;
-            this.dataGridViewBrokenDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewBrokenDependancies.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewBrokenDependancies.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewBrokenDependancies.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -5488,7 +5511,7 @@ namespace OpenBve {
             // 
             // labelVersionHeaderBackground
             // 
-            this.labelVersionHeaderBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelVersionHeaderBackground.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelVersionHeaderBackground.BackColor = System.Drawing.Color.Silver;
             this.labelVersionHeaderBackground.Location = new System.Drawing.Point(8, 8);
@@ -5498,8 +5521,8 @@ namespace OpenBve {
             // 
             // panelCreatePackage
             // 
-            this.panelCreatePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelCreatePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelCreatePackage.Controls.Add(this.buttonCancel2);
             this.panelCreatePackage.Controls.Add(this.SaveFileNameButton);
@@ -5549,7 +5572,7 @@ namespace OpenBve {
             // 
             // textBoxPackageFileName
             // 
-            this.textBoxPackageFileName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.textBoxPackageFileName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageFileName.Location = new System.Drawing.Point(8, 511);
             this.textBoxPackageFileName.Name = "textBoxPackageFileName";
@@ -5705,7 +5728,7 @@ namespace OpenBve {
             // 
             // labelPackageCreationHeaderBacking
             // 
-            this.labelPackageCreationHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.labelPackageCreationHeaderBacking.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPackageCreationHeaderBacking.BackColor = System.Drawing.Color.Silver;
             this.labelPackageCreationHeaderBacking.Location = new System.Drawing.Point(8, 8);
@@ -5726,8 +5749,8 @@ namespace OpenBve {
             // 
             // panelReplacePackage
             // 
-            this.panelReplacePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelReplacePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelReplacePackage.Controls.Add(this.replacePackageButton);
             this.panelReplacePackage.Controls.Add(this.packageToReplaceLabel);
@@ -5764,8 +5787,8 @@ namespace OpenBve {
             this.dataGridViewReplacePackage.AllowUserToDeleteRows = false;
             this.dataGridViewReplacePackage.AllowUserToResizeColumns = false;
             this.dataGridViewReplacePackage.AllowUserToResizeRows = false;
-            this.dataGridViewReplacePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dataGridViewReplacePackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewReplacePackage.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewReplacePackage.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -5816,8 +5839,8 @@ namespace OpenBve {
             // 
             // panelNewPackage
             // 
-            this.panelNewPackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panelNewPackage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelNewPackage.Controls.Add(this.newPackageClearSelectionButton);
             this.panelNewPackage.Controls.Add(this.filesToPackageBox);
@@ -5846,8 +5869,8 @@ namespace OpenBve {
             // 
             // filesToPackageBox
             // 
-            this.filesToPackageBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.filesToPackageBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.filesToPackageBox.Enabled = false;
             this.filesToPackageBox.Location = new System.Drawing.Point(8, 72);
@@ -5903,6 +5926,7 @@ namespace OpenBve {
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(859, 631);
+            this.Controls.Add(this.buttonThemeToggle);
             this.Controls.Add(this.labelVerticalSeparator);
             this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelOptions);
@@ -6071,9 +6095,9 @@ namespace OpenBve {
 
         }
         private System.Windows.Forms.Label labelAntiAliasing;
-		private System.Windows.Forms.NumericUpDown updownAntiAliasing;
-		private System.Windows.Forms.ListView listviewRouteFiles;
-		private System.Windows.Forms.CheckBox checkboxTrainDefault;
+        private System.Windows.Forms.NumericUpDown updownAntiAliasing;
+        private System.Windows.Forms.ListView listviewRouteFiles;
+        private System.Windows.Forms.CheckBox checkboxTrainDefault;
         private System.Windows.Forms.Label labelTransparencyPerformance;
         private System.Windows.Forms.TrackBar trackbarTransparency;
         private System.Windows.Forms.Panel panelOptionsLeft;
@@ -6090,6 +6114,7 @@ namespace OpenBve {
         private System.Windows.Forms.PictureBox pictureboxLogo;
         private System.Windows.Forms.Label labelVerticalSeparator;
         private System.Windows.Forms.Button buttonClose;
+        private System.Windows.Forms.Button buttonThemeToggle;
         private System.Windows.Forms.Panel panelStart;
         private System.Windows.Forms.Label labelFillerTwo;
         private System.Windows.Forms.Panel panelOptions;
@@ -6292,7 +6317,7 @@ namespace OpenBve {
         private System.Windows.Forms.CheckBox checkBoxEBAxis;
         private System.Windows.Forms.Button buttonControlReset;
         private System.Windows.Forms.LinkLabel aboutLabel;
-		private System.Windows.Forms.Panel panelPackageList;
+        private System.Windows.Forms.Panel panelPackageList;
         private System.Windows.Forms.Button buttonUninstallPackage;
         private System.Windows.Forms.Button buttonInstallPackage;
         private System.Windows.Forms.DataGridView dataGridViewPackages;
@@ -6319,7 +6344,7 @@ namespace OpenBve {
         private System.Windows.Forms.Label labelDependancyErrorHeader;
         private System.Windows.Forms.Label labelDependancyErrorHeaderBacking;
         private System.Windows.Forms.Button buttonProceedAnyway;
-		private System.Windows.Forms.DataGridView dataGridViewDependancies;
+        private System.Windows.Forms.DataGridView dataGridViewDependancies;
         private System.Windows.Forms.Panel panelSuccess;
         private System.Windows.Forms.TextBox textBoxFilesInstalled;
         private System.Windows.Forms.Label labelListFilesInstalled;
@@ -6342,77 +6367,77 @@ namespace OpenBve {
         private System.Windows.Forms.Label labelUninstallSuccess;
         private System.Windows.Forms.Label labelUninstallSuccessHeader;
         private System.Windows.Forms.Label labelUninstallSuccessHeaderBacking;
-		private System.Windows.Forms.Button buttonUninstallFinish;
-		private System.Windows.Forms.Panel panelPackageDependsAdd;
-		private System.Windows.Forms.Button buttonReccomends;
-		private System.Windows.Forms.Button buttonDepends;
-		private System.Windows.Forms.DataGridView dataGridViewPackages2;
-		private System.Windows.Forms.Label labelInstalledDependancies;
-		private System.Windows.Forms.Label labelDependanciesHeader;
-		private System.Windows.Forms.Label labelDependanciesHeaderBacking;
-		private System.Windows.Forms.Button buttonCreatePackage;
-		private System.Windows.Forms.Button createPackageButton;
-		private System.Windows.Forms.Panel panelCreatePackage;
-		private System.Windows.Forms.GroupBox groupBoxQ1;
-		private System.Windows.Forms.RadioButton radioButtonQ1No;
-		private System.Windows.Forms.RadioButton radioButtonQ1Yes;
-		private System.Windows.Forms.Label labelPackageCreationHeader;
-		private System.Windows.Forms.Label labelPackageCreationHeaderBacking;
-		private System.Windows.Forms.Label labelReplacePackage;
-		private System.Windows.Forms.GroupBox groupBox1;
-		private System.Windows.Forms.RadioButton radioButtonQ2Train;
-		private System.Windows.Forms.RadioButton radioButtonQ2Route;
-		private System.Windows.Forms.Label labelPackageType;
-		private System.Windows.Forms.RadioButton radioButtonQ2Other;
-		private System.Windows.Forms.Panel panelReplacePackage;
-		private System.Windows.Forms.Label packageToReplaceLabel;
-		private System.Windows.Forms.DataGridView dataGridViewReplacePackage;
-		private System.Windows.Forms.Panel panelNewPackage;
-		private System.Windows.Forms.TextBox textBoxGUID;
-		private System.Windows.Forms.Label labelNewGUID;
-		private System.Windows.Forms.Button buttonCreateProceed;
-		private System.Windows.Forms.Panel panelPleaseWait;
-		private System.Windows.Forms.Label labelPleaseWait;
-		private System.Windows.Forms.PictureBox pictureBoxProcessing;
-		private System.Windows.Forms.Button addPackageItemsButton;
-		private System.Windows.Forms.Label labelSelectFiles;
-		private System.Windows.Forms.TextBox filesToPackageBox;
-		private System.Windows.Forms.Button newPackageClearSelectionButton;
-		private System.Windows.Forms.Button replacePackageButton;
-		private System.Windows.Forms.SaveFileDialog savePackageDialog;
-		private System.Windows.Forms.Button SaveFileNameButton;
-		private System.Windows.Forms.TextBox textBoxPackageFileName;
-		private System.Windows.Forms.GroupBox groupBoxOther;
-		private System.Windows.Forms.ComboBox comboBoxTimeTableDisplayMode;
-		private System.Windows.Forms.Label labelTimeTableDisplayMode;
-		private System.Windows.Forms.Label labelSaveAs;
-		private System.Windows.Forms.Label labelDependanciesNextStep;
-		private System.Windows.Forms.ComboBox comboBoxPackageType;
-		private System.Windows.Forms.Label labelPackageListType;
-		private System.Windows.Forms.ComboBox comboBoxDependancyType;
-		private System.Windows.Forms.Label labelDependancyType;
-		private System.Windows.Forms.GroupBox groupBoxVersionErrorAction;
-		private System.Windows.Forms.RadioButton radioButtonReplace;
-		private System.Windows.Forms.RadioButton radioButtonOverwrite;
-		private System.Windows.Forms.Label labelProgressFile;
-		private System.Windows.Forms.Label labelProgressPercent;
-		private System.Windows.Forms.LinkLabel linkLabelCheckUpdates;
-		private System.Windows.Forms.Button buttonOptionsPrevious;
-		private System.Windows.Forms.Button buttonOptionsNext;
-		private System.Windows.Forms.Panel panelOptionsPage2;
-		private System.Windows.Forms.GroupBox groupBoxPackageOptions;
-		private System.Windows.Forms.ComboBox comboBoxCompressionFormat;
-		private System.Windows.Forms.Label labelPackageCompression;
-		private System.Windows.Forms.Button buttonOtherDirectory;
-		private System.Windows.Forms.Label labelOtherInstallDirectory;
-		private System.Windows.Forms.TextBox textBoxOtherDirectory;
-		private System.Windows.Forms.Button buttonTrainInstallationDirectory;
-		private System.Windows.Forms.Label labelTrainInstallDirectory;
-		private System.Windows.Forms.TextBox textBoxTrainDirectory;
-		private System.Windows.Forms.Button buttonSetRouteDirectory;
-		private System.Windows.Forms.Label labelRouteInstallDirectory;
-		private System.Windows.Forms.TextBox textBoxRouteDirectory;
-		private System.Windows.Forms.LinkLabel linkLabelReportBug;
+        private System.Windows.Forms.Button buttonUninstallFinish;
+        private System.Windows.Forms.Panel panelPackageDependsAdd;
+        private System.Windows.Forms.Button buttonReccomends;
+        private System.Windows.Forms.Button buttonDepends;
+        private System.Windows.Forms.DataGridView dataGridViewPackages2;
+        private System.Windows.Forms.Label labelInstalledDependancies;
+        private System.Windows.Forms.Label labelDependanciesHeader;
+        private System.Windows.Forms.Label labelDependanciesHeaderBacking;
+        private System.Windows.Forms.Button buttonCreatePackage;
+        private System.Windows.Forms.Button createPackageButton;
+        private System.Windows.Forms.Panel panelCreatePackage;
+        private System.Windows.Forms.GroupBox groupBoxQ1;
+        private System.Windows.Forms.RadioButton radioButtonQ1No;
+        private System.Windows.Forms.RadioButton radioButtonQ1Yes;
+        private System.Windows.Forms.Label labelPackageCreationHeader;
+        private System.Windows.Forms.Label labelPackageCreationHeaderBacking;
+        private System.Windows.Forms.Label labelReplacePackage;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.RadioButton radioButtonQ2Train;
+        private System.Windows.Forms.RadioButton radioButtonQ2Route;
+        private System.Windows.Forms.Label labelPackageType;
+        private System.Windows.Forms.RadioButton radioButtonQ2Other;
+        private System.Windows.Forms.Panel panelReplacePackage;
+        private System.Windows.Forms.Label packageToReplaceLabel;
+        private System.Windows.Forms.DataGridView dataGridViewReplacePackage;
+        private System.Windows.Forms.Panel panelNewPackage;
+        private System.Windows.Forms.TextBox textBoxGUID;
+        private System.Windows.Forms.Label labelNewGUID;
+        private System.Windows.Forms.Button buttonCreateProceed;
+        private System.Windows.Forms.Panel panelPleaseWait;
+        private System.Windows.Forms.Label labelPleaseWait;
+        private System.Windows.Forms.PictureBox pictureBoxProcessing;
+        private System.Windows.Forms.Button addPackageItemsButton;
+        private System.Windows.Forms.Label labelSelectFiles;
+        private System.Windows.Forms.TextBox filesToPackageBox;
+        private System.Windows.Forms.Button newPackageClearSelectionButton;
+        private System.Windows.Forms.Button replacePackageButton;
+        private System.Windows.Forms.SaveFileDialog savePackageDialog;
+        private System.Windows.Forms.Button SaveFileNameButton;
+        private System.Windows.Forms.TextBox textBoxPackageFileName;
+        private System.Windows.Forms.GroupBox groupBoxOther;
+        private System.Windows.Forms.ComboBox comboBoxTimeTableDisplayMode;
+        private System.Windows.Forms.Label labelTimeTableDisplayMode;
+        private System.Windows.Forms.Label labelSaveAs;
+        private System.Windows.Forms.Label labelDependanciesNextStep;
+        private System.Windows.Forms.ComboBox comboBoxPackageType;
+        private System.Windows.Forms.Label labelPackageListType;
+        private System.Windows.Forms.ComboBox comboBoxDependancyType;
+        private System.Windows.Forms.Label labelDependancyType;
+        private System.Windows.Forms.GroupBox groupBoxVersionErrorAction;
+        private System.Windows.Forms.RadioButton radioButtonReplace;
+        private System.Windows.Forms.RadioButton radioButtonOverwrite;
+        private System.Windows.Forms.Label labelProgressFile;
+        private System.Windows.Forms.Label labelProgressPercent;
+        private System.Windows.Forms.LinkLabel linkLabelCheckUpdates;
+        private System.Windows.Forms.Button buttonOptionsPrevious;
+        private System.Windows.Forms.Button buttonOptionsNext;
+        private System.Windows.Forms.Panel panelOptionsPage2;
+        private System.Windows.Forms.GroupBox groupBoxPackageOptions;
+        private System.Windows.Forms.ComboBox comboBoxCompressionFormat;
+        private System.Windows.Forms.Label labelPackageCompression;
+        private System.Windows.Forms.Button buttonOtherDirectory;
+        private System.Windows.Forms.Label labelOtherInstallDirectory;
+        private System.Windows.Forms.TextBox textBoxOtherDirectory;
+        private System.Windows.Forms.Button buttonTrainInstallationDirectory;
+        private System.Windows.Forms.Label labelTrainInstallDirectory;
+        private System.Windows.Forms.TextBox textBoxTrainDirectory;
+        private System.Windows.Forms.Button buttonSetRouteDirectory;
+        private System.Windows.Forms.Label labelRouteInstallDirectory;
+        private System.Windows.Forms.TextBox textBoxRouteDirectory;
+        private System.Windows.Forms.LinkLabel linkLabelReportBug;
         private System.Windows.Forms.Label labelPackagesTitleSeparator;
         private System.Windows.Forms.SplitContainer splitContainerDependancies;
         private System.Windows.Forms.Label labelSelectedDependencies;
@@ -6452,26 +6477,26 @@ namespace OpenBve {
         private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.Button buttonCancel2;
         private System.Windows.Forms.Button buttonAbort;
-		private System.Windows.Forms.CheckBox checkBoxLoadingSway;
-		private System.Windows.Forms.GroupBox groupBoxAdvancedOptions;
-		private System.Windows.Forms.CheckBox checkBoxHacks;
-		private System.Windows.Forms.CheckBox checkBoxTransparencyFix;
-		private System.Windows.Forms.CheckBox checkBoxUnloadTextures;
-		private System.Windows.Forms.Label labelTimeAcceleration;
-		private System.Windows.Forms.NumericUpDown updownTimeAccelerationFactor;
+        private System.Windows.Forms.CheckBox checkBoxLoadingSway;
+        private System.Windows.Forms.GroupBox groupBoxAdvancedOptions;
+        private System.Windows.Forms.CheckBox checkBoxHacks;
+        private System.Windows.Forms.CheckBox checkBoxTransparencyFix;
+        private System.Windows.Forms.CheckBox checkBoxUnloadTextures;
+        private System.Windows.Forms.Label labelTimeAcceleration;
+        private System.Windows.Forms.NumericUpDown updownTimeAccelerationFactor;
         private System.Windows.Forms.PictureBox pictureboxCursor;
-		private System.Windows.Forms.Label labelCursor;
+        private System.Windows.Forms.Label labelCursor;
         private System.Windows.Forms.ComboBox comboboxCursor;
-		private System.Windows.Forms.CheckBox checkBoxPanel2Extended;
-		private System.Windows.Forms.CheckBox checkBoxIsUseNewRenderer;
-		private System.Windows.Forms.CheckBox checkBoxLoadInAdvance;
-		private System.Windows.Forms.GroupBox groupBoxRailDriver;
-		private System.Windows.Forms.Label labelRailDriverCalibration;
-		private System.Windows.Forms.Button buttonRailDriverCalibration;
-		private System.Windows.Forms.ComboBox comboBoxRailDriverUnits;
-		private System.Windows.Forms.Label labelRailDriverSpeedUnits;
-		private System.Windows.Forms.GroupBox groupBoxInputDevice;
-		private System.Windows.Forms.Label labelInputDevice;
+        private System.Windows.Forms.CheckBox checkBoxPanel2Extended;
+        private System.Windows.Forms.CheckBox checkBoxIsUseNewRenderer;
+        private System.Windows.Forms.CheckBox checkBoxLoadInAdvance;
+        private System.Windows.Forms.GroupBox groupBoxRailDriver;
+        private System.Windows.Forms.Label labelRailDriverCalibration;
+        private System.Windows.Forms.Button buttonRailDriverCalibration;
+        private System.Windows.Forms.ComboBox comboBoxRailDriverUnits;
+        private System.Windows.Forms.Label labelRailDriverSpeedUnits;
+        private System.Windows.Forms.GroupBox groupBoxInputDevice;
+        private System.Windows.Forms.Label labelInputDevice;
         private System.Windows.Forms.ListView listviewInputDevice;
         private System.Windows.Forms.ColumnHeader columnheaderInputDeviceName;
         private System.Windows.Forms.ColumnHeader columnheaderInputDeviceStatus;
@@ -6479,34 +6504,34 @@ namespace OpenBve {
         private System.Windows.Forms.ColumnHeader columnheaderInputDeviceProvider;
         private System.Windows.Forms.ColumnHeader columnheaderInputDeviceFileName;
         private System.Windows.Forms.Button buttonInputDeviceConfig;
-		private System.Windows.Forms.CheckBox checkBoxInputDeviceEnable;
-		private System.Windows.Forms.GroupBox groupBoxKioskMode;
-		private System.Windows.Forms.NumericUpDown numericUpDownKioskTimeout;
-		private System.Windows.Forms.CheckBox checkBoxEnableKiosk;
-		private System.Windows.Forms.Label labelKioskTimeout;
-		private System.Windows.Forms.Label labelHUDLarge;
-		private System.Windows.Forms.Label labelHUDNormal;
-		private System.Windows.Forms.Label labelHUDSmall;
-		private System.Windows.Forms.TrackBar trackBarHUDSize;
-		private System.Windows.Forms.Label labelHUDScale;
-		private System.Windows.Forms.GroupBox groupBoxObjectParser;
-		private System.Windows.Forms.Label labelXparser;
-		private System.Windows.Forms.ComboBox comboBoxXparser;
-		private System.Windows.Forms.Label labelObjparser;
-		private System.Windows.Forms.ComboBox comboBoxObjparser;
-		private System.Windows.Forms.CheckBox checkBoxReverseConsist;
-		private System.Windows.Forms.Label labelReverseConsist;
-		private System.Windows.Forms.Label labelCompatibilitySignalSet;
-		private System.Windows.Forms.ComboBox comboBoxCompatibilitySignals;
-		private System.Windows.Forms.CheckBox checkBoxAccessibility;
-		private System.Windows.Forms.ContextMenuStrip pictureBoxContextMenu;
-		private System.Windows.Forms.ToolStripMenuItem toolStripExport;
-		private System.Windows.Forms.TabPage tabPageRoutePackages;
-		private System.Windows.Forms.ListView listViewRoutePackages;
-		private System.Windows.Forms.TabPage tabPageTrainPackages;
-		private System.Windows.Forms.ListView listViewTrainPackages;
-		private System.Windows.Forms.ComboBox comboBoxFont;
-		private System.Windows.Forms.Label labelFontName;
-		private System.Windows.Forms.Label labelNoDependencyReminder;
-	}
+        private System.Windows.Forms.CheckBox checkBoxInputDeviceEnable;
+        private System.Windows.Forms.GroupBox groupBoxKioskMode;
+        private System.Windows.Forms.NumericUpDown numericUpDownKioskTimeout;
+        private System.Windows.Forms.CheckBox checkBoxEnableKiosk;
+        private System.Windows.Forms.Label labelKioskTimeout;
+        private System.Windows.Forms.Label labelHUDLarge;
+        private System.Windows.Forms.Label labelHUDNormal;
+        private System.Windows.Forms.Label labelHUDSmall;
+        private System.Windows.Forms.TrackBar trackBarHUDSize;
+        private System.Windows.Forms.Label labelHUDScale;
+        private System.Windows.Forms.GroupBox groupBoxObjectParser;
+        private System.Windows.Forms.Label labelXparser;
+        private System.Windows.Forms.ComboBox comboBoxXparser;
+        private System.Windows.Forms.Label labelObjparser;
+        private System.Windows.Forms.ComboBox comboBoxObjparser;
+        private System.Windows.Forms.CheckBox checkBoxReverseConsist;
+        private System.Windows.Forms.Label labelReverseConsist;
+        private System.Windows.Forms.Label labelCompatibilitySignalSet;
+        private System.Windows.Forms.ComboBox comboBoxCompatibilitySignals;
+        private System.Windows.Forms.CheckBox checkBoxAccessibility;
+        private System.Windows.Forms.ContextMenuStrip pictureBoxContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem toolStripExport;
+        private System.Windows.Forms.TabPage tabPageRoutePackages;
+        private System.Windows.Forms.ListView listViewRoutePackages;
+        private System.Windows.Forms.TabPage tabPageTrainPackages;
+        private System.Windows.Forms.ListView listViewTrainPackages;
+        private System.Windows.Forms.ComboBox comboBoxFont;
+        private System.Windows.Forms.Label labelFontName;
+        private System.Windows.Forms.Label labelNoDependencyReminder;
+    }
 }

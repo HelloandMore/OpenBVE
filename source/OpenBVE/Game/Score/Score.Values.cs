@@ -6,7 +6,7 @@ namespace OpenBve
 		/// <summary>The default number of points lost when the doors are opened unexpectedly</summary>
 		private const double ScoreFactorOpenedDoors = -10.0;
 		/// <summary>The default number of points lost per second when running overspeed</summary>
-		private const double ScoreFactorOverspeed = -1.0;
+		private const double ScoreFactorOverspeed = -0.5;
 		/// <summary>The default number of points lost when toppling the train through overspeed</summary>
 		private const double ScoreFactorToppling = -10.0;
 		/// <summary>The default number of points lost per second late</summary>
@@ -24,7 +24,7 @@ namespace OpenBve
 		/// <summary>The default number of points gained when stopping within tolerance of a station's defined stop point</summary>
 		private const int ScoreValueStationPerfectStop = 15;
 		/// <summary>The default number of points lost when the passengers are experiencing discomfort (Excessive speed through curves etc)</summary>
-		private const int ScoreValuePassengerDiscomfort = -20;
+		private const int ScoreValuePassengerDiscomfort = 1;
 		/// <summary>The default number of points gained when stopping at a scheduled station</summary>
 		internal const int ScoreValueStationArrival = 100;
 	}

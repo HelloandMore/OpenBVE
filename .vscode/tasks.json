@@ -1,0 +1,24 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build OpenBVE Debug",
+			"type": "shell",
+			"command": "D:\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+			"args": [
+				"source\\OpenBVE\\OpenBve.csproj",
+				"/t:Build",
+				"/p:Configuration=Debug",
+				"/p:Platform=AnyCPU",
+				"/p:TargetFrameworkRootPath=${env:LOCALAPPDATA}\\OpenBVE\\BuildPacks\\net461-1.0.3\\build",
+				"/p:SolutionDir=${workspaceFolder}/",
+				"/v:minimal",
+				"/nologo"
+			],
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		}
+	]
+}

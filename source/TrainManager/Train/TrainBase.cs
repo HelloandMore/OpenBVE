@@ -107,7 +107,7 @@ namespace TrainManager.Trains
 			CurrentRouteLimit = double.PositiveInfinity;
 			CurrentSectionLimit = double.PositiveInfinity;
 			Cars = new CarBase[] { };
-				
+
 			Specs.DoorOpenMode = DoorMode.AutomaticManualOverride;
 			Specs.DoorCloseMode = DoorMode.AutomaticManualOverride;
 			DriverBody = new DriverBody(this);
@@ -175,7 +175,7 @@ namespace TrainManager.Trains
 					{
 						Cars[i].CarSections[key].Groups[k].PreloadTextures();
 					}
-					
+
 				}
 			}
 		}
@@ -494,7 +494,7 @@ namespace TrainManager.Trains
 				bool breaker;
 				if (Cars[DriverCar].CarBrake is AutomaticAirBrake)
 				{
-					breaker = Handles.Reverser.Actual != 0 & Handles.Power.Safety >= 1 & Handles.Brake.Safety == (int) AirBrakeHandleState.Release & !Handles.EmergencyBrake.Safety & !Handles.HoldBrake.Actual;
+					breaker = Handles.Reverser.Actual != 0 & Handles.Power.Safety >= 1 & Handles.Brake.Safety == (int)AirBrakeHandleState.Release & !Handles.EmergencyBrake.Safety & !Handles.HoldBrake.Actual;
 				}
 				else
 				{
@@ -510,7 +510,7 @@ namespace TrainManager.Trains
 					CurrentSectionLimit = 6.94444444444444;
 					if (IsPlayerTrain)
 					{
-						string s = Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"message","signal_proceed"});
+						string s = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "message", "signal_proceed" });
 						double a = (3.6 * CurrentSectionLimit) * TrainManagerBase.CurrentOptions.SpeedConversionFactor;
 						s = s.Replace("[speed]", a.ToString("0", CultureInfo.InvariantCulture));
 						s = s.Replace("[unit]", TrainManagerBase.CurrentOptions.UnitOfSpeed);
@@ -544,7 +544,7 @@ namespace TrainManager.Trains
 
 			// update brake system
 			UpdateBrakeSystem(timeElapsed, out var DecelerationDueToBrake, out var DecelerationDueToMotor);
-			
+
 			double[] NewSpeeds = new double[Cars.Length];
 			double[] CenterOfCarPositions = new double[Cars.Length];
 			double CenterOfMassPosition = 0.0;
@@ -789,7 +789,7 @@ namespace TrainManager.Trains
 			}
 		}
 
-		
+
 		/// <summary>Call this method to derail a car</summary>
 		/// <param name="carIndex">The car index to derail</param>
 		/// <param name="elapsedTime">The elapsed time for this frame (Used for logging)</param>
@@ -867,12 +867,12 @@ namespace TrainManager.Trains
 			{
 				if (CurrentDirection == TrackDirection.Reverse)
 				{
-					return Cars[Cars.Length - 1].FrontAxle.Follower.TrackPosition - Cars[Cars.Length - 1].FrontAxle.Position + 0.5 * Cars[Cars.Length -  1].Length;
+					return Cars[Cars.Length - 1].FrontAxle.Follower.TrackPosition - Cars[Cars.Length - 1].FrontAxle.Position + 0.5 * Cars[Cars.Length - 1].Length;
 				}
 				return Cars[0].FrontAxle.Follower.TrackPosition - Cars[0].FrontAxle.Position + 0.5 * Cars[0].Length;
 			}
 		}
-		
+
 		/// <inheritdoc/>
 		public override double RearCarTrackPosition
 		{
@@ -880,7 +880,7 @@ namespace TrainManager.Trains
 			{
 				if (CurrentDirection == TrackDirection.Reverse)
 				{
-					return Cars[0].FrontAxle.Follower.TrackPosition - Cars[0].FrontAxle.Position + 0.5 * Cars[0].Length;	
+					return Cars[0].FrontAxle.Follower.TrackPosition - Cars[0].FrontAxle.Position + 0.5 * Cars[0].Length;
 				}
 				return Cars[Cars.Length - 1].RearAxle.Follower.TrackPosition - Cars[Cars.Length - 1].RearAxle.Position - 0.5 * Cars[Cars.Length - 1].Length;
 			}
@@ -891,11 +891,11 @@ namespace TrainManager.Trains
 		{
 			if (CurrentSectionLimit == 0.0 && TrainManagerBase.currentHost.SimulationState != SimulationState.MinimalisticSimulation)
 			{
-				TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"message","signal_stop"}), MessageDependency.PassedRedSignal, GameMode.Normal, MessageColor.Red, double.PositiveInfinity, null);
+				TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "message", "signal_stop" }), MessageDependency.PassedRedSignal, GameMode.Normal, MessageColor.Red, double.PositiveInfinity, null);
 			}
 			else if (CurrentSpeed > CurrentSectionLimit)
 			{
-				TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"message","signal_overspeed"}), MessageDependency.SectionLimit, GameMode.Normal, MessageColor.Orange, double.PositiveInfinity, null);
+				TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "message", "signal_overspeed" }), MessageDependency.SectionLimit, GameMode.Normal, MessageColor.Orange, double.PositiveInfinity, null);
 			}
 		}
 
@@ -917,7 +917,7 @@ namespace TrainManager.Trains
 			{
 				if (IsPlayerTrain)
 				{
-					Plugin?.BeginJump((InitializationModes) TrainManagerBase.CurrentOptions.TrainStart);
+					Plugin?.BeginJump((InitializationModes)TrainManagerBase.CurrentOptions.TrainStart);
 				}
 
 				for (int h = 0; h < Cars.Length; h++)
@@ -982,7 +982,7 @@ namespace TrainManager.Trains
 					{
 						Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 					}
-					
+
 				}
 
 				if (TrainManagerBase.CurrentRoute.Sections.Length > 0)
@@ -1055,7 +1055,7 @@ namespace TrainManager.Trains
 				if (CameraCar < Cars.Length - 1)
 				{
 					CameraCar++;
-					TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"notification","exterior"}) + " " + (CurrentDirection == TrackDirection.Reverse ? Cars.Length - CameraCar : CameraCar + 1), MessageDependency.CameraView, GameMode.Expert,
+					TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "notification", "exterior" }) + " " + (CurrentDirection == TrackDirection.Reverse ? Cars.Length - CameraCar : CameraCar + 1), MessageDependency.CameraView, GameMode.Expert,
 						MessageColor.White, 2.0, null);
 				}
 			}
@@ -1064,7 +1064,7 @@ namespace TrainManager.Trains
 				if (CameraCar > 0)
 				{
 					CameraCar--;
-					TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"notification","exterior"}) + " " + (CurrentDirection == TrackDirection.Reverse ? Cars.Length - CameraCar : CameraCar + 1), MessageDependency.CameraView, GameMode.Expert, MessageColor.White, 2.0, null);
+					TrainManagerBase.currentHost.AddMessage(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "notification", "exterior" }) + " " + (CurrentDirection == TrackDirection.Reverse ? Cars.Length - CameraCar : CameraCar + 1), MessageDependency.CameraView, GameMode.Expert, MessageColor.White, 2.0, null);
 				}
 			}
 

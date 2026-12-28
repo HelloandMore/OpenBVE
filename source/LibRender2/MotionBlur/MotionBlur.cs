@@ -37,7 +37,7 @@ namespace LibRender2.MotionBlurs
 
 			GL.GenTextures(1, a);
 			GL.BindTexture(TextureTarget.Texture2D, a[0]);
-			GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMagFilter.Linear);
+			GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
 			GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgb, renderer.Screen.Width, renderer.Screen.Height, 0, PixelFormat.Rgb, PixelType.UnsignedByte, PixelBuffer);
 			PixelBufferOpenGlTextureIndex = a[0];
 			GL.CopyTexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb, 0, 0, renderer.Screen.Width, renderer.Screen.Height, 0);
@@ -118,7 +118,7 @@ namespace LibRender2.MotionBlurs
 			// retrieve buffer
 			{
 				GL.BindTexture(TextureTarget.Texture2D, PixelBufferOpenGlTextureIndex);
-				GL.CopyTexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb8, 0, 0, renderer.Screen.Width, renderer.Screen.Height, 0);
+				GL.CopyTexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb, 0, 0, renderer.Screen.Width, renderer.Screen.Height, 0);
 			}
 			GL.Disable(EnableCap.Texture2D);
 		}

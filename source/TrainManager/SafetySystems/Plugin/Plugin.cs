@@ -10,6 +10,18 @@ using TrainManager.Trains;
 
 namespace TrainManager.SafetySystems
 {
+	/// <summary>
+	/// Thread-local flag: when <c>true</c> on the current thread, calls to
+	/// <see cref="Plugin.UpdatePower"/> and <see cref="Plugin.UpdateBrake"/> are
+	/// no-ops. Set this on the AI background thread so plugin DLL callbacks
+	/// only ever fire on the main simulation thread.
+	/// </summary>
+	public static class PluginCallbackContext
+	{
+		[System.ThreadStatic]
+		public static bool SuppressNotifications;
+	}
+
 	/// <summary>Represents an abstract plugin.</summary>
 	public abstract class Plugin
 	{
@@ -152,7 +164,7 @@ namespace TrainManager.SafetySystems
 			/*
 			 * Prepare the preceding vehicle state.
 			 * */
-			
+
 
 			PrecedingVehicleState precedingVehicle;
 			try
@@ -207,12 +219,12 @@ namespace TrainManager.SafetySystems
 		/// <returns>The driver handles.</returns>
 		private OpenBveApi.Runtime.Handles GetHandles()
 		{
-			int reverser = (int) this.Train.Handles.Reverser.Driver;
+			int reverser = (int)this.Train.Handles.Reverser.Driver;
 			int powerNotch = this.Train.Handles.Power.Driver;
 			int brakeNotch;
 			if (this.Train.Handles.Brake is AirBrakeHandle)
 			{
-				brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 3 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Service ? 2 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Lap ? 1 : 0;
+				brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 3 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Service ? 2 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Lap ? 1 : 0;
 			}
 			else
 			{
@@ -249,7 +261,7 @@ namespace TrainManager.SafetySystems
 			{
 				if (virtualHandles)
 				{
-					this.Train.Handles.Reverser.Actual = (ReverserPosition) handles.Reverser;
+					this.Train.Handles.Reverser.Actual = (ReverserPosition)handles.Reverser;
 				}
 				else
 				{
@@ -305,7 +317,7 @@ namespace TrainManager.SafetySystems
 				{
 					if (virtualHandles)
 					{
-						this.Train.Handles.Brake.ApplySafetyState((int) AirBrakeHandleState.Release);
+						this.Train.Handles.Brake.ApplySafetyState((int)AirBrakeHandleState.Release);
 					}
 					else
 					{
@@ -317,7 +329,7 @@ namespace TrainManager.SafetySystems
 				{
 					if (virtualHandles)
 					{
-						this.Train.Handles.Brake.ApplySafetyState((int) AirBrakeHandleState.Lap);
+						this.Train.Handles.Brake.ApplySafetyState((int)AirBrakeHandleState.Lap);
 					}
 					else
 					{
@@ -329,7 +341,7 @@ namespace TrainManager.SafetySystems
 				{
 					if (virtualHandles)
 					{
-						this.Train.Handles.Brake.ApplySafetyState((int) AirBrakeHandleState.Service);
+						this.Train.Handles.Brake.ApplySafetyState((int)AirBrakeHandleState.Service);
 					}
 					else
 					{
@@ -341,7 +353,7 @@ namespace TrainManager.SafetySystems
 				{
 					if (virtualHandles)
 					{
-						this.Train.Handles.Brake.ApplySafetyState((int) AirBrakeHandleState.Service);
+						this.Train.Handles.Brake.ApplySafetyState((int)AirBrakeHandleState.Service);
 						this.Train.Handles.EmergencyBrake.Safety = true;
 					}
 					else
@@ -477,7 +489,7 @@ namespace TrainManager.SafetySystems
 		/// <summary>Called to update the reverser. This invokes a call to SetReverser only if a change actually occured.</summary>
 		public void UpdateReverser()
 		{
-			int reverser = (int) this.Train.Handles.Reverser.Driver;
+			int reverser = (int)this.Train.Handles.Reverser.Driver;
 			if (reverser != this.LastReverser)
 			{
 				this.LastReverser = reverser;
@@ -493,6 +505,9 @@ namespace TrainManager.SafetySystems
 		/// <summary>Called to update the power notch. This invokes a call to SetPower only if a change actually occured.</summary>
 		public void UpdatePower()
 		{
+			// Plugin DLL callbacks are not thread-safe. Skip on the AI background thread;
+			// the main thread will deliver the notification via UpdateSafetySystem.
+			if (PluginCallbackContext.SuppressNotifications) return;
 			int powerNotch = this.Train.Handles.Power.Driver;
 			if (powerNotch != this.LastPowerNotch)
 			{
@@ -509,16 +524,19 @@ namespace TrainManager.SafetySystems
 		/// <summary>Called to update the brake notch. This invokes a call to SetBrake only if a change actually occured.</summary>
 		public void UpdateBrake()
 		{
+			// Plugin DLL callbacks are not thread-safe. Skip on the AI background thread;
+			// the main thread will deliver the notification via UpdateSafetySystem.
+			if (PluginCallbackContext.SuppressNotifications) return;
 			int brakeNotch;
 			if (this.Train.Handles.Brake is AirBrakeHandle)
 			{
 				if (this.Train.Handles.HasHoldBrake)
 				{
-					brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 4 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Service ? 3 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Lap ? 2 : this.Train.Handles.HoldBrake.Driver ? 1 : 0;
+					brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 4 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Service ? 3 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Lap ? 2 : this.Train.Handles.HoldBrake.Driver ? 1 : 0;
 				}
 				else
 				{
-					brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 3 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Service ? 2 : this.Train.Handles.Brake.Driver == (int) AirBrakeHandleState.Lap ? 1 : 0;
+					brakeNotch = this.Train.Handles.EmergencyBrake.Driver ? 3 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Service ? 2 : this.Train.Handles.Brake.Driver == (int)AirBrakeHandleState.Lap ? 1 : 0;
 				}
 			}
 			else
@@ -610,7 +628,7 @@ namespace TrainManager.SafetySystems
 					{
 						for (int j = 0; j < InputDevicePlugin.AvailablePluginInfos.Count; j++)
 						{
-							if (InputDevicePlugin.AvailablePluginInfos[j].Status == InputDevicePlugin.PluginInfo.PluginStatus.Enable 
+							if (InputDevicePlugin.AvailablePluginInfos[j].Status == InputDevicePlugin.PluginInfo.PluginStatus.Enable
 								&& InputDevicePlugin.AvailablePlugins[j] is ITrainInputDevice trainInputDevice)
 							{
 								trainInputDevice.SetSignal(data);

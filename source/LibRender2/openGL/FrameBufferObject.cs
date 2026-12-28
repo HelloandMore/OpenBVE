@@ -34,6 +34,10 @@ namespace LibRender2
 			switch (Target)
 			{
 				case TargetBuffer.Color:
+					if (Number < 0 || Number > 15)
+					{
+						return; // Invalid color attachment index
+					}
 					if (colorBuffers.ContainsKey(Number))
 					{
 						UnBind();
@@ -73,6 +77,10 @@ namespace LibRender2
 			switch (Target)
 			{
 				case TargetBuffer.Color:
+					if (Number < 0 || Number > 15)
+					{
+						return; // Invalid color attachment index
+					}
 					if (colorBuffers.ContainsKey(Number))
 					{
 						UnBind();

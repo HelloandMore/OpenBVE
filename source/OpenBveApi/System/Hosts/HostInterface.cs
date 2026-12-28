@@ -120,11 +120,52 @@ namespace OpenBveApi.Hosts {
 		// ReSharper disable once UnusedMember.Local - release only
 		private static extern string GetWineVersion();
 
+		/// <summary>
+		/// Key type for <see cref="StaticObjectCache"/>.
+		/// Replaces <c>ValueTuple&lt;string, bool, DateTime&gt;</c> to avoid the CS0433 ambiguity
+		/// between System.ValueTuple (NuGet) and the copy embedded in mscorlib (.NET 4.7+).
+		/// </summary>
+		public struct StaticObjectCacheKey : IEquatable<StaticObjectCacheKey>
+		{
+			public readonly string Path;
+			public readonly bool PreserveVertices;
+			public readonly DateTime LastModified;
+
+			public StaticObjectCacheKey(string path, bool preserveVertices, DateTime lastModified)
+			{
+				Path = path;
+				PreserveVertices = preserveVertices;
+				LastModified = lastModified;
+			}
+
+			public bool Equals(StaticObjectCacheKey other) =>
+				string.Equals(Path, other.Path, StringComparison.Ordinal) &&
+				PreserveVertices == other.PreserveVertices &&
+				LastModified == other.LastModified;
+
+			public override bool Equals(object obj) =>
+				obj is StaticObjectCacheKey other && Equals(other);
+
+			public override int GetHashCode()
+			{
+				unchecked
+				{
+					int hash = Path != null ? StringComparer.Ordinal.GetHashCode(Path) : 0;
+					hash = (hash * 397) ^ PreserveVertices.GetHashCode();
+					hash = (hash * 397) ^ LastModified.GetHashCode();
+					return hash;
+				}
+			}
+
+			public static bool operator ==(StaticObjectCacheKey left, StaticObjectCacheKey right) => left.Equals(right);
+			public static bool operator !=(StaticObjectCacheKey left, StaticObjectCacheKey right) => !left.Equals(right);
+		}
+
 		/// <summary>The base host interface constructor</summary>
 		protected HostInterface(HostApplication host)
 		{
 			Application = host;
-			StaticObjectCache = new Dictionary<ValueTuple<string, bool, DateTime>, StaticObject>();
+			StaticObjectCache = new Dictionary<StaticObjectCacheKey, StaticObject>();
 			AnimatedObjectCollectionCache = new Dictionary<string, AnimatedObjectCollection>();
 			MissingFiles = new List<string>();
 			FailedObjects = new List<string>();
@@ -341,7 +382,7 @@ namespace OpenBveApi.Hosts {
 		/// <returns>Whether loading the object was successful</returns>
 		public virtual bool LoadObject(string Path, System.Text.Encoding Encoding, out UnifiedObject Object)
 		{
-			ValueTuple<string, bool, DateTime> key = ValueTuple.Create(Path, false, System.IO.File.GetLastWriteTime(Path));
+			StaticObjectCacheKey key = new StaticObjectCacheKey(Path, false, System.IO.File.GetLastWriteTime(Path));
 
 			if (StaticObjectCache.TryGetValue(key, out var staticObject))
 			{
@@ -369,7 +410,7 @@ namespace OpenBveApi.Hosts {
 		/// Selecting to preserve vertices may be useful if using the object as a deformable.</remarks>
 		public virtual bool LoadStaticObject(string Path, System.Text.Encoding Encoding, bool PreserveVertices, out StaticObject Object)
 		{
-			ValueTuple<string, bool, DateTime> key = ValueTuple.Create(Path, PreserveVertices, System.IO.File.GetLastWriteTime(Path));
+			StaticObjectCacheKey key = new StaticObjectCacheKey(Path, PreserveVertices, System.IO.File.GetLastWriteTime(Path));
 
 			if (StaticObjectCache.TryGetValue(key, out var staticObject))
 			{
@@ -604,7 +645,7 @@ namespace OpenBveApi.Hosts {
 		/// <summary>
 		/// Dictionary of StaticObject with Path and PreserveVertices as keys.
 		/// </summary>
-		public readonly Dictionary<ValueTuple<string, bool, DateTime>, StaticObject> StaticObjectCache;
+		public readonly Dictionary<StaticObjectCacheKey, StaticObject> StaticObjectCache;
 
 		/// <summary>
 		/// Dictionary of AnimatedObjectCollection with Path as key.

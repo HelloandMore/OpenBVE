@@ -15,6 +15,13 @@ using OpenTK.Audio.OpenAL;
 
 namespace SoundManager
 {
+	/// <summary>Thread-static context flag: set to true on AI background threads to suppress sound playback.</summary>
+	public static class SoundCallbackContext
+	{
+		[System.ThreadStatic]
+		public static bool SuppressPlayback;
+	}
+
 	public abstract partial class SoundsBase
 	{
 		// --- members ---
@@ -168,7 +175,7 @@ namespace SoundManager
 					}
 					catch
 					{
-						MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve,  new[] {"errors","sound_openal_version"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+						MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "errors", "sound_openal_version" }), Translations.GetInterfaceString(CurrentHost.Application, new[] { "program", "title" }), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 					}
 					AL.DistanceModel(ALDistanceModel.None);
 					return;
@@ -180,11 +187,11 @@ namespace SoundManager
 					OpenAlMic.Dispose();
 					OpenAlMic = null;
 				}
-				MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"errors","sound_openal_context"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "errors", "sound_openal_context" }), Translations.GetInterfaceString(CurrentHost.Application, new[] { "program", "title" }), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 				return;
 			}
 			OpenAlContext = ContextHandle.Zero;
-			MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"errors","sound_openal_device"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "errors", "sound_openal_device" }), Translations.GetInterfaceString(CurrentHost.Application, new[] { "program", "title" }), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 		}
 
 		/// <summary>Deinitializes audio.</summary>
@@ -211,7 +218,7 @@ namespace SoundManager
 				OpenAlMic = null;
 			}
 		}
-		
+
 		private void SoundThread()
 		{
 			soundThread = true;
@@ -223,7 +230,7 @@ namespace SoundManager
 				}
 				else
 				{
-					Thread.Sleep(100);	
+					Thread.Sleep(100);
 				}
 			}
 		}

@@ -223,7 +223,7 @@ namespace LibRender2.Primitives
 				{
 					renderer.ForceLegacyOpenGL = true;
 				}
-				
+
 			}
 		}
 
@@ -287,18 +287,19 @@ namespace LibRender2.Primitives
 			// texture
 			if (TextureIndex != null && renderer.currentHost.LoadTexture(ref TextureIndex, OpenGlTextureWrapMode.ClampClamp))
 			{
-				GL.Enable(EnableCap.Texture2D);
+				// GL.Enable(EnableCap.Texture2D) is invalid in a core profile context and
+				// generates GL_INVALID_ENUM. Texture sampling in the shader-based renderer
+				// is controlled via BindTexture and shader uniforms only.
 				GL.BindTexture(TextureTarget.Texture2D, TextureIndex.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
 			}
 			else
 			{
-				GL.Disable(EnableCap.Texture2D);
+				GL.BindTexture(TextureTarget.Texture2D, 0);
 			}
 
 			// render polygon
 			VAO.Bind();
 			VAO.Draw(PrimitiveType.Quads);
-			GL.Disable(EnableCap.Texture2D);
 		}
 
 		/// <summary>Draws a 3D cube in immediate mode</summary>

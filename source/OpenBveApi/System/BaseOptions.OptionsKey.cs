@@ -4,8 +4,8 @@
 namespace OpenBveApi
 {
 	/// <summary>The keys found in an options file</summary>
-    public enum OptionsKey
-    {
+	public enum OptionsKey
+	{
 		// Language
 		Code,
 		// Interface
@@ -15,6 +15,7 @@ namespace OpenBveApi
 		KioskModeTimer,
 		Accessibility,
 		Font,
+		Theme,
 		DailyBuildUpdates,
 		// Display
 		PreferNativeBackend,
@@ -98,5 +99,5 @@ namespace OpenBveApi
 		Down,
 		Forward,
 		Backward
-    }
+	}
 }

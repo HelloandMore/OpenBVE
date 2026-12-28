@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test harness for the AFB style AI driver. Needs the .NET 8 SDK; not part of the game build.
+       Compiles the REAL AI.SimpleHuman.cs (plus AI.AfbController.cs) against stand-ins for the game API. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseAppHost>false</UseAppHost>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0414;CS0169;CS0649;CS0219;CS0168;CS1591</NoWarn>
+    <AiFile Condition="'$(AiFile)'==''">../../source/OpenBVE/Game/AI/AI.SimpleHuman.cs</AiFile>
+    <WithAfb Condition="'$(WithAfb)'==''">true</WithAfb>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(AiFile)" />
+    <Compile Include="../../source/OpenBVE/Game/AI/AI.AfbController.cs" Condition="'$(WithAfb)'=='true'" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="Harness.cs" />
+  </ItemGroup>
+</Project>

@@ -22,14 +22,17 @@ using System.Text.RegularExpressions;
 using TrainManager.Trains;
 using Path = OpenBveApi.Path;
 
-namespace OpenBve {
+namespace OpenBve
+{
 	/// <summary>Represents the host application.</summary>
-	internal class Host : HostInterface {
-		
+	internal class Host : HostInterface
+	{
+
 		/// <summary>Reports a problem to the host application.</summary>
 		/// <param name="type">The type of problem that is reported.</param>
 		/// <param name="text">The textual message that describes the problem.</param>
-		public override void ReportProblem(ProblemType type, string text) {
+		public override void ReportProblem(ProblemType type, string text)
+		{
 			switch (type)
 			{
 				case ProblemType.DirectoryNotFound:
@@ -58,9 +61,9 @@ namespace OpenBve {
 			{
 				MessageManager.AddMessage(message, MessageDependency.None, GameMode.Expert, MessageColor.Black, 10, null);
 			}
-			else if(Message is AbstractMessage abstractMessage)
+			else if (Message is AbstractMessage abstractMessage)
 			{
-				MessageManager.AddMessage(abstractMessage);	
+				MessageManager.AddMessage(abstractMessage);
 			}
 			else
 			{
@@ -76,34 +79,46 @@ namespace OpenBve {
 		}
 
 		// --- texture ---
-		
+
 		/// <summary>Queries the dimensions of a texture.</summary>
 		/// <param name="path">The path to the file or folder that contains the texture.</param>
 		/// <param name="width">Receives the width of the texture.</param>
 		/// <param name="height">Receives the height of the texture.</param>
 		/// <returns>Whether querying the dimensions was successful.</returns>
-		public override bool QueryTextureDimensions(string path, out int width, out int height) {
-			if (File.Exists(path) || Directory.Exists(path)) {
-				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++) {
-					if (Program.CurrentHost.Plugins[i].Texture != null) {
-						try {
-							if (Program.CurrentHost.Plugins[i].Texture.CanLoadTexture(path)) {
-								try {
-									if (Program.CurrentHost.Plugins[i].Texture.QueryTextureDimensions(path, out width, out height)) {
+		public override bool QueryTextureDimensions(string path, out int width, out int height)
+		{
+			if (File.Exists(path) || Directory.Exists(path))
+			{
+				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
+				{
+					if (Program.CurrentHost.Plugins[i].Texture != null)
+					{
+						try
+						{
+							if (Program.CurrentHost.Plugins[i].Texture.CanLoadTexture(path))
+							{
+								try
+								{
+									if (Program.CurrentHost.Plugins[i].Texture.QueryTextureDimensions(path, out width, out height))
+									{
 										return true;
 									}
 									Interface.AddMessage(MessageType.Error, false,
-									                     "Plugin " + Program.CurrentHost.Plugins[i].Title + " returned unsuccessfully at QueryTextureDimensions for file " + path);
-								} catch (Exception ex) {
+														 "Plugin " + Program.CurrentHost.Plugins[i].Title + " returned unsuccessfully at QueryTextureDimensions for file " + path);
+								}
+								catch (Exception ex)
+								{
 									Interface.AddMessage(MessageType.Error, false,
-									                     "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at QueryTextureDimensions:" + ex.Message
-									                    );
+														 "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at QueryTextureDimensions:" + ex.Message
+														);
 								}
 							}
-						} catch (Exception ex) {
+						}
+						catch (Exception ex)
+						{
 							Interface.AddMessage(MessageType.Error, false,
-							                     "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at CanLoadTexture:" + ex.Message
-							                    );
+												 "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at CanLoadTexture:" + ex.Message
+												);
 						}
 					}
 				}
@@ -116,7 +131,9 @@ namespace OpenBve {
 				{
 					Interface.AddMessage(MessageType.Error, false, "No plugin found that is capable of loading texture " + path);
 				}
-			} else {
+			}
+			else
+			{
 				ReportProblem(ProblemType.PathNotFound, path);
 			}
 			width = 0;
@@ -155,7 +172,7 @@ namespace OpenBve {
 												oldTransparencyMode = false;
 											}
 										}
-										
+
 										texture.CompatibleTransparencyMode = oldTransparencyMode;
 										texture = texture.ApplyParameters(parameters);
 										return true;
@@ -210,7 +227,7 @@ namespace OpenBve {
 		{
 			return Program.Renderer.TextureManager.LoadTexture(ref Texture, wrapMode, CPreciseTimer.GetClockTicks(), Interface.CurrentOptions.Interpolation, Interface.CurrentOptions.AnisotropicFilteringLevel);
 		}
-		
+
 		/// <summary>Registers a texture and returns a handle to the texture.</summary>
 		/// <param name="path">The path to the file or folder that contains the texture.</param>
 		/// <param name="parameters">The parameters that specify how to process the texture.</param>
@@ -218,9 +235,12 @@ namespace OpenBve {
 		/// <param name="loadTexture">Whether the texture is to be pre-loaded</param>
 		/// <param name="timeout">The timeout for loading the texture</param>
 		/// <returns>Whether loading the texture was successful.</returns>
-		public override bool RegisterTexture(string path, TextureParameters parameters, out Texture handle, bool loadTexture = false, int timeout = 1000) {
-			if (File.Exists(path) || Directory.Exists(path)) {
-				if (Program.Renderer.TextureManager.RegisterTexture(path, parameters, out var data)) {
+		public override bool RegisterTexture(string path, TextureParameters parameters, out Texture handle, bool loadTexture = false, int timeout = 1000)
+		{
+			if (File.Exists(path) || Directory.Exists(path))
+			{
+				if (Program.Renderer.TextureManager.RegisterTexture(path, parameters, out var data))
+				{
 					handle = data;
 					if (loadTexture)
 					{
@@ -232,65 +252,82 @@ namespace OpenBve {
 					}
 					return true;
 				}
-			} else {
+			}
+			else
+			{
 				ReportProblem(ProblemType.PathNotFound, path);
 			}
 			handle = null;
 			return false;
 		}
-		
+
 		/// <summary>Registers a texture and returns a handle to the texture.</summary>
 		/// <param name="texture">The texture data.</param>
 		/// <param name="parameters">The parameters that specify how to process the texture.</param>
 		/// <param name="handle">Receives the handle to the texture.</param>
 		/// <returns>Whether loading the texture was successful.</returns>
-		public override bool RegisterTexture(Texture texture, TextureParameters parameters, out Texture handle) {
+		public override bool RegisterTexture(Texture texture, TextureParameters parameters, out Texture handle)
+		{
 			texture = texture.ApplyParameters(parameters);
 			handle = Program.Renderer.TextureManager.RegisterTexture(texture);
 			return true;
 		}
-		
+
 		public override bool RegisterTexture(Bitmap texture, TextureParameters parameters, out Texture handle)
 		{
 			handle = new Texture(texture, parameters);
 			return true;
 		}
-		
+
 		// --- sound ---
-		
+
 		/// <summary>Loads a sound and returns the sound data.</summary>
 		/// <param name="path">The path to the file or folder that contains the sound.</param>
 		/// <param name="sound">Receives the sound.</param>
 		/// <returns>Whether loading the sound was successful.</returns>
-		public override bool LoadSound(string path, out Sound sound) {
-			if (File.Exists(path) || Directory.Exists(path)) {
-				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++) {
-					if (Program.CurrentHost.Plugins[i].Sound != null) {
-						try {
-							if (Program.CurrentHost.Plugins[i].Sound.CanLoadSound(path)) {
-								try {
-									if (Program.CurrentHost.Plugins[i].Sound.LoadSound(path, out sound)) {
+		public override bool LoadSound(string path, out Sound sound)
+		{
+			if (File.Exists(path) || Directory.Exists(path))
+			{
+				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
+				{
+					if (Program.CurrentHost.Plugins[i].Sound != null)
+					{
+						try
+						{
+							if (Program.CurrentHost.Plugins[i].Sound.CanLoadSound(path))
+							{
+								try
+								{
+									if (Program.CurrentHost.Plugins[i].Sound.LoadSound(path, out sound))
+									{
 										return true;
 									}
 									Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " returned unsuccessfully at LoadSound for file " + path);
-								} catch (Exception ex) {
+								}
+								catch (Exception ex)
+								{
 									Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at LoadSound:" + ex.Message);
 								}
 							}
-						} catch (Exception ex) {
+						}
+						catch (Exception ex)
+						{
 							Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at CanLoadSound:" + ex.Message);
 						}
 					}
 				}
 				Interface.AddMessage(MessageType.Error, false, "No plugin found that is capable of loading sound " + path);
-			} else {
+			}
+			else
+			{
 				ReportProblem(ProblemType.PathNotFound, path);
 			}
 			sound = null;
 			return false;
 		}
-		
-		
+
+
 		/// <summary>Registers a sound and returns a handle to the sound.</summary>
 		/// <param name="path">The path to the file or folder that contains the sound.</param>
 		/// <param name="handle">Receives a handle to the sound.</param>
@@ -341,20 +378,27 @@ namespace OpenBve {
 				return true;
 			}
 
-			if (File.Exists(path) || Directory.Exists(path)) {
+			if (File.Exists(path) || Directory.Exists(path))
+			{
 				Encoding = TextEncoding.GetSystemEncodingFromFile(path, Encoding);
 
-				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++) {
-					if (Program.CurrentHost.Plugins[i].Object != null) {
-						try {
-							if (Program.CurrentHost.Plugins[i].Object.CanLoadObject(path)) {
-								try {
-									if (Program.CurrentHost.Plugins[i].Object.LoadObject(path, Encoding, out var unifiedObject)) {
+				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
+				{
+					if (Program.CurrentHost.Plugins[i].Object != null)
+					{
+						try
+						{
+							if (Program.CurrentHost.Plugins[i].Object.CanLoadObject(path))
+							{
+								try
+								{
+									if (Program.CurrentHost.Plugins[i].Object.LoadObject(path, Encoding, out var unifiedObject))
+									{
 										if (unifiedObject is StaticObject staticObject)
 										{
 											staticObject.OptimizeObject(PreserveVertices, Interface.CurrentOptions.ObjectOptimizationBasicThreshold, Interface.CurrentOptions.ObjectOptimizationVertexCulling);
 											Object = staticObject;
-											StaticObjectCache.Add(ValueTuple.Create(path, PreserveVertices, File.GetLastWriteTime(path)), Object);
+											StaticObjectCache.Add(new StaticObjectCacheKey(path, PreserveVertices, File.GetLastWriteTime(path)), Object);
 											return true;
 										}
 
@@ -362,17 +406,21 @@ namespace OpenBve {
 										// may be trying to load in different places, so leave
 										Interface.AddMessage(MessageType.Error, false, "Attempted to load " + path + " which is an animated object where only static objects are allowed.");
 									}
-									if(!FailedObjects.Contains(path))
+									if (!FailedObjects.Contains(path))
 									{
 										FailedObjects.Add(path);
 										Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " returned unsuccessfully at LoadObject for file " + path);
 									}
-									
-								} catch (Exception ex) {
+
+								}
+								catch (Exception ex)
+								{
 									Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at LoadObject:" + ex.Message);
 								}
 							}
-						} catch (Exception ex) {
+						}
+						catch (Exception ex)
+						{
 							Interface.AddMessage(MessageType.Error, false, "Plugin " + Program.CurrentHost.Plugins[i].Title + " raised the following exception at CanLoadObject:" + ex.Message);
 						}
 					}
@@ -382,8 +430,10 @@ namespace OpenBve {
 					FailedObjects.Add(path);
 					Interface.AddMessage(MessageType.Error, false, "No plugin found that is capable of loading object " + path);
 				}
-				
-			} else {
+
+			}
+			else
+			{
 				ReportProblem(ProblemType.PathNotFound, path);
 			}
 			Object = null;
@@ -422,7 +472,7 @@ namespace OpenBve {
 
 										if (Object is StaticObject staticObject)
 										{
-											StaticObjectCache.Add(ValueTuple.Create(path, false, File.GetLastWriteTime(path)), staticObject);
+											StaticObjectCache.Add(new StaticObjectCacheKey(path, false, File.GetLastWriteTime(path)), staticObject);
 											return true;
 										}
 
@@ -562,7 +612,7 @@ namespace OpenBve {
 			set
 			{
 				int a = ObjectManager.AnimatedWorldObjectsUsed;
-				if (ObjectManager.AnimatedWorldObjects.Length -1 == a)
+				if (ObjectManager.AnimatedWorldObjects.Length - 1 == a)
 				{
 					/*
 					 * HACK: We cannot resize an array via an accessor property
@@ -652,12 +702,12 @@ namespace OpenBve {
 
 		// ReSharper disable once CoVariantArrayConversion
 		public override IEnumerable<AbstractTrain> Trains => Program.TrainManager.Trains;
-			
-			
+
+
 
 		public override void AddTrain(AbstractTrain referenceTrain, AbstractTrain newTrain, bool Preccedes)
 		{
-			
+
 			int trainIndex = -1;
 			// find index of train within trainmanager array
 			for (int i = 0; i < Program.TrainManager.Trains.Count; i++)
@@ -700,7 +750,7 @@ namespace OpenBve {
 			 * Sort of thing that will probably want a spinning thread to deal with it possibly
 			 */
 
-			if(referenceTrain is TrainBase baseTrain)
+			if (referenceTrain is TrainBase baseTrain)
 			{
 				for (int i = 0; i < Program.TrainManager.Trains.Count; i++)
 				{
@@ -735,7 +785,7 @@ namespace OpenBve {
 					double frontAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - frontAxlePosition.X) * (worldPosition.X - frontAxlePosition.X)) + ((worldPosition.Y - frontAxlePosition.Y) * (worldPosition.Y - frontAxlePosition.Y))));
 					double rearAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - rearAxlePosition.X) * (worldPosition.X - rearAxlePosition.X)) + ((worldPosition.Y - rearAxlePosition.Y) * (worldPosition.Y - rearAxlePosition.Y))));
 					double distance = Math.Min(frontAxleDistance, rearAxleDistance);
-					
+
 					if (distance < trainDistance)
 					{
 						closestTrain = Program.TrainManager.Trains[j];
@@ -753,7 +803,7 @@ namespace OpenBve {
 					double frontAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - frontAxlePosition.X) * (worldPosition.X - frontAxlePosition.X)) + ((worldPosition.Y - frontAxlePosition.Y) * (worldPosition.Y - frontAxlePosition.Y))));
 					double rearAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - rearAxlePosition.X) * (worldPosition.X - rearAxlePosition.X)) + ((worldPosition.Y - rearAxlePosition.Y) * (worldPosition.Y - rearAxlePosition.Y))));
 					double distance = Math.Min(frontAxleDistance, rearAxleDistance);
-					
+
 					if (distance < trainDistance)
 					{
 						closestTrain = scriptedTrain;

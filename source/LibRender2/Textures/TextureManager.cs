@@ -6,6 +6,7 @@ using System.Linq;
 using OpenBveApi;
 using OpenBveApi.Hosts;
 using OpenBveApi.Textures;
+using OpenBveApi.Interface;
 using OpenTK.Graphics.OpenGL;
 using InterpolationMode = OpenBveApi.Graphics.InterpolationMode;
 using PixelFormat = OpenBveApi.Textures.PixelFormat;
@@ -28,6 +29,12 @@ namespace LibRender2.Textures
 
 		/// <summary>The number of currently registered textures.</summary>
 		public int RegisteredTexturesCount;
+
+		/// <summary>Last tick at which the memory-pressure cleanup ran. Prevents the cleanup
+		/// from firing on every LoadTexture call (hundreds of times per frame).</summary>
+		private long _lastMemoryCleanupTick = long.MinValue;
+		/// <summary>Minimum interval between memory-pressure cleanups in milliseconds.</summary>
+		private const long MemoryCleanupCooldownMs = 5000;
 
 		internal TextureManager(HostInterface CurrentHost, BaseRenderer Renderer)
 		{
@@ -195,6 +202,33 @@ namespace LibRender2.Textures
 		/// <returns>Whether loading the texture was successful.</returns>
 		public bool LoadTexture(ref Texture handle, OpenGlTextureWrapMode wrap, int currentTicks, InterpolationMode Interpolation, int AnisotropicFilteringLevel)
 		{
+			// Validate wrap mode is in valid range [0, 3]
+			int wrapValue = (int)wrap;
+			if (wrapValue < 0 || wrapValue > 3)
+			{
+				wrap = OpenGlTextureWrapMode.ClampClamp;
+			}
+
+			// Memory pressure check for 32-bit builds - prevent OOM by cleaning up if memory is high.
+			// Rate-limited: LoadTexture is called every frame for every visible texture (hundreds of
+			// times per frame). Without a cooldown the GC.Collect + eviction cascade runs continuously,
+			// causing FPS collapse, blank textures, and white text.
+			if (IntPtr.Size == 4)
+			{
+				long totalMemory = GC.GetTotalMemory(false);
+				// If we're using more than 1.6GB on 32-bit, unload some textures — at most once
+				// every MemoryCleanupCooldownMs milliseconds.
+				if (totalMemory > 1717986918 && // 1.6 GB
+					(long)currentTicks - _lastMemoryCleanupTick > MemoryCleanupCooldownMs)
+				{
+					_lastMemoryCleanupTick = (long)currentTicks;
+					currentHost.AddMessage(MessageType.Warning, false, "High memory usage detected (" + (totalMemory / 1048576) + " MB). Performing aggressive texture cleanup...");
+					UnloadLeastRecentlyUsedTextures(currentTicks, 0.3); // Unload 30% of textures
+					GC.Collect(2, GCCollectionMode.Forced, true, true);
+					GC.WaitForPendingFinalizers();
+					GC.Collect(2, GCCollectionMode.Forced, true, true);
+				}
+			}
 
 			Texture texture = null;
 			//Don't try to load a texture to a null handle, this is a seriously bad idea....
@@ -202,7 +236,7 @@ namespace LibRender2.Textures
 			{
 				return false;
 			}
-			
+
 			if (handle.MultipleFrames)
 			{
 				if (!animatedTextures.ContainsKey(handle.Origin))
@@ -243,8 +277,8 @@ namespace LibRender2.Textures
 				return true;
 			}
 
-			
-			
+
+
 			if (handle.Ignore)
 			{
 				return false;
@@ -316,19 +350,7 @@ namespace LibRender2.Textures
 						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.ClampToEdge);
 					}
 
-					if (renderer.ForceLegacyOpenGL)
-					{
-						if (Interpolation == InterpolationMode.NearestNeighbor || Interpolation == InterpolationMode.Bilinear)
-						{
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.GenerateMipmap, 0);
-						}
-						else
-						{
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.GenerateMipmap, 1);
-						}
-					}
-
-					if (Interpolation == InterpolationMode.AnisotropicFiltering && AnisotropicFilteringLevel > 0)
+					if (Interpolation == InterpolationMode.AnisotropicFiltering && AnisotropicFilteringLevel > 0 && renderer.currentOptions != null && renderer.currentOptions.AnisotropicFilteringMaximum > 0)
 					{
 						GL.TexParameter(TextureTarget.Texture2D, (TextureParameterName)ExtTextureFilterAnisotropic.TextureMaxAnisotropyExt, AnisotropicFilteringLevel);
 					}
@@ -395,7 +417,7 @@ namespace LibRender2.Textures
 									PixelType.UnsignedByte, newBytes);
 								break;
 						}
-						
+
 					}
 					else
 					{
@@ -424,7 +446,7 @@ namespace LibRender2.Textures
 									PixelType.UnsignedByte, texture.Bytes);
 								break;
 						}
-						
+
 					}
 					if (renderer.ForceLegacyOpenGL == false)
 					{
@@ -502,7 +524,7 @@ namespace LibRender2.Textures
 			}
 			if (currentlyReloading)
 			{
-				foreach(TextureOrigin origin in textureCache.Keys.ToList())
+				foreach (TextureOrigin origin in textureCache.Keys.ToList())
 				{
 					if (origin is PathOrigin pathOrigin)
 					{
@@ -517,9 +539,36 @@ namespace LibRender2.Textures
 			{
 				textureCache.Clear();
 			}
-			
+
 			GC.Collect(); //Speculative- https://bveworldwide.forumotion.com/t1873-object-routeviewer-out-of-memory#19423
-			
+
+		}
+
+		/// <summary>Unloads least recently used textures to free memory.</summary>
+		/// <param name="currentTicks">The current system clock-ticks</param>
+		/// <param name="percentageToUnload">Percentage of loaded textures to unload (0.0 to 1.0)</param>
+		private void UnloadLeastRecentlyUsedTextures(int currentTicks, double percentageToUnload)
+		{
+			// Create a list of loaded textures with their last access time
+			var loadedTextures = new List<KeyValuePair<int, int>>();
+
+			for (int i = 0; i < RegisteredTexturesCount; i++)
+			{
+				if (RegisteredTextures[i] != null && RegisteredTextures[i].OpenGlTextures.Any(t => t.Valid))
+				{
+					loadedTextures.Add(new KeyValuePair<int, int>(i, RegisteredTextures[i].LastAccess));
+				}
+			}
+
+			// Sort by last access time (oldest first)
+			loadedTextures.Sort((a, b) => a.Value.CompareTo(b.Value));
+
+			// Unload the specified percentage of oldest textures
+			int texturesToUnload = (int)(loadedTextures.Count * percentageToUnload);
+			for (int i = 0; i < texturesToUnload && i < loadedTextures.Count; i++)
+			{
+				UnloadTexture(ref RegisteredTextures[loadedTextures[i].Key]);
+			}
 		}
 
 
