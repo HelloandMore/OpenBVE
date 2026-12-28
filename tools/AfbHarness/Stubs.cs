@@ -26,7 +26,7 @@ namespace RouteManager2.Events
 {
 	public abstract class GeneralEvent { public double TrackPositionDelta; }
 	public class LimitChangeEvent : GeneralEvent { public double NextSpeedLimit; public double PreviousSpeedLimit; }
-	public class SectionChangeEvent : GeneralEvent { public int SectionIndex; public int NextSectionIndex; }
+	public class SectionChangeEvent : GeneralEvent { public int PreviousSectionIndex; public int NextSectionIndex; }
 	public class StationStartEvent : GeneralEvent { public int StationIndex; }
 	public class StationEndEvent : GeneralEvent { public int StationIndex; }
 	public class TrackEndEvent : GeneralEvent { }
@@ -71,7 +71,7 @@ namespace TrainManager.Handles
 		public AirBrakeHandle() { MaximumNotch = 2; MaximumDriverNotch = 3; }
 		public override void ApplyState(AirBrakeHandleState newState) { Driver = (int)newState; }
 	}
-	public class EmergencyHandle { public bool Driver; public void Apply() { Driver = true; } public void Release() { Driver = false; } }
+	public class EmergencyHandle { public bool Driver, Safety, Actual; public void Apply() { Driver = true; } public void Release() { Driver = false; } }
 	public class HoldBrakeHandle { public bool Driver; public void ApplyState(bool s) { Driver = s; } }
 	public class ReverserHandle { public ReverserPosition Driver; public void ApplyState(ReverserPosition p) { Driver = p; } }
 	public class CabHandles
@@ -91,7 +91,7 @@ namespace TrainManager.Car
 		public Func<int, double, double> Decel = (n, v) => 1.0;
 		public double DecelerationAtServiceMaximumPressure(int notch, double speed) { return Decel(notch, speed); }
 	}
-	public class TractionModel { public bool ProvidesPower = true; }
+	public class TractionModel { public bool ProvidesPower = true; public double MaximumPossibleAcceleration, CurrentAcceleration; }
 	public class TrackFollowerStub { public int LastTrackElement, TrackIndex; public double TrackPosition; }
 	public class Axle { public bool CurrentWheelSlip; public TrackFollowerStub Follower = new TrackFollowerStub(); public double Position; }
 	public class Door { public double State; }

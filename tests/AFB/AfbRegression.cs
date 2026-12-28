@@ -32,7 +32,7 @@ internal static class AfbRegression
             foreach (string line in File.ReadLines(path))
             {
                 string[] c = line.Split(',');
-                if (c[0] == "RESET") { scenario = c[1]; afb.Clear(); continue; }
+                if (c[0] == "RESET") { scenario = c[1]; afb = new AfbPowerManager(); continue; }
                 double now = Number(c[1]);
                 if (c[2].Length > 0) afb.AddSample(Number(c[2]), now);
                 double cap = Number(c[4]), brakeCap = Number(c[5]);
@@ -41,34 +41,48 @@ internal static class AfbRegression
                 Close(afb.Acceleration, Number(c[6]), at + " acceleration");
                 Close(afb.Throttle, Number(c[7]), at + " throttle");
                 Close(afb.Brake, Number(c[8]), at + " brake");
-                Close(afb.HoldPower, Number(c[9]), at + " hold power");
-                Close(afb.HoldBrake, Number(c[10]), at + " hold brake");
-                Check(afb.Throttle >= 0 && afb.Throttle <= cap && afb.Brake >= 0 && afb.Brake <= brakeCap, at + " cap");
+                Close(afb.Road, Number(c[9]), at + " road");
+                Check(afb.Throttle >= 0 && afb.Throttle <= cap + 1e-10 && afb.Brake >= 0 && afb.Brake <= brakeCap + 1e-10, at + " cap");
                 Check(afb.Throttle == 0 || afb.Brake == 0, at + " simultaneous demand");
                 steps++;
             }
-            // Hysteresis, driver cap and wheelslip cap: all zero/low notch cases are covered.
+
+            // handle adapters
             Check(AfbPowerManager.ToNotch(0.0, 4, 8, 8) == 0, "zero demand release");
             Check(AfbPowerManager.ToNotch(1.0, 0, 8, 3) == 3, "notch ceiling");
-            Check(AfbPowerManager.ToNotch(0.067, 0, 8, 8) == 0, "avoid chatter at lower boundary");
-            Check(AfbPowerManager.ToNotch(0.08, 0, 8, 8) == 1, "enter notch");
-            Check(AfbPowerManager.ToNotch(0.06, 1, 8, 8) == 1, "retain notch within hysteresis");
-            Check(AfbPowerManager.ToNotch(0.04, 1, 8, 8) == 0, "release below hysteresis");
+            Check(AfbPowerManager.ToNotch(0.08, 0, 8, 8) == 0, "avoid chatter at lower boundary");
+            Check(AfbPowerManager.ToNotch(0.09, 0, 8, 8) == 1, "enter notch");
+            Check(AfbPowerManager.ToNotch(0.05, 1, 8, 8) == 1, "retain notch within hysteresis");
+            Check(AfbPowerManager.ToNotch(0.03, 1, 8, 8) == 0, "release below hysteresis");
             Check(AfbPowerManager.ToNotch(0.5, 0, 0, 0) == 0, "no available notch");
             Check(AfbPowerManager.AirBrakePosition(0.0, 0.5) == 0, "air release");
             Check(AfbPowerManager.AirBrakePosition(0.5, 0.2) == 2, "air service");
             Check(AfbPowerManager.AirBrakePosition(0.5, 0.49) == 1, "air lap");
             Check(AfbPowerManager.AirBrakePosition(0.5, 0.8) == 0, "air reduce pressure");
-            Close(AfbPowerManager.ApproachSpeed(10, 0, 20, 0.4), 10, "approach endpoint");
-            Check(AfbPowerManager.ApproachSpeed(10, 500, 20, 0.4) > AfbPowerManager.ApproachSpeed(10, 100, 20, 0.4), "approach decreases with distance");
-            afb.Clear();
-            afb.AddSample(40, 50); afb.Step(40, 1, 1, 50);
+
+            // braking curve (m, m/s, m/s2)
+            bool braking;
+            double far = AfbPowerManager.RouteAcceleration(20, 0, 2000, 0.5, 1.0, 0.5, out braking);
+            Check(!braking && far > 1.0, "no braking far from a stop");
+            double on = AfbPowerManager.RouteAcceleration(20, 0, 420, 0.5, 1.0, 0.5, out braking);
+            Check(braking && Math.Abs(on + 0.5) < 0.01, "planned deceleration on the curve");
+            double late = AfbPowerManager.RouteAcceleration(20, 0, 220, 0.5, 1.0, 0.5, out braking);
+            Check(braking && Math.Abs(late + 1.0) < 0.01, "harder when late");
+            double above = AfbPowerManager.RouteAcceleration(25, 10, 100, 0.5, 1.0, 0.5, out braking);
+            Check(braking && above < -0.5, "speed limit ahead");
+            double there = AfbPowerManager.RouteAcceleration(0.1, 0, 0.5, 0.5, 1.0, 0.5, out braking);
+            Check(braking && double.IsNegativeInfinity(there), "hold at the stop point");
+
+            // taking over from braking must not be read as a slope, and a time rewind drops old readings
+            afb = new AfbPowerManager();
+            afb.Takeover(-3.0);
+            afb.AddSample(40, 50); afb.Step(40, 1, 1, 50, double.PositiveInfinity, -3.0);
             afb.AddSample(41, 50.1); afb.Step(40, 1, 1, 50.1);
-            afb.AddSample(10, 1); // route time jumps backwards; old samples/learned demand must go
+            afb.AddSample(10, 1);
             Close(afb.Acceleration, 0, "rewind acceleration");
-            Close(afb.HoldPower, 0, "rewind hold power");
+            Close(afb.Road, 0, "rewind road");
             Close(afb.Brake, 0, "rewind brake");
-            Console.WriteLine("PASS: " + steps + " Python-reference steps plus adapter and time-reset checks.");
+            Console.WriteLine("PASS: " + steps + " Python-reference steps plus adapter, braking curve and time-reset checks.");
             return 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Test harness for the AFB style AI driver. Needs the .NET 8 SDK; not part of the game build.
-       Compiles the REAL AI.SimpleHuman.cs (plus AI.AfbController.cs) against stand-ins for the game API. -->
+  <!-- Test harness for the AFB AI driver. Needs the .NET 8 SDK; not part of the game build.
+       Compiles the REAL AI.SimpleHuman.cs and AI.AfbPowerManager.cs against stand-ins for the game API.
+       -p:AiDir=<folder> builds another copy of those two files, to compare. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
@@ -9,12 +10,11 @@
     <UseAppHost>false</UseAppHost>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <NoWarn>CS0414;CS0169;CS0649;CS0219;CS0168;CS1591</NoWarn>
-    <AiFile Condition="'$(AiFile)'==''">../../source/OpenBVE/Game/AI/AI.SimpleHuman.cs</AiFile>
-    <WithAfb Condition="'$(WithAfb)'==''">true</WithAfb>
+    <AiDir Condition="'$(AiDir)'==''">../../source/OpenBVE/Game/AI</AiDir>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(AiFile)" />
-    <Compile Include="../../source/OpenBVE/Game/AI/AI.AfbController.cs" Condition="'$(WithAfb)'=='true'" />
+    <Compile Include="$(AiDir)/AI.SimpleHuman.cs" />
+    <Compile Include="$(AiDir)/AI.AfbPowerManager.cs" />
     <Compile Include="Stubs.cs" />
     <Compile Include="Harness.cs" />
   </ItemGroup>

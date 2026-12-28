@@ -19,19 +19,10 @@ namespace OpenBve
 			private double TimeLastProcessed;
 			/// <summary>The processing interval in seconds</summary>
 			private double CurrentInterval;
-			/// <summary>Whether the train is currently braking to a stop</summary>
-			private bool BrakeMode;
-			/// <summary>The current percentage of the limit the driver is aiming for</summary>
-			private double CurrentSpeedFactor;
-			/// <summary>A random base speed factor for the driver personality</summary>
-			/// <remarks>Controls the percentage of the speed limit the driver aims for</remarks>
-			private readonly double PersonalitySpeedFactor;
 			/// <summary>The last notch at which wheelslip was observed</summary>
 			private int PowerNotchAtWhichWheelSlipIsObserved;
 			/// <summary>The time when wheelslip was last detected, used for automatic retry</summary>
 			private double TimeLastWheelSlipDetected = -1.0;
-			/// <summary>The index of the last station the train called at</summary>
-			private int LastStation;
 			/// <summary>The AI speed limit (if set by routefile)</summary>
 			private readonly double SpeedLimit;
 			/// <summary>Holds a reference to the train the AI is driving</summary>
@@ -44,18 +35,7 @@ namespace OpenBve
 				this.Train = train;
 				this.TimeLastProcessed = 0.0;
 				this.CurrentInterval = 0.0;
-				this.BrakeMode = false;
-				this.PersonalitySpeedFactor = 0.98 + 0.02 * Program.RandomNumberGenerator.NextDouble();
-				this.CurrentSpeedFactor = this.PersonalitySpeedFactor;
 				this.PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.MaximumNotch + 1;
-				if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
-				{
-					this.LastStation = Train.Station;
-				}
-				else
-				{
-					this.LastStation = -1;
-				}
 				this.SpeedLimit = Limit;
 				MotorCar = train.DriverCar;
 				if (!train.Cars[train.DriverCar].TractionModel.ProvidesPower)
@@ -93,84 +73,38 @@ namespace OpenBve
 			}
 
 			// Temp variables
-			private double dec;
-			private double decelerationCruise;   /* reference deceleration for lookahead and brake release */
-			private double decelerationStart;    /* start route braking above this deceleration */
-			private double decelerationStep;     /* the deceleration step per brake notch */
-			private double brakeDeceleration;
+			// ---- braking for the route -------------------------------------------------
+			/// <summary>The share of the full service braking that stops, signals and limits are planned with</summary>
+			private const double PlanFraction = 0.75;
+			/// <summary>The time the brakes are allowed to take to act (s)</summary>
+			private const double BrakeReactionTime = 1.0;
+			/// <summary>How firmly the braking curve is followed (1/s)</summary>
+			private const double CurveGain = 0.5;
+			/// <summary>Full service braking of this train at the present speed (m/s²)</summary>
+			private double serviceDecel;
+			/// <summary>The deceleration that braking curves are planned with (m/s²)</summary>
+			private double planDeceleration;
+			/// <summary>The highest acceleration the route allows at the moment (m/s²)</summary>
+			private double routeAcceleration;
+			/// <summary>Whether the train is on or above a braking curve</summary>
+			private bool routeBraking;
 			// Nearest mandatory stop in the direction of travel (metres); reset on every scan.
 			private double emergencyStopDistance;
-			private bool reduceDecelerationCruiseAndStart;
-			/// <summary>Target brake notch applied at the start of the current braking session; 0 when not active</summary>
-			private int brakingSessionFloorNotch;
 			private readonly AfbPowerManager afb = new AfbPowerManager();
 			private bool afbOwnsHandles;
 			private bool lookAheadOverride;
-			private double previewSpeedLimit; // m/s; temporary target for an upcoming nonzero speed restriction
-			private double previewDeceleration; // m/s²; independent of the currently selected brake notch
 
 			/// <summary>Performs all default actions</summary>
 			private void PerformDefault()
 			{
 				if (Train.Derailed)
 				{
-					SuspendAfb(true);
+					SuspendAfb();
 					if (Train.Handles.EmergencyBrake.Driver != true)
 					{
 						Train.Handles.EmergencyBrake.Apply();
 					}
 					return;
-				}
-				// personality
-				if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
-				{
-					if (Train.Station != this.LastStation)
-					{
-						this.LastStation = Train.Station;
-						double time;
-						if (Program.CurrentRoute.Stations[Train.Station].ArrivalTime >= 0.0)
-						{
-							time = Program.CurrentRoute.Stations[Train.Station].ArrivalTime - Train.TimetableDelta;
-						}
-						else if (Program.CurrentRoute.Stations[Train.Station].DepartureTime >= 0.0)
-						{
-							time = Program.CurrentRoute.Stations[Train.Station].DepartureTime - Train.TimetableDelta;
-							if (time > Program.CurrentRoute.SecondsSinceMidnight)
-							{
-								time -= Program.CurrentRoute.Stations[Train.Station].StopTime;
-								if (time > Program.CurrentRoute.SecondsSinceMidnight)
-								{
-									time = double.MinValue;
-								}
-							}
-						}
-						else
-						{
-							time = double.MinValue;
-						}
-						if (time != double.MinValue)
-						{
-							const double largeThreshold = 30.0;
-							const double smallThreshold = 15.0;
-							double diff = Program.CurrentRoute.SecondsSinceMidnight - time;
-
-							if (diff > largeThreshold)
-							{
-								/* Lateness never authorizes exceeding the line or signal limit. */
-								this.CurrentSpeedFactor = 1.0;
-							}
-							else if (Math.Abs(diff) < smallThreshold)
-							{
-								/* The AI is on time. Maintain standard speed limit. */
-								this.CurrentSpeedFactor = 1.0;
-							}
-						}
-						else
-						{
-							/* No timetable data available. Maintain standard speed limit. */
-							this.CurrentSpeedFactor = 1.0;
-						}
-					}
 				}
 				// door states
 				bool doorsopen = false;
@@ -193,7 +127,7 @@ namespace OpenBve
 				if (Train.CurrentSectionLimit == 0.0)
 				{
 					// passing red signal
-					SuspendAfb(true);
+					SuspendAfb();
 					Train.Handles.EmergencyBrake.Apply();
 					Train.Handles.Brake.ApplyState(1, true);
 					Train.Handles.Power.ApplyState(0, false);
@@ -202,7 +136,7 @@ namespace OpenBve
 				else if (doorsopen | Train.StationState == TrainStopState.Boarding)
 				{
 					// door opened or boarding at station
-					SuspendAfb(true);
+					SuspendAfb();
 					this.PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.MaximumNotch + 1;
 					if (Train.Station >= 0 && Program.CurrentRoute.Stations[Train.Station].Type != StationType.Normal && Program.CurrentRoute.Stations[Train.Station].Type != StationType.RequestStop && Train.IsPlayerTrain)
 					{
@@ -294,7 +228,7 @@ namespace OpenBve
 				else if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) & (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) & Math.Abs(Train.CurrentSpeed) == 0 & Train.StationState == TrainStopState.Pending))
 				{
 					// arrived at station - open doors
-					SuspendAfb(true);
+					SuspendAfb();
 					if (Train.Specs.DoorOpenMode != DoorMode.Automatic)
 					{
 						AttemptToOpenDoors();
@@ -304,7 +238,7 @@ namespace OpenBve
 				else if (Train.Station >= 0 && stopIndex >= 0 && Program.CurrentRoute.Stations[Train.Station].Type != StationType.Normal && Program.CurrentRoute.Stations[Train.Station].Type != StationType.RequestStop && Train.IsPlayerTrain && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && -Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].ForwardTolerance && Math.Abs(Train.CurrentSpeed) == 0.0)
 				{
 					// player's terminal station (not boarding any longer)
-					SuspendAfb(true);
+					SuspendAfb();
 					if (Train.Plugin != null && Train.Plugin.LastReverser == -2)
 					{
 						Train.Handles.Reverser.ApplyState(ReverserPosition.Neutral);
@@ -329,7 +263,7 @@ namespace OpenBve
 						// react to wheel slip
 						if (Train.Handles.Power.Driver > 1)
 						{
-							SuspendAfb(true);
+							SuspendAfb();
 							this.PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.Driver;
 							this.TimeLastWheelSlipDetected = Program.CurrentRoute.SecondsSinceMidnight;
 							Train.Handles.Brake.ApplyState(-1, true);
@@ -353,7 +287,7 @@ namespace OpenBve
 					if (Interface.CurrentOptions.Toppling && Math.Abs(Train.Cars[Train.DriverCar].Specs.RollDueToTopplingAngle) > Train.Cars[Train.DriverCar].Specs.CriticalTopplingAngle * 0.3)
 					{
 						// react to train toppling angle on a curve
-						SuspendAfb(true);
+						SuspendAfb();
 						if (Train.Handles.Power.Driver > 0)
 						{
 							//Dump the power
@@ -379,51 +313,12 @@ namespace OpenBve
 						lim = Train.CurrentSectionLimit;
 					}
 					// AFB regulates to the exact active speed limit (m/s here, km/h in the core).
-					dec = 0.0;
-					previewSpeedLimit = double.PositiveInfinity;
-					brakeDeceleration = Train.Cars[Train.DriverCar].CarBrake.DecelerationAtServiceMaximumPressure(Train.Handles.Brake.Actual, Train.Cars[Train.DriverCar].CurrentSpeed);
-					for (int i = 0; i < Train.Cars.Length; i++)
-					{
-						if (Train.Cars[i].TractionModel.ProvidesPower)
-						{
-							if (Train.Cars[Train.DriverCar].CarBrake.motorDeceleration != 0 && Train.Cars[Train.DriverCar].CarBrake.motorDeceleration < brakeDeceleration)
-							{
-								brakeDeceleration = Train.Cars[Train.DriverCar].CarBrake.motorDeceleration;
-							}
-							break;
-						}
-					}
-					// Estimate the approach curve from full service capability, not the current brake notch.
+					// Everything the route asks for on top of that is collected by Constrain().
 					int serviceNotch = Train.Handles.Brake is AirBrakeHandle ? (int)AirBrakeHandleState.Service : Math.Min(Train.Handles.Brake.MaximumDriverNotch, Train.Handles.Brake.MaximumNotch);
-					double serviceDecel = Train.Cars[Train.DriverCar].CarBrake.DecelerationAtServiceMaximumPressure(serviceNotch, Math.Abs(Train.CurrentSpeed));
-					previewDeceleration = Math.Min(0.5, 0.3 * serviceDecel);
-					if (Train.Handles.Brake is AirBrakeHandle | Train.Handles.Brake.MaximumNotch <= 0)
-					{
-						decelerationCruise = 0.3 * brakeDeceleration;
-						decelerationStart = 0.5 * brakeDeceleration;
-						decelerationStep = 0.1 * brakeDeceleration;
-					}
-					else if (Train.Handles.Brake.MaximumNotch <= 2)
-					{
-						decelerationCruise = 0.2 * brakeDeceleration;
-						decelerationStart = 0.4 * brakeDeceleration;
-						decelerationStep = 0.5 * brakeDeceleration;
-					}
-					else
-					{
-						decelerationCruise = 0.2 * brakeDeceleration;
-						decelerationStart = 0.5 * brakeDeceleration;
-						decelerationStep = brakeDeceleration / Train.Handles.Brake.MaximumNotch;
-					}
-					if (this.CurrentSpeedFactor >= 1.0)
-					{
-						decelerationCruise *= 1.25;
-						decelerationStart *= 1.25;
-						decelerationStep *= 1.25;
-					}
-
-					reduceDecelerationCruiseAndStart = false;
-					// look ahead: dec is exclusively a spatial braking requirement, not speed error.
+					serviceDecel = Train.Cars[Train.DriverCar].CarBrake.DecelerationAtServiceMaximumPressure(serviceNotch, Math.Abs(Train.CurrentSpeed));
+					planDeceleration = Math.Max(0.1, PlanFraction * serviceDecel);
+					routeAcceleration = double.PositiveInfinity;
+					routeBraking = false;
 					lookAheadOverride = false;
 					emergencyStopDistance = double.PositiveInfinity;
 					if (Train.CurrentDirection == TrackDirection.Reverse)
@@ -437,7 +332,7 @@ namespace OpenBve
 
 					if (lookAheadOverride)
 					{
-						SuspendAfb(true);
+						SuspendAfb();
 						return;
 					}
 
@@ -452,119 +347,22 @@ namespace OpenBve
 								double dist = Program.CurrentRoute.Stations[Train.Station].Stops[s].TrackPosition - Train.FrontCarTrackPosition;
 								if (Train.CurrentDirection == TrackDirection.Reverse) dist = -dist;
 								if (Train.NextStopSkipped == StopSkipMode.None) emergencyStopDistance = Math.Min(emergencyStopDistance, dist);
-								if (dist > 0.0)
-								{
-									if (dist < 25.0)
-									{
-										reduceDecelerationCruiseAndStart = true;
-									}
-									else if (this.CurrentSpeedFactor < 1.0)
-									{
-										dist -= 5.0;
-									}
-									var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-									if (edec > dec) dec = edec;
-								}
-								else
-								{
-									dec = brakeDeceleration;
-								}
+								Constrain(0.0, dist);
 							}
 						}
 					}
 					// power / brake
 					if (NeedsStopEmergency(Train.CurrentSpeed, emergencyStopDistance, serviceDecel, Train.Handles.EmergencyBrake.Driver))
 					{
-						SuspendAfb(true);
+						SuspendAfb();
 						Train.Handles.Power.ApplyState(0, false);
 						if (!Train.Handles.EmergencyBrake.Driver) Train.Handles.EmergencyBrake.Apply();
 						CurrentInterval = 0;
 						return;
 					}
 					Train.Handles.EmergencyBrake.Release();
-					if (reduceDecelerationCruiseAndStart && this.CurrentSpeedFactor <= 1.0)
-					{
-						decelerationCruise *= 0.3;
-						decelerationStart *= 0.3;
-					}
-					double brakeModeBrakeThreshold = 0.75 * decelerationStart + 0.25 * decelerationCruise;
-					if ((!BrakeMode && dec > decelerationStart) || (BrakeMode && dec > brakeModeBrakeThreshold))
-					{
-						// Route/station/signal approach braking retains the existing stopping-distance controller.
-						SuspendAfb(false);
-						bool isNewBrakingSession = !BrakeMode;
-						BrakeMode = true;
-						double decdiff = -acc - dec;
-						if (isNewBrakingSession)
-						{
-							// Braking-session start: cut power and immediately apply the required brake notch.
-							// Placed OUTSIDE decdiff branches so it fires regardless of current measured deceleration.
-							Train.Handles.Power.ApplyState(0, false);
-							if (Train.Handles.Brake is AirBrakeHandle)
-							{
-								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
-							}
-							else if (Train.Handles.Brake.MaximumNotch > 0 && decelerationStep > 1e-4)
-							{
-								int targetNotch = (int)Math.Ceiling(Math.Min(Train.Handles.Brake.MaximumNotch, dec / decelerationStep));
-								targetNotch = Math.Max(1, Math.Min(targetNotch, Train.Handles.Brake.MaximumNotch));
-								brakingSessionFloorNotch = targetNotch;
-								Train.Handles.Brake.ApplyState(targetNotch, false);
-							}
-							CurrentInterval = 0;
-						}
-						else if (decdiff < -decelerationStep)
-						{
-							// brake start (ongoing) - need more deceleration
-							if (Train.Handles.Power.Driver == 0)
-							{
-								// If brake cylinder delay is preventing the session floor from being reached,
-								// re-apply the floor as an absolute set instead of the normal per-cycle +1.
-								if (brakingSessionFloorNotch > 0 && Train.Handles.Brake.Driver < brakingSessionFloorNotch)
-								{
-									Train.Handles.Brake.ApplyState(brakingSessionFloorNotch, false);
-								}
-								else
-								{
-									Train.Handles.Brake.ApplyState(1, true);
-								}
-								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
-							}
-							else
-							{
-								Train.Handles.Power.ApplyState(0, false);
-							}
-							CurrentInterval = 0;
-						}
-						else if (decdiff > decelerationStep)
-						{
-							// brake stop - too much deceleration, ease off; floor is no longer relevant
-							brakingSessionFloorNotch = 0;
-							Train.Handles.Brake.ApplyState(-1, true);
-							Train.Handles.Power.ApplyState(0, false);
-							Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
-							CurrentInterval = 0;
-						}
-						else
-						{
-							// keep brake
-							Train.Handles.Power.ApplyState(0, false);
-							Train.Handles.Brake.ApplyState(AirBrakeHandleState.Lap);
-							CurrentInterval = 0.1;
-						}
-						if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
-						{
-							Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
-						}
-					}
-					else
-					{
-						BrakeMode = false;
-						brakingSessionFloorNotch = 0;
-						// Keep regulating speed until route braking takes over. Former forced-coasting call:
-						// ApplyAfb(Math.Min(lim, previewSpeedLimit), dec > decelerationCruise);
-						ApplyAfb(Math.Min(lim, previewSpeedLimit));
-					}
+					// one controller for power and brake, both for the set speed and for the route
+					ApplyAfb(lim);
 				}
 
 				if (Train.Cars[Train.DriverCar].Windscreen != null)
@@ -605,16 +403,10 @@ namespace OpenBve
 			}
 
 
-			/// <summary>Give the existing route/safety driver exclusive control; don't learn from its interventions.</summary>
-			private void SuspendAfb(bool resetRouteBrake)
+			/// <summary>Something else (doors, safety, emergency) has the handles.</summary>
+			private void SuspendAfb()
 			{
-				if (afbOwnsHandles) afb.Reset();
 				afbOwnsHandles = false;
-				if (resetRouteBrake)
-				{
-					BrakeMode = false;
-					brakingSessionFloorNotch = 0;
-				}
 			}
 
 			private double BrakePressureFraction()
@@ -634,6 +426,36 @@ namespace OpenBve
 				if (Train.Handles.Brake.Driver != notch) Train.Handles.Brake.ApplyState(notch, false);
 			}
 
+			/// <summary>What full power does, in km/h/s</summary>
+			private double TractionStrength()
+			{
+				double best = 0.0;
+				for (int i = 0; i < Train.Cars.Length; i++)
+				{
+					if (Train.Cars[i].TractionModel.ProvidesPower)
+					{
+						best = Math.Max(best, Train.Cars[i].TractionModel.MaximumPossibleAcceleration);
+					}
+				}
+				return best > 0.0 ? AfbPowerManager.Clamp(best * 3.6, 1.0, 6.0) : 3.0;
+			}
+
+			/// <summary>What the motors and brake cylinders are doing right now, in km/h/s (negative = braking).
+			/// This includes every delay of the real train, electric braking and the emergency brake.</summary>
+			private double AppliedEffort()
+			{
+				double motors = 0.0;
+				for (int i = 0; i < Train.Cars.Length; i++)
+				{
+					motors += Train.Cars[i].TractionModel.CurrentAcceleration;
+				}
+				motors /= Train.Cars.Length;
+				var cylinder = Train.Cars[Train.DriverCar].CarBrake.brakeCylinder;
+				double friction = cylinder != null && cylinder.ServiceMaximumPressure > 0.0
+					? Math.Max(0.0, cylinder.CurrentPressure / cylinder.ServiceMaximumPressure) * serviceDecel : 0.0;
+				return (motors - friction) * 3.6;
+			}
+
 			/// <summary>Adapt normalized AFB demands to the train's real handles. Never write Actual or Safety.</summary>
 			private void ApplyAfb(double limit)
 			{
@@ -649,30 +471,47 @@ namespace OpenBve
 				// Plugin emergency intervention retains authority, and AFB must not request traction against it.
 				if (Train.Handles.EmergencyBrake.Safety || Train.Handles.EmergencyBrake.Actual)
 				{
-					SuspendAfb(true);
+					SuspendAfb();
 					SetPowerNotch(0);
 					return;
 				}
+
+				var tuning = afb.Tuning;
+				tuning.GasStrength = TractionStrength();
+				tuning.BrakeStrength = Math.Max(0.5, serviceDecel * 3.6);
+				tuning.Response = 0.4;     // trains are slow to respond, so gentler than a road vehicle
+				tuning.GuardGain = 0.5;
+				tuning.GuardMargin = 1.0;
+				tuning.ActuatorLag = 0.1; // the delays of the train are already in what is measured below
+				tuning.MaxDecel = planDeceleration * 3.6;
+				tuning.JerkUp = tuning.GasStrength;     // full power within a second
+				tuning.JerkDown = tuning.BrakeStrength; // full brake within a second
+
+				double applied = AppliedEffort();
 				if (!afbOwnsHandles)
 				{
-					// Resume from the existing handle demand instead of jumping to neutral on takeover.
-					double initialPower = maxPower > 0 ? (double)power.Driver / maxPower : 0.0;
-					double initialBrake = airBrake ? pressure : maxBrake > 0 ? (double)brake.Driver / maxBrake : 0.0;
-					afb.Reset(initialPower, initialBrake);
+					// Carry on from what the handles are doing instead of jumping to neutral.
+					afb.Takeover(applied);
 					afbOwnsHandles = true;
 				}
+				if (Math.Abs(Train.CurrentSpeed) < 0.1)
+				{
+					afb.ForgetRoad(); // a gradient cannot be measured while standing
+				}
+
 				bool brakeStillApplied = airBrake ? brake.Actual != (int)AirBrakeHandleState.Release || pressure > 0.03 : brake.Actual > 0;
 				// Do not accumulate a hidden power ramp while waiting for a delayed brake release.
-				int effectivePowerCap = brakeStillApplied ? 0 : powerCap;
-				afb.Step(limit * 3.6, maxPower > 0 ? (double)effectivePowerCap / maxPower : 0.0,
-					airBrake ? 1.0 : maxBrake > 0 ? (double)brakeCap / maxBrake : 0.0, Program.CurrentRoute.SecondsSinceMidnight);
+				int effectivePowerCap = brakeStillApplied || routeBraking ? 0 : powerCap;
+				afb.Step(Math.Min(limit * 3.6, 1000.0), maxPower > 0 ? (double)effectivePowerCap / maxPower : 0.0,
+					airBrake ? 1.0 : maxBrake > 0 ? (double)brakeCap / maxBrake : 0.0, Program.CurrentRoute.SecondsSinceMidnight,
+					routeAcceleration * 3.6, applied);
 				int requestedPower = AfbPowerManager.ToNotch(afb.Throttle, power.Driver, maxPower, effectivePowerCap);
 				if (airBrake)
 				{
 					// An automatic air brake has three states, not three force notches. Use cylinder
 					// pressure feedback and lap to hold the requested fraction of service pressure.
 					const double pressureDeadband = 0.03;
-					if (afb.Brake > 0.0)
+					if (afb.Brake > pressureDeadband || (afb.Brake > 0.0 && pressure > pressureDeadband))
 					{
 						SetPowerNotch(0);
 						var state = (AirBrakeHandleState)AfbPowerManager.AirBrakePosition(afb.Brake, pressure);
@@ -701,31 +540,32 @@ namespace OpenBve
 				}
 			}
 
-			/// <summary>Start a gradual AFB target reduction before a positive speed restriction.
-			/// The original required-deceleration planner still takes over when necessary.</summary>
-			private void AddSpeedPreview(double nextLimit, double distance)
+			/// <summary>Take account of a place where the train must be down to a certain speed.</summary>
+			/// <param name="targetSpeed">That speed in m/s, 0 to stop there</param>
+			/// <param name="distance">The distance to the place in metres</param>
+			private void Constrain(double targetSpeed, double distance)
 			{
-				if (distance <= 0.0 || nextLimit <= 0.0 || double.IsInfinity(nextLimit) || double.IsNaN(nextLimit)) return;
-				// Choose a gentler approach than the existing route-braking threshold, with time
-				// for the real handle / brake system to respond. This is a distance allowance,
-				// not a permanent offset below the speed limit.
-				double approach = AfbPowerManager.ApproachSpeed(nextLimit, distance, Math.Abs(Train.CurrentSpeed), previewDeceleration);
-				previewSpeedLimit = Math.Min(previewSpeedLimit, approach);
+				if (double.IsNaN(targetSpeed) || double.IsInfinity(targetSpeed) || targetSpeed < 0.0 || double.IsNaN(distance)) return;
+				double allowed = AfbPowerManager.RouteAcceleration(Math.Abs(Train.CurrentSpeed), targetSpeed, distance,
+					planDeceleration, BrakeReactionTime, CurveGain, out bool braking);
+				if (allowed < routeAcceleration) routeAcceleration = allowed;
+				routeBraking |= braking;
 			}
 
 			// Compare squared speed with the full-service stopping envelope (v² = 2ad).
 			// A small release margin avoids cycling the handle at the boundary. At a marker,
-			// let service braking finish a crawl, but hold an existing emergency until stopped.
+			// let service braking finish a crawl (under 1 m/s), but hold an existing emergency until stopped.
 			private static bool NeedsStopEmergency(double speed, double distance, double fullServiceDecel, bool applied)
 			{
-				if (double.IsPositiveInfinity(distance) || speed == 0.0 || (!applied && Math.Abs(speed) < 0.15)) return false;
+				if (double.IsPositiveInfinity(distance) || speed == 0.0 || (!applied && Math.Abs(speed) < 1.0)) return false;
 				double curve = 2.0 * Math.Max(0.0, fullServiceDecel) * Math.Max(0.0, distance);
 				return speed * speed > curve * (applied ? 0.85 : 1.0);
 			}
 
 			private void LookAheadForwards()
 			{
-				double lookahead = (Train.Station >= 0 ? 150.0 : 50.0) + (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * Math.Max(0.01, decelerationCruise));
+				double lookahead = (Train.Station >= 0 ? 150.0 : 100.0) + Math.Abs(Train.CurrentSpeed) * BrakeReactionTime
+					+ (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * planDeceleration);
 				double stopDistance = double.MaxValue;
 				{
 					// next station stop
@@ -771,15 +611,7 @@ namespace OpenBve
 								// speed limit
 								double dist = stp + limitEvent.TrackPositionDelta - Train.FrontCarTrackPosition;
 								double previewDistance = stp + limitEvent.TrackPositionDelta - Train.Cars[0].FrontAxle.Follower.TrackPosition;
-								if (previewDistance >= 0.0 && previewDistance <= lookahead) AddSpeedPreview(limitEvent.NextSpeedLimit, Math.Max(0.001, dist));
-								if (dist > 0.0 && dist <= lookahead)
-								{
-									if (limitEvent.NextSpeedLimit < Train.CurrentSpeed)
-									{
-										double edec = (Train.CurrentSpeed * Train.CurrentSpeed - limitEvent.NextSpeedLimit * limitEvent.NextSpeedLimit * this.CurrentSpeedFactor) / (2.0 * dist);
-										if (edec > dec) dec = edec;
-									}
-								}
+								if (previewDistance >= 0.0 && previewDistance <= lookahead) Constrain(limitEvent.NextSpeedLimit, Math.Max(0.0, dist));
 							}
 							else if (Program.CurrentRoute.Tracks[currentTrack].Elements[i].Events[j] is SectionChangeEvent sectionEvent)
 							{
@@ -793,61 +625,30 @@ namespace OpenBve
 									if (!section.Invisible && section.CurrentAspect >= 0 && section.CurrentAspect < section.Aspects.Length)
 									{
 										double signalLimit = section.Aspects[section.CurrentAspect].Speed;
-										if (previewDistance >= 0.0) AddSpeedPreview(signalLimit, Math.Max(0.001, dist));
-										double elim = signalLimit * this.CurrentSpeedFactor;
-										if (dist > 0.0 && (elim < Train.CurrentSpeed || Train.CurrentSpeed <= 0.0))
+										if (signalLimit > 0.0)
 										{
-											double edec;
-											if (elim == 0.0)
+											if (previewDistance >= 0.0) Constrain(signalLimit, Math.Max(0.0, dist));
+										}
+										else if (dist > 0.0)
+										{
+											double redstopdist;
+											double signalDistance = dist;
+											if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed && dist < 120.0)
 											{
-												double redstopdist;
-												double signalDistance = dist;
-												if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed && dist < 120.0)
-												{
-													dist = 1.0;
-													redstopdist = 25.0;
-												}
-												else if ((Train.Station >= 0 && Train.StationState == TrainStopState.Pending) || stopDistance < dist)
-												{
-													redstopdist = 1.0;
-												}
-												else if (Train.CurrentSpeed > 9.72222222222222)
-												{
-													redstopdist = 55.0;
-												}
-												else
-												{
-													redstopdist = 35.0;
-												}
-
-												emergencyStopDistance = Math.Min(emergencyStopDistance, signalDistance - redstopdist);
-												if (dist > redstopdist)
-												{
-													edec = (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * (dist - redstopdist));
-												}
-												else
-												{
-													edec = brakeDeceleration;
-												}
-
-												if (dist < 100.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
+												dist = 1.0;
+												redstopdist = 25.0;
+											}
+											else if ((Train.Station >= 0 && Train.StationState == TrainStopState.Pending) || stopDistance < dist)
+											{
+												redstopdist = 1.0;
 											}
 											else
 											{
-												if (dist >= 1.0)
-												{
-													edec = (Train.CurrentSpeed * Train.CurrentSpeed - elim * elim) / (2.0 * dist);
-												}
-												else
-												{
-													edec = 0.0;
-												}
+												redstopdist = Math.Abs(Train.CurrentSpeed) > 9.72222222222222 ? 55.0 : 35.0;
 											}
-
-											if (edec > dec) dec = edec;
+										
+											emergencyStopDistance = Math.Min(emergencyStopDistance, signalDistance - redstopdist);
+											Constrain(0.0, dist - Math.Min(redstopdist, 35.0)); // the 55 m are only for the emergency check
 										}
 									}
 								}
@@ -866,17 +667,7 @@ namespace OpenBve
 											if (dist > -Program.CurrentRoute.Stations[e.StationIndex].Stops[s].ForwardTolerance)
 											{
 												emergencyStopDistance = Math.Min(emergencyStopDistance, dist);
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-												if (edec > dec) dec = edec;
+												Constrain(0.0, dist);
 											}
 										}
 									}
@@ -895,21 +686,8 @@ namespace OpenBve
 											double dist = Program.CurrentRoute.Stations[stationEvent.StationIndex].Stops[s].TrackPosition - Train.FrontCarTrackPosition;
 											if (dist > -Program.CurrentRoute.Stations[stationEvent.StationIndex].Stops[s].ForwardTolerance)
 											{
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												if (dist > 25)
-												{
-													var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-													if (edec > dec) dec = edec;
-												}
-
+												// down to the speed from which a stop would take the last 25 m
+												if (dist > 25.0) Constrain(Math.Sqrt(50.0 * planDeceleration), dist - 25.0);
 											}
 										}
 									}
@@ -929,17 +707,7 @@ namespace OpenBve
 											if (dist > -Program.CurrentRoute.Stations[stationEndEvent.StationIndex].Stops[s].ForwardTolerance)
 											{
 												emergencyStopDistance = Math.Min(emergencyStopDistance, dist);
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-												if (edec > dec) dec = edec;
+												Constrain(0.0, dist);
 											}
 										}
 									}
@@ -951,17 +719,7 @@ namespace OpenBve
 								if (Train.IsPlayerTrain)
 								{
 									double dist = stp + trackEndEvent.TrackPositionDelta - Train.FrontCarTrackPosition;
-									double edec;
-									if (dist >= 15.0)
-									{
-										edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-									}
-									else
-									{
-										edec = brakeDeceleration;
-									}
-
-									if (edec > dec) dec = edec;
+									Constrain(0.0, dist - 10.0);
 								}
 							}
 						}
@@ -980,10 +738,9 @@ namespace OpenBve
 						double dist = Program.CurrentRoute.BufferTrackPositions[i].TrackPosition - Train.FrontCarTrackPosition;
 						if (dist > 0.0)
 						{
-							double edec;
 							if (dist >= 10.0)
 							{
-								edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
+								Constrain(0.0, dist - 8.0);
 							}
 							else if (dist >= 5.0)
 							{
@@ -1004,8 +761,6 @@ namespace OpenBve
 								lookAheadOverride = true;
 								return;
 							}
-
-							if (edec > dec) dec = edec;
 						}
 					}
 				}
@@ -1023,12 +778,9 @@ namespace OpenBve
 						if (dist > -10.0 & dist < lookahead)
 						{
 							const double minDistance = 10.0;
-							const double maxDistance = 100.0;
-							double edec;
 							if (dist > minDistance)
 							{
-								double shift = 0.75 * minDistance + 1.0 * Train.CurrentSpeed;
-								edec = dist <= shift ? brakeDeceleration : Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * (dist - shift));
+								Constrain(0.0, dist - (0.75 * minDistance + 1.0 * Math.Abs(Train.CurrentSpeed)));
 							}
 							else if (dist > 0.5 * minDistance)
 							{
@@ -1049,13 +801,6 @@ namespace OpenBve
 								lookAheadOverride = true;
 								return;
 							}
-
-							if (dist < maxDistance)
-							{
-								reduceDecelerationCruiseAndStart = true;
-							}
-
-							if (edec > dec) dec = edec;
 						}
 					}
 				}
@@ -1063,7 +808,8 @@ namespace OpenBve
 
 			private void LookAheadBackwards()
 			{
-				double lookahead = (Train.Station >= 0 ? 150.0 : 50.0) + (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * Math.Max(0.01, decelerationCruise));
+				double lookahead = (Train.Station >= 0 ? 150.0 : 100.0) + Math.Abs(Train.CurrentSpeed) * BrakeReactionTime
+					+ (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * planDeceleration);
 				double stopDistance = double.MaxValue;
 				{
 					// next station stop
@@ -1108,15 +854,7 @@ namespace OpenBve
 								// speed limit
 								double dist = Train.FrontCarTrackPosition - (stp + limitEvent.TrackPositionDelta);
 								double previewDistance = Train.Cars[Train.Cars.Length - 1].FrontAxle.Follower.TrackPosition - (stp + limitEvent.TrackPositionDelta);
-								if (previewDistance >= 0.0 && previewDistance <= lookahead) AddSpeedPreview(limitEvent.NextSpeedLimit, Math.Max(0.001, dist));
-								if (dist > 0.0 && dist <= lookahead)
-								{
-									if (limitEvent.NextSpeedLimit < Train.CurrentSpeed)
-									{
-										double edec = (Train.CurrentSpeed * Train.CurrentSpeed - limitEvent.NextSpeedLimit * limitEvent.NextSpeedLimit * this.CurrentSpeedFactor) / (2.0 * dist);
-										if (edec > dec) dec = edec;
-									}
-								}
+								if (previewDistance >= 0.0 && previewDistance <= lookahead) Constrain(limitEvent.NextSpeedLimit, Math.Max(0.0, dist));
 							}
 							else if (Program.CurrentRoute.Tracks[currentTrack].Elements[i].Events[j] is SectionChangeEvent sectionEvent)
 							{
@@ -1130,61 +868,30 @@ namespace OpenBve
 									if (!section.Invisible && section.CurrentAspect >= 0 && section.CurrentAspect < section.Aspects.Length)
 									{
 										double signalLimit = section.Aspects[section.CurrentAspect].Speed;
-										if (previewDistance >= 0.0) AddSpeedPreview(signalLimit, Math.Max(0.001, dist));
-										double elim = signalLimit * this.CurrentSpeedFactor;
-										if (dist > 0.0 && (elim < Train.CurrentSpeed || Train.CurrentSpeed <= 0.0))
+										if (signalLimit > 0.0)
 										{
-											double edec;
-											if (elim == 0.0)
+											if (previewDistance >= 0.0) Constrain(signalLimit, Math.Max(0.0, dist));
+										}
+										else if (dist > 0.0)
+										{
+											double redstopdist;
+											double signalDistance = dist;
+											if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed && dist < 120.0)
 											{
-												double redstopdist;
-												double signalDistance = dist;
-												if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed && dist < 120.0)
-												{
-													dist = 1.0;
-													redstopdist = 25.0;
-												}
-												else if ((Train.Station >= 0 && Train.StationState == TrainStopState.Pending) || stopDistance < dist)
-												{
-													redstopdist = 1.0;
-												}
-												else if (Train.CurrentSpeed > 9.72222222222222)
-												{
-													redstopdist = 55.0;
-												}
-												else
-												{
-													redstopdist = 35.0;
-												}
-
-												emergencyStopDistance = Math.Min(emergencyStopDistance, signalDistance - redstopdist);
-												if (dist > redstopdist)
-												{
-													edec = (Train.CurrentSpeed * Train.CurrentSpeed) / (2.0 * (dist - redstopdist));
-												}
-												else
-												{
-													edec = brakeDeceleration;
-												}
-
-												if (dist < 100.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
+												dist = 1.0;
+												redstopdist = 25.0;
+											}
+											else if ((Train.Station >= 0 && Train.StationState == TrainStopState.Pending) || stopDistance < dist)
+											{
+												redstopdist = 1.0;
 											}
 											else
 											{
-												if (dist >= 1.0)
-												{
-													edec = (Train.CurrentSpeed * Train.CurrentSpeed - elim * elim) / (2.0 * dist);
-												}
-												else
-												{
-													edec = 0.0;
-												}
+												redstopdist = Math.Abs(Train.CurrentSpeed) > 9.72222222222222 ? 55.0 : 35.0;
 											}
-
-											if (edec > dec) dec = edec;
+										
+											emergencyStopDistance = Math.Min(emergencyStopDistance, signalDistance - redstopdist);
+											Constrain(0.0, dist - Math.Min(redstopdist, 35.0)); // the 55 m are only for the emergency check
 										}
 									}
 								}
@@ -1203,17 +910,7 @@ namespace OpenBve
 											if (dist > -Program.CurrentRoute.Stations[stationStartEvent.StationIndex].Stops[s].ForwardTolerance)
 											{
 												emergencyStopDistance = Math.Min(emergencyStopDistance, dist);
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-												if (edec > dec) dec = edec;
+												Constrain(0.0, dist);
 											}
 										}
 									}
@@ -1232,21 +929,8 @@ namespace OpenBve
 											double dist = Train.FrontCarTrackPosition - Program.CurrentRoute.Stations[e.StationIndex].Stops[s].TrackPosition;
 											if (dist > -Program.CurrentRoute.Stations[e.StationIndex].Stops[s].ForwardTolerance)
 											{
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												if (dist > 25)
-												{
-													var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-													if (edec > dec) dec = edec;
-												}
-
+												// down to the speed from which a stop would take the last 25 m
+												if (dist > 25.0) Constrain(Math.Sqrt(50.0 * planDeceleration), dist - 25.0);
 											}
 										}
 									}
@@ -1266,17 +950,7 @@ namespace OpenBve
 											if (dist > -Program.CurrentRoute.Stations[stationEndEvent.StationIndex].Stops[s].ForwardTolerance)
 											{
 												emergencyStopDistance = Math.Min(emergencyStopDistance, dist);
-												if (dist < 25.0)
-												{
-													reduceDecelerationCruiseAndStart = true;
-												}
-												else if (this.CurrentSpeedFactor < 1.0)
-												{
-													dist -= 5.0;
-												}
-
-												var edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-												if (edec > dec) dec = edec;
+												Constrain(0.0, dist);
 											}
 										}
 									}
@@ -1288,17 +962,7 @@ namespace OpenBve
 								if (Train.IsPlayerTrain)
 								{
 									double dist = stp + Train.FrontCarTrackPosition - trackEndEvent.TrackPositionDelta;
-									double edec;
-									if (dist >= 15.0)
-									{
-										edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
-									}
-									else
-									{
-										edec = brakeDeceleration;
-									}
-
-									if (edec > dec) dec = edec;
+									Constrain(0.0, dist - 10.0);
 								}
 							}
 						}
@@ -1317,10 +981,9 @@ namespace OpenBve
 						double dist = Train.RearCarTrackPosition - Program.CurrentRoute.BufferTrackPositions[i].TrackPosition;
 						if (dist > 0.0)
 						{
-							double edec;
 							if (dist >= 10.0)
 							{
-								edec = Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * dist);
+								Constrain(0.0, dist - 8.0);
 							}
 							else if (dist >= 5.0)
 							{
@@ -1341,8 +1004,6 @@ namespace OpenBve
 								lookAheadOverride = true;
 								return;
 							}
-
-							if (edec > dec) dec = edec;
 						}
 					}
 				}
@@ -1360,12 +1021,9 @@ namespace OpenBve
 						if (dist > -10.0 & dist < lookahead)
 						{
 							const double minDistance = 10.0;
-							const double maxDistance = 100.0;
-							double edec;
 							if (dist > minDistance)
 							{
-								double shift = 0.75 * minDistance + 1.0 * Train.CurrentSpeed;
-								edec = dist <= shift ? brakeDeceleration : Train.CurrentSpeed * Train.CurrentSpeed / (2.0 * (dist - shift));
+								Constrain(0.0, dist - (0.75 * minDistance + 1.0 * Math.Abs(Train.CurrentSpeed)));
 							}
 							else if (dist > 0.5 * minDistance)
 							{
@@ -1386,13 +1044,6 @@ namespace OpenBve
 								lookAheadOverride = true;
 								return;
 							}
-
-							if (dist < maxDistance)
-							{
-								reduceDecelerationCruiseAndStart = true;
-							}
-
-							if (edec > dec) dec = edec;
 						}
 					}
 				}
@@ -1428,7 +1079,7 @@ namespace OpenBve
 				if (TimeLastProcessed > now)
 				{
 					TimeLastProcessed = now;
-					SuspendAfb(true);
+					SuspendAfb();
 					afb.Clear();
 					CurrentInterval = 0.0;
 				}
@@ -1441,7 +1092,7 @@ namespace OpenBve
 					{
 						if (PerformPlugin(timeElapsed) != AIResponse.None)
 						{
-							SuspendAfb(true);
+							SuspendAfb();
 							return;
 						}
 					}
