@@ -1,0 +1,227 @@
+CHANGES TO THE AI DRIVER: AFB STYLE POWER MANAGEMENT
+File:  source/OpenBVE/Game/AI/AI.SimpleHuman.cs        (modified)
+New:   source/OpenBVE/Game/AI/AI.AfbController.cs      (new)
+Also:  source/OpenBVE/OpenBve.csproj                   (one <Compile> entry added)
+
+To undo: restore AI.SimpleHuman.cs from tools/AfbHarness/reference/AI.SimpleHuman.pre_afb.cs,
+remove the AI.AfbController.cs entry from OpenBve.csproj and delete AI.AfbController.cs.
+
+==============================================================================
+WHAT THIS DOES AND WHY
+==============================================================================
+The old driver decided between "power", "coast" and "brake" with thresholds
+(powerstart / powerend / brakestart, BrakeMode, a brake session floor notch).
+Power jumped to at least half of the maximum notch the moment the speed fell
+under the limit, the brake jumped to ceil(dec / step) notches the moment it was
+exceeded by 0.1 m/s, and the two modes flipped back and forth around the limit.
+That gives the overspeeds and the sudden brake applications.
+
+The driver now holds the speed the way an AFB (Automatische Fahr- und
+Bremssteuerung) does. Only the POWER MANAGING part is implemented: nothing in
+here switches an AFB on or off, it is simply how the AI drives.
+
+The route knowledge is untouched. The look-ahead (stations, speed limit changes,
+signals, trains ahead, buffers) still produces the required deceleration `dec`
+exactly as before. What changed is how a speed and a required deceleration are
+turned into handle movements.
+
+==============================================================================
+HOW IT WORKS
+==============================================================================
+Every 0.05 s while driving:
+
+  1. The speed to hold is the limit (route / section / preceding train) times
+     CurrentSpeedFactor, as before.
+
+  2. POWER demand (0..1 of the usable notches)
+         = (speed shortfall, looking ahead) / FullPowerError + hold power
+     The speed shortfall is reduced by LeadTime x acceleration, so power fades
+     out smoothly before the speed is reached. "Hold power" is learned slowly
+     and stands for gradient and load (uphill needs more).
+
+  3. BRAKE demand to hold the speed (0..1)
+         = (overspeed, looking ahead - BrakeStartMargin) / FullBrakeOverspeed
+           + hold brake
+     The speed limit is a limit as well as a target: the moment the train is
+     above it the power goes and the brake comes in; on a long descent the
+     learned hold brake settles the speed on the limit. A light overspeed is
+     answered by taking power off first, the brake only waits for that.
+
+  4. PLANNED braking (from the look-ahead). Below decelerationCruise the train
+     does not brake because of the route. Above it, power is cut (coasting) and
+     the brake is brought in smoothly towards dec / (maximum service
+     deceleration), reaching the full value at decelerationStart. The measured
+     deceleration corrects it (limited to +/-35 %). The result is a progressive
+     braking curve instead of a jump to a large notch.
+
+  5. Power and brake are never demanded together. Demands are rate limited
+     (see AfbTuning) and translated to the handles:
+       - notch handles: one notch at a time, with hysteresis, so the handle
+         does not dither between two notches;
+       - air brake handles (Release/Lap/Service): the brake cylinder pressure is
+         followed through Service/Lap/Release, with a minimum dwell time so the
+         handle is not pulsed;
+       - the power handle is only moved while no brake is applied.
+
+==============================================================================
+CHANGE 1 - New file AI.AfbController.cs
+==============================================================================
+Contains, all nested in Game and free of any game dependencies (pure logic):
+  AfbTuning            all tuning values (documented below)
+  AfbState, AfbPlan, AfbCommand     small data types
+  AfbDriveController   the control law (speed samples in, demands out)
+  AfbHandleMapper      demand -> notch (with hysteresis) / air brake state
+  AfbNotchStepper      moves a notched handle one notch at a time
+  AfbAirBrakeStepper   moves an air brake handle without pulsing it
+
+==============================================================================
+CHANGE 2 - OpenBve.csproj
+==============================================================================
+Added after the AI.SimpleHuman.cs entry:
+    <Compile Include="Game\AI\AI.AfbController.cs">
+      <DependentUpon>AI.cs</DependentUpon>
+    </Compile>
+
+==============================================================================
+CHANGE 3 - SimpleHumanDriverAI members
+==============================================================================
+REMOVED: BrakeMode, decelerationStep, brakingSessionFloorNotch,
+         CalculateOptimalStartingPower(), and the locals powerstart, powerend,
+         brakestart and acc.
+ADDED:   afb, powerStepper, brakeStepper, airBrakeStepper, afbWasDriving and
+         the constant AfbInterval (0.05 s). The constructor creates them.
+ADDED:   PerformAfbControl(double lim), which runs the AFB and applies the result
+         to the power / brake / hold brake handles.
+
+==============================================================================
+CHANGE 4 - The drive branch of PerformDefault()
+==============================================================================
+(a) The three speed thresholds are gone; `lim` (limit x CurrentSpeedFactor) is
+    handed to the AFB.
+        BEFORE: powerstart / powerend / brakestart derived from lim
+        AFTER:  if (!double.IsPositiveInfinity(lim)) lim *= this.CurrentSpeedFactor;
+(b) The overspeed term of `dec` is removed (the AFB holds the speed itself):
+        BEFORE: if (v > 0 & v > brakestart) dec = decelerationStep + 0.1 * (v - brakestart);
+        AFTER:  (removed)
+(c) The whole "power / brake" decision (brake mode, coast zone, power start,
+    keep power, power end, relative notch stepping, hold brake and const speed
+    handling) is replaced by:
+        decelerationCruise / decelerationStart are scaled exactly as before
+        (station approach x0.3, running late = start), then
+        PerformAfbControl(lim);
+    The old block is preserved in tools/AfbHarness/reference/.
+(d) The AFB starts from a clean handle state when the drive branch takes over
+    from another branch (station stop, doors) and after a wheelslip or toppling
+    reaction. The learned hold power is kept.
+(e) CurrentInterval while driving is 0.05 s.
+
+==============================================================================
+NOT CHANGED
+==============================================================================
+The look-ahead (forwards and backwards), the station / door / boarding logic,
+red signal and train-ahead handling, emergency brake use, the wheelslip and
+toppling reactions, the personality and lateness speed factor (still allows up
+to +3 % over the limit when running late, as in the 2026-05-02 change), and the
+plugin AI path.
+Unused and untouched: modified_versions/, from_older_version/ (not compiled), and
+TrainManager/AfbThrottleControl/AfbThrottleController.cs (an earlier, scoring
+based attempt that nothing references and the csproj does not compile).
+
+==============================================================================
+TUNING (AfbTuning in AI.AfbController.cs)
+==============================================================================
+Speeds km/h, accelerations km/h/s, times s, demands are fractions 0..1.
+
+ POWER
+  FullPowerError     6.0   speed shortfall that asks for 100 % power. Lower =
+                           punchier, higher = gentler approach.
+  Ki                 0.12  how fast the hold power is learned.
+  OvershootKiFactor  3.0   hold power is un-learned this many times faster while
+                           slightly above the speed.
+  BrakeUnwindRate    0.3   hold power lost per second when the brake had to step
+                           in lightly on level ground (power was too high).
+  MaxHoldPower       0.8   upper limit of the learned hold power.
+  IntegralMaxAccel   0.5   hold values are only learned below this acceleration.
+  LeadTime           1.5   power look-ahead (s). Higher = eases off earlier.
+  PowerRiseRate      0.5   how fast power may increase (fraction per second).
+  PowerFallRate      2.0   how fast power may decrease.
+ BRAKE
+  BrakeStartMargin   0.3   overspeed tolerated before the brake starts.
+  FullBrakeOverspeed 4.0   overspeed (beyond the margin) that asks for 100 % brake.
+                           Lower = stiffer brake.
+  BrakeLeadTime      1.5   brake look-ahead (only at or above the speed).
+  BrakeKi            0.06  how fast the hold brake is learned on a descent.
+  MaxHoldBrake       0.8   upper limit of the learned hold brake.
+  BrakeRiseRate      1.5   how fast the brake may be applied (fraction per second).
+  BrakeFallRate      2.0   how fast the brake may be released.
+ PLANNED BRAKING
+  PlanKi             0.6   how fast measured deceleration corrects the plan.
+  MaxPlanCorrection  0.35  limit of that correction.
+ MEASUREMENT
+  AccelWindow        1.0   seconds of speed samples used for the acceleration.
+  MinSampleInterval  0.02  faster samples are merged.
+  StaleTimeout       1.5   no speed sample for this long = demands released.
+ HANDLES (in the constructor of SimpleHumanDriverAI)
+  powerStepper       0.25 s per notch up, 0.1 s per notch down
+  brakeStepper       0.1 s per notch up and down
+  airBrakeStepper    0.35 s minimum between two handle changes
+ (in AfbHandleMapper: 0.25 notch hysteresis, air brake pressure band +/-0.09)
+
+Quick fixes:
+  Still runs over the limit on descents: lower FullBrakeOverspeed, raise
+    BrakeRiseRate, raise BrakeKi a little.
+  Brake taps on level ground: raise BrakeStartMargin.
+  Power swings up and down around the limit: lower Ki, raise FullPowerError.
+  Too slow reaching the limit: lower FullPowerError / LeadTime, raise
+    PowerRiseRate (costs a little smoothness).
+
+==============================================================================
+EXPECTED DIFFERENCES YOU WILL SEE
+==============================================================================
+* No jump to a large notch when starting or when braking begins. Notches are
+  stepped one at a time.
+* Acceleration to the limit takes a few seconds longer (about 5-7 s on a 0 to
+  80 km/h run in the test trains): power is ramped up and fades out over the
+  last ~10 km/h instead of running at full power into the limit.
+* Brake applications are rare and long, instead of many short ones.
+* Stops are as accurate as before; the final stop is smoother.
+
+==============================================================================
+VERIFICATION
+==============================================================================
+Done offline with the real SimpleHumanDriverAI source (original and patched)
+compiled against stand-ins for the game API (tools/AfbHarness) and driven through
+a simulated train with handle delays, drivetrain lag and brake dynamics on three
+different trains: an 8-notch EMU, a heavy 5-notch loco with slow brakes, and an
+air brake EMU. Four scenarios each: 0 -> 80 km/h and hold (5 min), gradients
+(uphill, steep descent), limit drop and raise, and a station stop from 90 km/h.
+It was also run with a single-handle train, with no speed limit at all, with
+wheelslip, and at 15 / 30 / 50 / 145 frames per second: no invalid handle
+values, no deadlock between power and brake, stops within 0.1 m everywhere.
+
+Old -> new:
+Train   Scenario    | brake apps    | brake chg    | pwr<->brk rev | brake jump*    | max over km/h | jerk         | stop err m
+-------------------------------------------------------------------------------------------------------------------------------
+EMU     A hold80    | 80 -> 1       | 759 -> 2     | 160 -> 2      | 1.00 -> 0.13   | 0.25 -> 0.00  | 1.33 -> 0.38 | 
+EMU     B grades    | 114 -> 4      | 1322 -> 58   | 225 -> 5      | 1.00 -> 0.38   | 0.13 -> 0.22  | 1.28 -> 1.00 | 
+EMU     C limits    | 51 -> 4       | 599 -> 20    | 77 -> 5       | 1.00 -> 0.38   | 0.66 -> 0.00  | 1.32 -> 0.52 | 
+EMU     D station   | 46 -> 2       | 608 -> 22    | 33 -> 0       | 1.00 -> 0.50   | 0.00 -> 0.00  | 1.13 -> 0.53 | -0.0 -> -0.1
+Loco    A hold80    | 23 -> 2       | 181 -> 6     | 46 -> 3       | 1.00 -> 0.14   | 0.00 -> 0.00  | 0.27 -> 0.12 | 
+Loco    B grades    | 31 -> 6       | 280 -> 30    | 59 -> 8       | 1.00 -> 0.43   | 1.35 -> 1.23  | 1.04 -> 1.00 | 
+Loco    C limits    | 22 -> 4       | 263 -> 22    | 29 -> 4       | 1.00 -> 0.43   | 0.16 -> 0.00  | 0.30 -> 0.11 | 
+Loco    D station   | 20 -> 2       | 245 -> 17    | 5 -> 0        | 1.00 -> 0.14   | 0.00 -> 0.00  | 0.26 -> 0.19 | -0.1 -> -0.0
+AirEMU  A hold80    | 23 -> 1       | 62 -> 4      | 16 -> 1       | 0.00 -> 0.00   | 0.20 -> 0.00  | 0.67 -> 0.32 | 
+AirEMU  B grades    | 492 -> 39     | 1027 -> 153  | 44 -> 4       | 0.00 -> 0.00   | 0.01 -> 0.07  | 1.00 -> 1.00 | 
+AirEMU  C limits    | 33 -> 5       | 183 -> 26    | 11 -> 3       | 0.00 -> 0.00   | 0.84 -> 0.00  | 0.88 -> 0.42 | 
+AirEMU  D station   | 50 -> 7       | 217 -> 33    | 0 -> 0        | 0.00 -> 0.00   | 0.00 -> 0.00  | 0.33 -> 0.26 | -0.0 -> -0.0
+  * brake jump = largest brake increase within 0.5 s as a fraction of the brake
+    range (1.00 = from nothing to full brake in half a second). n/a for air brake.
+  The jerk figures in the gradient rows are dominated by the track steps
+  themselves. On the loco's steep descent the overspeed is limited by its slow
+  brake, not by the controller.
+
+WHAT THIS DOES NOT PROVE
+  The game itself was not run: the numbers are from a simulation with a simple
+  train model, and the C# was compiled against stand-ins, not the full solution.
+  A normal build of OpenBve.sln and a drive in the game are still needed, and the
+  tuning above is the place to adjust the feel for your trains.

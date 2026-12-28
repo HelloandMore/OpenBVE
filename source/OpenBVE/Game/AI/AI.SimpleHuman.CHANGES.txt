@@ -1,0 +1,263 @@
+CHANGES TO AI.SimpleHuman.cs
+Applied: 2026-05-02
+File: source/OpenBVE/Game/AI/AI.SimpleHuman.cs
+
+All changes are within SimpleHumanDriverAI. No other files were modified.
+To undo any change, apply the BEFORE text in place of the AFTER text.
+
+==============================================================================
+CHANGE 1 — Step 2: Fix doorsopen outer-loop early-exit bug
+==============================================================================
+Location: PerformDefault(), door-state loop (previously ~line 198)
+Problem: `if (doorsopen) break;` was inside the inner loop after a `break`
+         statement, making it unreachable. The outer loop would continue
+         scanning remaining cars even after a door was found open.
+
+BEFORE:
+                    if (Train.Cars[i].Doors[j].State != 0.0)
+                    {
+                        doorsopen = true;
+                        break;
+                    }
+                    if (doorsopen) break;   // ← unreachable, inside inner loop
+                }
+            }
+
+AFTER:
+                    if (Train.Cars[i].Doors[j].State != 0.0)
+                    {
+                        doorsopen = true;
+                        break;
+                    }
+                }
+                if (doorsopen) break;       // ← moved outside inner loop
+            }
+
+==============================================================================
+CHANGE 2 — Step 3: Remove dead AirBrakeHandle CurrentInterval reset
+==============================================================================
+Location: PerformDefault(), bottom of the BrakeMode braking block
+Problem: After every sub-branch of the brake block already set CurrentInterval,
+         a final guard `if (Train.Handles.Brake is AirBrakeHandle) { CurrentInterval = 0; }`
+         ran unconditionally, overwriting any future non-zero value set by those branches.
+
+BEFORE:
+                    if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                    {
+                        Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                    }
+                    if (Train.Handles.Brake is AirBrakeHandle)
+                    {
+                        CurrentInterval = 0;
+                    }
+                }
+                else if (dec > decelerationCruise)
+
+AFTER:
+                    if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                    {
+                        Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                    }
+                }
+                else if (dec > decelerationCruise)
+
+==============================================================================
+CHANGE 3 — Step 7: Differentiate AIResponse intervals in PerformPlugin
+==============================================================================
+Location: PerformPlugin() method
+Problem: AIResponse.Short, Medium, and Long all set CurrentInterval = 0,
+         defeating the intended graduated re-trigger contract of the API.
+
+BEFORE:
+            if (response == AIResponse.Short)
+            {
+                CurrentInterval = 0;
+            }
+            else if (response == AIResponse.Medium)
+            {
+                CurrentInterval = 0;
+            }
+            else if (response == AIResponse.Long)
+            {
+                CurrentInterval = 0;
+            }
+
+AFTER:
+            if (response == AIResponse.Short)
+            {
+                CurrentInterval = 0;
+            }
+            else if (response == AIResponse.Medium)
+            {
+                CurrentInterval = 0.25;
+            }
+            else if (response == AIResponse.Long)
+            {
+                CurrentInterval = 1.0;
+            }
+
+==============================================================================
+CHANGE 4a — Step 4: "keep brake" stable-state interval
+==============================================================================
+Location: PerformDefault(), brake section, innermost "keep brake" else-branch
+Problem: CurrentInterval = 0 forced per-frame re-evaluation when holding a
+         stable brake notch with no change needed.
+
+BEFORE:
+                    else
+                    {
+                        // keep brake
+                        Train.Handles.Power.ApplyState(0, false);
+                        Train.Handles.Brake.ApplyState(AirBrakeHandleState.Lap);
+                        CurrentInterval = 0;
+                    }
+
+AFTER:
+                    else
+                    {
+                        // keep brake
+                        Train.Handles.Power.ApplyState(0, false);
+                        Train.Handles.Brake.ApplyState(AirBrakeHandleState.Lap);
+                        CurrentInterval = 0.1;
+                    }
+
+==============================================================================
+CHANGE 4b — Step 4: cruise deceleration stable-state interval
+==============================================================================
+Location: PerformDefault(), `else if (dec > decelerationCruise)` block
+Problem: Same as 4a — coasting with no power or brake held is a stable state.
+
+BEFORE (at end of the dec > decelerationCruise block):
+                    ...
+                    Train.Handles.Power.ApplyState(0, false);
+
+                    if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                    {
+                        Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                    }
+                    CurrentInterval = 0;
+                }
+                else
+                {
+                    // power
+
+AFTER:
+                    ...
+                    Train.Handles.Power.ApplyState(0, false);
+
+                    if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                    {
+                        Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                    }
+                    CurrentInterval = 0.1;
+                }
+                else
+                {
+                    // power
+
+==============================================================================
+CHANGE 4c — Step 4: "keep power" stable-state interval
+==============================================================================
+Location: PerformDefault(), power section, innermost "keep power" else-branch
+Problem: Same as 4a — holding constant speed/power is a stable state.
+
+BEFORE:
+                        else
+                        {
+                            // keep power
+                            Train.Handles.Brake.ApplyState(0, false);
+                            Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
+                            if (Train.Handles.Power.Driver != 0)
+                            {
+                                Train.Specs.CurrentConstSpeed = Train.Specs.HasConstSpeed;
+                            }
+                            if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                            {
+                                Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                            }
+                            CurrentInterval = 0;
+                        }
+
+AFTER:
+                        else
+                        {
+                            // keep power
+                            Train.Handles.Brake.ApplyState(0, false);
+                            Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
+                            if (Train.Handles.Power.Driver != 0)
+                            {
+                                Train.Specs.CurrentConstSpeed = Train.Specs.HasConstSpeed;
+                            }
+                            if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+                            {
+                                Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
+                            }
+                            CurrentInterval = 0.1;
+                        }
+
+==============================================================================
+CHANGE 5 — Step 8: Replace & with && in compound station boolean guards
+==============================================================================
+All occurrences of non-short-circuit `&` used as logical AND in conditions
+that begin with `Train.Station >= 0` were replaced with `&&`.
+The mixed `& ... |` operator precedence pattern in red-signal redstopdist
+checks was also clarified with explicit parentheses and `||`.
+
+The following specific patterns were changed (applied globally to all
+occurrences throughout the file):
+
+  a) Constructor (~line 51):
+     BEFORE: if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+     AFTER:  if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
+
+  b) PerformDefault() personality block (~line 134):
+     BEFORE: if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+     AFTER:  if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
+
+  c) Boarding block — departure-ready check (~line 272):
+     BEFORE: if (Train.Station >= 0 & Train.StationState == TrainStopState.Completed)
+     AFTER:  if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed)
+
+  d) Boarding block — boarding-in-progress empty branch (~line 281):
+     BEFORE: else if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+     AFTER:  else if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
+
+  e) Drive block — current-station pending check (~line 476):
+     BEFORE: if (Train.Station >= 0 & Train.StationState == TrainStopState.Pending)
+     AFTER:  if (Train.Station >= 0 && Train.StationState == TrainStopState.Pending)
+
+  f) LookAheadForwards and LookAheadBackwards — red-signal redstopdist
+     Completed check (two occurrences):
+     BEFORE: if (Train.Station >= 0 & Train.StationState == TrainStopState.Completed & dist < 120.0)
+     AFTER:  if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed && dist < 120.0)
+
+  g) LookAheadForwards and LookAheadBackwards — red-signal redstopdist
+     Pending+stopDistance check (two occurrences):
+     BEFORE: else if (Train.Station >= 0 & Train.StationState == TrainStopState.Pending | stopDistance < dist)
+     AFTER:  else if ((Train.Station >= 0 && Train.StationState == TrainStopState.Pending) || stopDistance < dist)
+
+NOTE: The inner parenthesized door-flag checks on lines 230, 284, 304
+(pattern: StopsHere(Train) & (OpenLeftDoors | OpenRightDoors) & ... == 0 & ...)
+were intentionally left unchanged — these use bitwise AND/OR on boolean
+flag values to compute a combined gate condition, and the outer guard
+already uses && correctly.
+
+==============================================================================
+SKIPPED FROM PLAN (not implemented)
+==============================================================================
+  Step 1 — Convert temp instance fields to locals
+    Reason: dec, decelerationCruise, etc. are used by both PerformDefault()
+    and the LookAhead* methods. Converting to locals would require adding
+    ref/out parameters to LookAhead* signatures — more churn than benefit
+    since all fields are always re-initialised at the start of each call.
+
+  Step 5 — Merge two iteration passes inside LookAheadForwards/Backwards
+    Reason: The first pass pre-computes stopDistance used by SectionChangeEvent
+    logic in the second pass. Merging safely requires careful per-event
+    ordering analysis; the benefit (halving one inner loop) is modest
+    relative to the correctness risk.
+
+  Step 6 — Merge LookAheadForwards and LookAheadBackwards into one method
+    Reason: Loop direction, car index, and distance sign all differ;
+    merging adds a bool/direction parameter and changes every dist expression.
+    High risk, deferred per the original plan.
