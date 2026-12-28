@@ -6,10 +6,14 @@ game API. The trains are synthetic (an 8-notch EMU, a heavy 5-notch loco with sl
 brake EMU), so the numbers say nothing exact about your trains.
 
     dotnet run -c Release                      all scenarios
+    dotnet run -c Release -- -game             1296 runs with the brake physics of the game
+    dotnet run -c Release -- -game -hard       the same under harsher conditions
     dotnet run -c Release -- -stress           360 runs with random trains, gradients and approaches
     dotnet run -c Release -- -t=EMU:station    time series of one run
 
-Environment variable SHOW=1 lists the failing runs of -stress.
+Environment variable SHOW=1 lists the failing runs of -stress and -game.
+The -game trains copy the electric command brake of TrainManager (cylinder filling, electric braking,
+lock-out valve, delay filling) and are the better guide for braking; the others have simple brakes.
 
 To compare with another version of the driver, put its AI.SimpleHuman.cs and AI.AfbPowerManager.cs in
 a folder and add -p:AiDir=<folder>. It has to compile against Stubs.cs.

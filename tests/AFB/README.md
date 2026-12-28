@@ -9,8 +9,8 @@ It compiles `AI.AfbPowerManager.cs` with `AfbRegression.cs` into a temporary pro
 
 The CSV holds 24,669 control steps in 10 scenarios, produced by the Python cruise control's
 `afb_controller.py` with its default tuning. Acceleration, throttle, brake and road estimate must match
-to 1e-8. The program also checks the notch and air brake adapters, the braking curve and a time rewind.
-The braking curve and adapters exist only in C#, so they are checked against expected values, not Python.
+to 1e-8. The program also checks the notch and air brake adapters, the braking curve, the route braking correction
+and a time rewind. Those parts exist only in C#, so they are checked against expected values, not Python.
 
 To regenerate the CSV:
 

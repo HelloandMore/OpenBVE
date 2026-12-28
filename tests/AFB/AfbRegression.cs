@@ -73,6 +73,18 @@ internal static class AfbRegression
             double there = AfbPowerManager.RouteAcceleration(0.1, 0, 0.5, 0.5, 1.0, 0.5, out braking);
             Check(braking && double.IsNegativeInfinity(there), "hold at the stop point");
 
+            // braking for the route: a train that does not slow as asked gets more and more brake
+            afb = new AfbPowerManager();
+            double first = 0.0;
+            for (int i = 0; i <= 200; i++)
+            {
+                double now = i * 0.02;
+                afb.AddSample(80, now);
+                afb.Step(80, 1, 1, now, -1.8, 0.0);
+                if (i == 25) first = afb.Brake;
+            }
+            Check(first > 0.0 && afb.Brake > first + 0.2, "correction for a weak or slow brake");
+
             // taking over from braking must not be read as a slope, and a time rewind drops old readings
             afb = new AfbPowerManager();
             afb.Takeover(-3.0);

@@ -17,6 +17,10 @@ namespace OpenBve
 		internal double Response = 0.6;
 		/// <summary>The strongest planned deceleration towards a lower set speed (km/h/s)</summary>
 		internal double MaxDecel = 3.0;
+		/// <summary>Braking for the route: extra braking per km/h/s that the train slows less than asked</summary>
+		internal double RouteKp = 0.5;
+		/// <summary>The same, building up over time (1/s), like stepping up notch by notch</summary>
+		internal double RouteKi = 1.0;
 		/// <summary>The time the road estimate takes to follow a change</summary>
 		internal double RoadTime = 0.6;
 		/// <summary>The road estimate slows down while the pedals are moving fast</summary>
@@ -79,6 +83,8 @@ namespace OpenBve
 		private bool manoeuvre;                      // closing a gap the set speed (or a takeover) created
 		private double manoeuvreSince;
 		private double age;                          // time since the road estimate was started
+		private double trim;                         // braking for the route: what has to be added to the asked deceleration
+		private bool trimming;
 
 		internal double Acceleration { get; private set; }
 		internal double Road { get { return double.IsNaN(road) ? 0.0 : road; } }
@@ -100,6 +106,7 @@ namespace OpenBve
 			history.Clear();
 			lastStep = double.NaN;
 			ForgetRoad();
+			trimming = false;
 			Throttle = Brake = 0.0;
 		}
 
@@ -257,6 +264,27 @@ namespace OpenBve
 			// one signed effort, limited and rate limited
 			double highest = tn.GasStrength * throttleCap, lowest = -tn.BrakeStrength * brakeCap;
 			double goal = Clamp(wanted - road, lowest, highest);
+			if (routeBraking && wanted < 0.0)
+			{
+				// Braking for the route is closed directly on the deceleration of the train, so that a brake
+				// that is slower or weaker than expected gets more and more of the handle.
+				double asked = Math.Max(wanted, -tn.BrakeStrength);
+				double shortfall = accel - asked; // above 0: not slowing enough
+				if (!trimming)
+				{
+					trimming = true;
+					trim = Road; // carry over the known gradient and drag
+				}
+				else
+				{
+					trim = Clamp(trim + tn.RouteKi * shortfall * dt, -tn.BrakeStrength, tn.BrakeStrength);
+				}
+				goal = Clamp(asked - trim - tn.RouteKp * shortfall, lowest, highest);
+			}
+			else
+			{
+				trimming = false;
+			}
 			if (goal > effort)
 			{
 				effort = effort < 0.0

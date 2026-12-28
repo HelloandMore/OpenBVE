@@ -30,56 +30,44 @@ The controller is the one of the Python cruise control. Units are km/h and km/h/
 - On a downhill approach the road is learned before the set speed is reached, so braking starts
   before the speed runs past it.
 
-## Braking for the route
+## Braking
 
-Every restriction goes through `Constrain(speed there, distance)`, which gives the highest
-acceleration allowed right now, from a braking curve:
+**Station stops, red signals, buffers, track end and trains ahead** use the original braking logic:
+it compares the deceleration still needed with the deceleration of the train and steps the brake
+handle up or down. While it is braking, the AFB is not in control. It takes over again from whatever
+the train is doing when the braking ends.
+
+**Lower speed limits** (track limits and signals that restrict without blocking) are braked for by the
+AFB. Each one goes through `Constrain(speed there, distance)`, which gives the highest acceleration
+allowed right now, from a braking curve:
 
     usable   = distance - reaction time * speed
     envelope = sqrt(speed there² + 2 * plan deceleration * usable)
 
-The lowest result of all restrictions is passed to the controller, which takes the lower of that and
-what the set speed asks for. While braking for the route, power is not used.
+The plan deceleration is `PlanFraction` times the usable braking of the train: the deceleration curve,
+limited to `motorDeceleration` if the train has electric braking, less the downhill gradient that the
+AFB has measured. While braking, the controller closes the loop on the train's real deceleration, so a
+weak or slow brake gets more of the handle.
 
-The plan deceleration is `PlanFraction` (0.5) times the train's full service braking. If the train is
-late, the value asked for rises by itself, up to full service braking. The emergency brake remains
-the last resort.
-
-| Restriction | Aimed at |
-|---|---|
-| Lower speed limit, restrictive signal | that speed at the sign or signal |
-| Red signal | 35 m before it (less in the cases the old driver already treated differently) |
-| Station stop | the stop point |
-| Request stop that is passed | the speed from which a stop would take the last 25 m |
-| Track end | 10 m before it |
-| Buffer | 8 m before it |
-| Train ahead | 7.5 m + 1 s of travel before it |
-
-The close-range emergency actions for buffers and trains are unchanged.
+If the original stop braking has the handles and a lower limit needs more braking than the stop does,
+it brakes for the limit.
 
 ## Settings
 
-At the top of the route braking section in `AI.SimpleHuman.cs`:
+At the top of the lower-limit braking section in `AI.SimpleHuman.cs`. They do **not** affect braking
+for stops or red signals.
 
 | Constant | Value | Meaning |
 |---|---:|---|
-| `PlanFraction` | 0.5 | share of full service braking used for planning. Higher = later and harder |
-| `BrakeReactionTime` | 1.0 s | time allowed for the brakes to act |
+| `PlanFraction` | 0.8 | share of the usable braking used for planning. Higher = later and harder |
+| `BrakeReactionTime` | 2.0 s | time allowed for the brakes to act |
 | `CurveGain` | 0.5 /s | how firmly the braking curve is followed |
 
 The controller's settings are in `AfbTuning` (`AI.AfbPowerManager.cs`), with the defaults of the Python
 version. `ApplyAfb` sets these for each train on every update, so change them there and not in the
 defaults: `GasStrength`, `BrakeStrength`, `Response` (0.4), `GuardGain` (0.5), `GuardMargin` (1.0),
-`ActuatorLag` (0.1), `MaxDecel`, `JerkUp`, `JerkDown`.
-
-## Changes in behaviour
-
-- The separate route braking code, which moved the brake handle on its own, is gone.
-- The stop emergency brake now ignores speeds under 1 m/s (3.6 km/h) instead of 0.15 m/s, unless it
-  is already applied. Without this, a train creeping the last metre could be stopped by the emergency
-  brake.
-- The small random "personality" factor that shifted braking points is gone.
-- The hold brake is no longer applied while braking for the route.
+`ActuatorLag` (0.1), `MaxDecel`, `JerkUp`, `JerkDown`. `RouteKp` (0.5) and `RouteKi` (1.0) are only in
+`AfbTuning`.
 
 ## Handles
 

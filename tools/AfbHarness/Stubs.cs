@@ -87,7 +87,7 @@ namespace TrainManager.Car
 	public class BrakeCylinder { public double CurrentPressure; public double ServiceMaximumPressure = 1.0; public double EmergencyMaximumPressure = 1.5; }
 	public class CarBrake
 	{
-		public BrakeCylinder brakeCylinder = new BrakeCylinder(); public double motorDeceleration;
+		public BrakeCylinder brakeCylinder = new BrakeCylinder(); public double motorDeceleration; public double brakeControlSpeed;
 		public Func<int, double, double> Decel = (n, v) => 1.0;
 		public double DecelerationAtServiceMaximumPressure(int notch, double speed) { return Decel(notch, speed); }
 	}

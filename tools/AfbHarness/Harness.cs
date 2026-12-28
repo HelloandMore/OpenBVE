@@ -23,6 +23,14 @@ class Plant
 	public double PowerDelay = 0.3, BrakeDelay = 0.2, TractionTau = 0.5, FillTau = 0.8, ReleaseTau = 0.6;
 	public double AirFill = 0.35, AirRelease = 0.5;
 	public double R0 = 0.005, R1 = 0.0002, R2 = 0.00002;
+
+	// Game = brake physics as in TrainManager (ElectricCommandBrake with BVE train.dat defaults)
+	public bool Game;
+	public int BrakeType;                 // electropneumatic: 0 none (electric adds to air), 1 lock-out, 2 delay-filling
+	public int MotorCars = 2;             // of 4
+	public bool DriverMotor;              // whether the driver's car has motors
+	public double ControlSpeed;           // km/h below which there is no electric braking
+	public double LoadFactor = 1.0;       // empty mass / current mass
 }
 
 class Scenario
@@ -55,6 +63,20 @@ static class Harness
 		// like the game with BVE trains: one braking curve for all notches
 		foreach (var c in train.Cars) c.CarBrake.Decel = (n, speed) => ps.BrakeMax;
 		train.Specs.DoorOpenMode = DoorMode.Automatic;
+		var motor = new bool[4];
+		for (int i = 0; i < 4; i++) motor[i] = ps.DriverMotor ? i < ps.MotorCars : i >= 4 - ps.MotorCars;
+		var cyl = new double[4]; var motorAcc = new double[4];
+		const double Service = 440000.0, Tolerance = 5000.0;
+		double motorDecel = Math.Sqrt(ps.A0 * ps.BrakeMax);   // as the train.dat parser does
+		if (ps.Game)
+			for (int i = 0; i < 4; i++)
+			{
+				train.Cars[i].TractionModel.ProvidesPower = motor[i];
+				train.Cars[i].CarBrake.motorDeceleration = motorDecel;
+				train.Cars[i].CarBrake.brakeControlSpeed = ps.ControlSpeed / 3.6;
+				train.Cars[i].CarBrake.brakeCylinder.ServiceMaximumPressure = Service;
+				train.Cars[i].CarBrake.brakeCylinder.EmergencyMaximumPressure = Service;
+			}
 
 		var route = new RouteStub();
 		Program.CurrentRoute = route;
@@ -163,6 +185,36 @@ static class Harness
 			double a = ps.A0 * torque * Math.Min(1.0, ps.Vknee / Math.Max(v, 0.1));
 			a += sc.Grade - (v > 0 ? ps.R0 + ps.R1 * v + ps.R2 * v * v : 0);
 			double braking = ratio * ps.BrakeMax;
+			if (ps.Game)
+			{
+				double notch = brakeActual / (double)ps.BrakeNotches, drive = 0, friction = 0;
+				for (int i = 0; i < 4; i++)
+				{
+					bool electric = !eb && v >= ps.ControlSpeed / 3.6;
+					double target = eb ? Service : notch * Service;
+					if (motor[i] && !eb && v > ps.ControlSpeed / 3.6)
+					{
+						if (ps.BrakeType == 1) target = 0;
+						if (ps.BrakeType == 2) { double d = notch * ps.BrakeMax - motorDecel; target = d > 0 ? Math.Min(1.0, d / ps.BrakeMax) * Service : 0; }
+					}
+					Func<double, double, double> rate = (r, factor) => { r = 1.0 - Math.Max(0, Math.Min(1, r)); return 1.5 * factor * (1.01 - r * r); };
+					if (cyl[i] > target + Tolerance || target == 0) cyl[i] -= Math.Min(cyl[i], rate(cyl[i] / Service, 200000.0 * Dt));
+					else if (cyl[i] + Tolerance < target)
+					{
+						double d = target - cyl[i];
+						cyl[i] += 0.5 * Math.Min(d, rate(d / Service, 2.0 * (eb ? 300000.0 : 90000.0) * Dt));
+					}
+					friction += cyl[i] / Service * ps.BrakeMax / 4;
+					double want = motor[i] ? ps.A0 * torque * Math.Min(1.0, ps.Vknee / Math.Max(v, 0.1)) * 4 / ps.MotorCars : 0;
+					if (motor[i] && electric && brakeActual > 0) want = -notch * motorDecel;
+					motorAcc[i] += Math.Max(-10.0 * Dt, Math.Min(10.0 * Dt, want - motorAcc[i]));
+					drive += motorAcc[i] / 4;
+				}
+				a = drive * ps.LoadFactor + sc.Grade - (v > 0 ? ps.R0 + ps.R1 * v + ps.R2 * v * v : 0);
+				braking = friction * ps.LoadFactor;
+				if (a < 0) { braking -= a; a = 0; }
+				ratio = cyl[0] / Service;
+			}
 			double nv;
 			if (v > 0) nv = Math.Max(0.0, v + (a - braking) * Dt);
 			else nv = a > braking ? (a - braking) * Dt : 0.0;   // brakes hold a standing train
@@ -180,7 +232,13 @@ static class Harness
 			train.Handles.Power.Actual = powerActual;
 			train.Handles.Brake.Actual = ps.Air ? (bd == 2 || ratio > 0.02 ? bd : 0) : brakeActual;
 			train.Handles.EmergencyBrake.Actual = eb;
-			train.Cars[0].CarBrake.brakeCylinder.CurrentPressure = ratio * train.Cars[0].CarBrake.brakeCylinder.ServiceMaximumPressure;
+			foreach (var c in train.Cars) c.CarBrake.brakeCylinder.CurrentPressure = ratio * c.CarBrake.brakeCylinder.ServiceMaximumPressure;
+			if (ps.Game)
+				for (int i = 0; i < 4; i++)
+				{
+					train.Cars[i].CarBrake.brakeCylinder.CurrentPressure = cyl[i];
+					train.Cars[i].TractionModel.CurrentAcceleration = motorAcc[i];
+				}
 			route.SecondsSinceMidnight = 1000.0 + t;
 			train.Cars[0].FrontAxle.CurrentWheelSlip = powerActual >= ps.SlipNotch && v < 10.0;
 			ai.Trigger(Dt);
@@ -261,6 +319,46 @@ static class Harness
 			runs, notThere, badStop, worstErr, red, fast, worstOver, ebRuns, handle / runs));
 	}
 
+	// trains with the brake physics of the game, stopping at stations and signals
+	static void Game(string[] args)
+	{
+		string only = args.FirstOrDefault(a => a.StartsWith("-t="))?.Substring(3);
+		int runs = 0, late = 0, eb = 0; double worst = 0, sumDec = 0, sumTime = 0, moves = 0; int timed = 0;
+		bool hard = args.Contains("-hard"); // conditions further from the everyday ones
+		foreach (int type in new[] { 0, 1, 2 })
+		foreach (double a0 in (hard ? new[] { 0.3, 0.6, 1.3 } : new[] { 0.45, 0.7, 1.0 }))
+		foreach (double brake in (hard ? new[] { 0.7, 1.4 } : new[] { 0.9, 1.15 }))
+		foreach (double ctrl in (hard ? new[] { 10.0, 45.0 } : new[] { 0.0, 25.0 }))
+		foreach (bool driverMotor in new[] { false, true })
+		foreach (double delay in (hard ? new[] { 0.3, 1.0 } : new[] { 0.0, 0.5 }))
+		foreach (var kind in new[] { "station", "red", "drop" })
+		foreach (var approach in (hard ? new[] { new[] { 130.0, 0.0 }, new[] { 60.0, -0.3 }, new[] { 70.0, 0.3 } } : new[] { new[] { 80.0, 0.0 }, new[] { 110.0, -0.0 }, new[] { 80.0, 0.2 } }))
+		{
+			var p = new Plant { Name = $"T{type}a{a0}b{brake}c{ctrl}d{driverMotor}h{delay}", Game = true, BrakeType = type, A0 = a0, BrakeMax = brake,
+				ControlSpeed = ctrl, DriverMotor = driverMotor, BrakeDelay = delay, PowerDelay = 0.2, MotorCars = hard && driverMotor ? 1 : 2, LoadFactor = hard && driverMotor ? 0.75 : 1.0 };
+			var s = new Scenario { Name = kind, StartKmh = approach[0], LimitKmh = approach[0], Grade = approach[1], Duration = 260 };
+			if (kind == "station") s.StationAt = 2500;
+			if (kind == "red") { s.SignalAt = 2500; s.GreenAfterStop = 15; }
+			if (kind == "drop") { s.DropAt = 2500; s.DropKmh = 45; s.Duration = 160; }
+			string tag = $"{p.Name}:{kind}:{approach[0]}:{approach[1]}";
+			if (only != null) { if (tag == only) Console.WriteLine(Run(p, s, true)); continue; }
+			var o = Run(p, s, false).Split(' ').Where(x => x.Contains('=')).ToDictionary(x => x.Split('=')[0], x => x.Split('=')[1]);
+			Func<string, double> n = k => o.ContainsKey(k) && o[k] != "-" ? double.Parse(o[k], CultureInfo.InvariantCulture) : double.NaN;
+			runs++;
+			double past = kind == "station" ? (double.IsNaN(n("stopErr")) ? 99 : -n("stopErr")) : kind == "red" ? 35 - (double.IsNaN(n("stopGap")) ? -99 : n("stopGap")) : n("atSign") / 3.6;
+			bool bad = kind == "drop" ? n("atSign") > 2 : past > 3;
+			if (bad) late++;
+			if (kind != "drop") worst = Math.Max(worst, past);
+			if (n("eb") > 0) eb++;
+			sumDec += n("maxDec");
+			moves += n("P") + n("B");
+			if (kind == "station" && !double.IsNaN(n("arrived"))) { sumTime += n("arrived"); timed++; }
+			if (bad && Environment.GetEnvironmentVariable("SHOW") != null) Console.WriteLine($"  {tag}: past={past:0.0} " + string.Join(" ", o.Select(kv => kv.Key + "=" + kv.Value)));
+		}
+		if (only == null) Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0} game-brake runs | overshoot >3 m or >2 km/h: {1} | worst stop overshoot {2:0.0} m | emergency brake used {3} | peak decel avg {4:0.00} | station arrival avg {5:0.0} s | handle moves {6:0}",
+			runs, late, worst, eb, sumDec / runs, sumTime / Math.Max(1, timed), moves / runs));
+	}
+
 	static int Main(string[] args)
 	{
 		var plants = new[]
@@ -269,7 +367,10 @@ static class Harness
 			new Plant { Name = "Loco", PowerNotches = 5, BrakeNotches = 7, A0 = 0.35, Vknee = 12.0, BrakeMax = 0.6, PowerDelay = 0.8, BrakeDelay = 0.5, TractionTau = 1.5, FillTau = 2.2, ReleaseTau = 2.0, R0 = 0.010, R1 = 0.0004, R2 = 0.00003 },
 			new Plant { Name = "AirEMU", Air = true, A0 = 0.8, Vknee = 15.0, BrakeMax = 0.9, PowerDelay = 0.4, TractionTau = 0.7, AirFill = 0.30, AirRelease = 0.40 }
 		};
+		foreach (string a in args)
+			if (!a.StartsWith("-") && a.Contains("=")) Overrides[a.Split('=')[0]] = double.Parse(a.Split('=')[1], CultureInfo.InvariantCulture);
 		if (args.Contains("-stress")) { Stress(); return 0; }
+		if (args.Contains("-game")) { Game(args); return 0; }
 		var scenarios = new[]
 		{
 			new Scenario { Name = "red", SignalAt = 2500, GreenAfterStop = 12 },
@@ -281,8 +382,6 @@ static class Harness
 			new Scenario { Name = "station-uphill", StationAt = 2500, Grade = -0.2 },
 			new Scenario { Name = "hold-downhill", Grade = 0.25, StartKmh = 80, LimitKmh = 80, Duration = 90 }
 		};
-		foreach (string a in args)
-			if (!a.StartsWith("-") && a.Contains("=")) Overrides[a.Split('=')[0]] = double.Parse(a.Split('=')[1], CultureInfo.InvariantCulture);
 		string t = args.FirstOrDefault(a => a.StartsWith("-t="))?.Substring(3);
 		foreach (var p in plants)
 			foreach (var s in scenarios)
